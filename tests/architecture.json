@@ -1,0 +1,98 @@
+{
+  "reasons": [],
+  "checks": [
+    [
+      "01 Parcela y entorno",
+      true
+    ],
+    [
+      "02 Voladizos y forjados",
+      true
+    ],
+    [
+      "03 Materiales de fachada",
+      true
+    ],
+    [
+      "04 Acabados interiores y pavimentos",
+      true
+    ],
+    [
+      "05 Ejes sur, vidrio opaco y dos accesos",
+      true
+    ],
+    [
+      "06 Ventanas de oeste",
+      true
+    ],
+    [
+      "07 Persianas y cortinas",
+      true
+    ],
+    [
+      "08 Césped y portería",
+      true
+    ],
+    [
+      "09 Piscina y jacuzzi",
+      true
+    ],
+    [
+      "10 Escalera en U y alineación de los cuatro niveles",
+      true
+    ],
+    [
+      "11 Eje de la planta baja",
+      true
+    ],
+    [
+      "12 Club, gimnasio, patio y depuradora",
+      true
+    ],
+    [
+      "13 Estudios e invitados",
+      true
+    ],
+    [
+      "14 Suite, spa, vestidor y terraza",
+      true
+    ],
+    [
+      "15 Equipamiento de los cinco baños",
+      true
+    ],
+    [
+      "16 Solar, baterías y recarga",
+      true
+    ],
+    [
+      "Referencias de cámaras y fichas",
+      true
+    ],
+    [
+      "Superficies sin solapes",
+      true
+    ],
+    [
+      "Siete ambientes",
+      true
+    ],
+    [
+      "Movimiento de hojas, cajones, persianas y portones true",
+      true
+    ],
+    [
+      "Movimiento de hojas, cajones, persianas y portones false",
+      true
+    ],
+    [
+      "Sentarse, levantarse y jacuzzi",
+      true
+    ]
+  ],
+  "doors": 27,
+  "shades": 27,
+  "drawers": 18,
+  "seats": 31,
+  "keys": 36
+}

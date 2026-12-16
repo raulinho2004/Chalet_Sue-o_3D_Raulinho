@@ -1,0 +1,74 @@
+[
+  {
+    "id": "entry",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.4,
+    "draws": 5040,
+    "width": 2560,
+    "height": 1440,
+    "fps": 119.5
+  },
+  {
+    "id": "ext_front",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.3,
+    "draws": 5060,
+    "width": 2560,
+    "height": 1440,
+    "fps": 120
+  },
+  {
+    "id": "p0_living",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.4,
+    "draws": 5060,
+    "width": 2560,
+    "height": 1440,
+    "fps": 120
+  },
+  {
+    "id": "p1_gaming",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.3,
+    "draws": 5080,
+    "width": 2560,
+    "height": 1440,
+    "fps": 120
+  },
+  {
+    "id": "p2_master",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.5,
+    "draws": 5080,
+    "width": 2560,
+    "height": 1440,
+    "fps": 120
+  },
+  {
+    "id": "bm_games",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 119.5,
+    "draws": 5060,
+    "width": 2560,
+    "height": 1440,
+    "fps": 120
+  },
+  {
+    "id": "ext_pool",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 114.7,
+    "draws": 5082,
+    "width": 2560,
+    "height": 1440,
+    "fps": 114.8
+  },
+  {
+    "id": "bm_gym",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "actual": 101.2,
+    "draws": 4515,
+    "width": 2560,
+    "height": 1440,
+    "fps": 101.9
+  }
+]

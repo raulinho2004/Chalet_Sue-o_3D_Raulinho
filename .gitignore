@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+*.zip
+__pycache__/
+.env
+.env.*
+chrome_prof/
+*.pem
+*.key
+*.pyc
+.DS_Store
+Thumbs.db
+tests/cc0/*
+!tests/cc0/*.json

@@ -1,0 +1,56 @@
+@page{size:A4 landscape;margin:0}
+#book{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:15px;line-height:1.55}
+.sheet{height:209.8mm;width:297mm;position:relative;break-after:page;padding:12mm 15mm 16mm;overflow:hidden}
+.sheet:last-child{break-after:auto}
+#book :is(header,footer){background:none;color:#45423b;display:flex;align-items:center;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.145em}
+#book header{border-bottom:1px solid #c1bba6;padding:0 0 11px;margin-bottom:28px}
+#book footer{position:absolute;inset:auto 15mm 8mm;height:auto;padding:10px 0 0;border-top:1px solid #c1bba6}
+#book h3{font-size:36px;margin:6px 0 18px}
+#book figure{margin:0}
+#book img{aspect-ratio:16/9}
+#book figcaption{font-size:12px;margin:8px 0;color:#706855}
+#book .bookCover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.bookCover>div{position:absolute;inset:auto 0 0;padding:100px 15mm 17mm;background:linear-gradient(transparent,#0b0f11ed);color:white}
+#book .bookCover .kicker,#book .bookCover em{color:#f2d6ac}
+#book .bookCover h1{font:400 76px var(--font);letter-spacing:-.05em;margin:8px 0 15px}
+#book .duo,.bookIndex,#book .roomBook,#book .spread{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:32px}
+#book .bookIndex{grid-template-columns:repeat(4,1fr);margin:38px 0 32px}
+#book .toc{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #cbc6b8;font-size:13px;gap:10px}
+#book .projectNote{font-size:14px;color:#625b4b;margin-top:18px}
+#book .spread{grid-template-columns:1.52fr 1fr;font-size:13.6px;gap:30px}
+#book .decisions{gap:15px}
+#book .decisions article{padding-top:12px}
+#book .spread h3,#book .roomBook h3{font-size:30px}
+#book button,#book a{display:none}
+#book .projectSection{margin:0;padding:0}
+#book .band{display:flex;justify-content:center;gap:28px;margin-top:16px}
+#book .band img{height:192px}
+#book .palette{gap:15px 24px;font-size:13px}
+#book .palette article{grid-template-columns:64px auto;gap:14px;padding-top:10px}
+#book .palette h4{margin-bottom:2px}
+#book .roomBook{grid-template-columns:1.44fr 1fr;gap:38px;align-items:start}
+#book .roomBook .dims{font-size:13px;margin:8px 0}
+#book .roomBook .samples .sample{width:18px;height:18px}
+#book .roomBook .samples>span{font-size:12px}
+#book .locator{margin-top:22px;display:grid;grid-template-columns:165px auto;gap:24px;align-items:center;padding-top:20px;border-top:1px solid #ccc9ba}
+#book .locator h3{display:none}
+#book .locator p{margin-top:12px;font-size:14px}
+#book .roomBook .prose p{font-size:15px}
+#book .roomBook .prose h4{margin-top:22px}
+#book footer span{font:inherit}
+#book .toc{padding-block:5px}
+#book .bookIndex{margin-block:23px}
+#book .spread{font-size:13px;line-height:1.45}
+#book .palette{line-height:1.38}
+#book .band img{height:150px}
+#book .spread :is(td,th){padding:8px 4px 8px 0}
+#book .spread .projectNote{font-size:13px;margin:12px 0 0}
+#book .locator{margin-top:16px;padding-top:12px;grid-template-columns:147px auto}
+#book .row{align-items:flex-start}
+#book .sheet:nth-child(5) .spread{margin-bottom:0}
+#book .sheet:nth-child(5) .band{margin-top:10px}
+#book .sheet:nth-child(5) h3{margin-bottom:6px}
+#book .row{display:block}
+#book .palette{row-gap:11px}
+#book .palette article{padding-top:7px}
+#book .palette+.projectNote{margin-top:12px}

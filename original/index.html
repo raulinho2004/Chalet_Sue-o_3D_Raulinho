@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villa Sitges Voladizo — Dossier Obra Nueva · 3D PBR + Planos 2D + Galería</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #101724;
+      --card: #151e2e;
+      --border: #243047;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --teal: #14b8a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(16, 23, 36, 0.96);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .brand .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); text-transform: uppercase; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .nav-tabs { display: flex; gap: 6px; background: #0a0f1a; padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none; padding: 7px 14px;
+      border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 600; transition: 0.16s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { background: var(--accent); color: #06131f; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      background: #1a2538; color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #21304a; }
+    .btn-primary { background: var(--accent); color: #06131f; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; }
+
+    main { flex: 1; position: relative; overflow: hidden; display: flex; }
+    .view { display: none; width: 100%; height: 100%; }
+    .view.active { display: flex; }
+
+    /* ================= VISTA 3D PBR REALISTA ================= */
+    #view3d { position: relative; }
+    .viewport-wrap { flex: 1; position: relative; background: #0a101d; overflow: hidden; }
+    #canvas3d { width: 100%; height: 100%; display: block; }
+    .hud-top {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group {
+      pointer-events: auto; display: flex; gap: 5px; flex-wrap: wrap;
+      background: rgba(11, 17, 28, 0.86); backdrop-filter: blur(10px);
+      padding: 5px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2);
+    }
+    .pill {
+      background: transparent; color: #cbd5e1; border: none; padding: 5px 10px;
+      border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .pill:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .pill.active { background: var(--accent); color: #06131f; }
+    .hud-bottom {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(11, 17, 28, 0.86); backdrop-filter: blur(8px);
+      border: 1px solid rgba(148,163,184,0.2); border-radius: 10px;
+      padding: 8px 13px; font-size: 11.5px; color: #cbd5e1;
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    }
+    .hud-bottom b { color: var(--accent); }
+    .sidebar-3d {
+      width: 300px; background: var(--panel); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; padding: 14px; gap: 14px; flex-shrink: 0;
+    }
+    .side-sec h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 8px; }
+    .cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cam-btn {
+      text-align: left; background: var(--card); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 7px 8px; border-radius: 8px; cursor: pointer; font-size: 11.5px; font-weight: 600; transition: 0.14s;
+    }
+    .cam-btn:hover { border-color: var(--accent); background: #1d2a40; }
+    .cam-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.18); color: #fff; }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; font-size: 12px; color: #cbd5e1; }
+    .slider-row input { width: 100%; accent-color: var(--accent); }
+    .spec-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; color: #cbd5e1; }
+    .spec-box strong { color: #fff; }
+
+    /* ================= VISTA PLANOS 2D ================= */
+    #view2d { flex-direction: row; overflow: hidden; }
+    .plan-main { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .plan-toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .plan-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .plan-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .plan-card h4 { font-size: 13px; margin-bottom: 8px; color: #f8fafc; display: flex; justify-content: space-between; }
+    .plan-card h4 span { color: var(--accent); font-weight: 600; font-size: 11.5px; }
+    .plan-side {
+      width: 340px; background: var(--panel); border-left: 1px solid var(--border);
+      padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0;
+    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; }
+    .kpi .val { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .kpi .lbl { font-size: 10.5px; color: var(--muted); }
+
+    /* ================= VISTA GALERÍA RENDERS ================= */
+    #viewGallery { flex-direction: column; overflow-y: auto; padding: 18px 22px; gap: 16px; }
+    .gal-banner {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(20,184,166,0.10));
+      border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; color: #e2e8f0;
+    }
+    .gal-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .render-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.18s;
+    }
+    .render-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .render-img-wrap { position: relative; aspect-ratio: 16 / 9; background: #0a101d; cursor: pointer; overflow: hidden; }
+    .render-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .render-tag {
+      position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 99px; background: rgba(8,12,20,0.82); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    .render-source-badge {
+      position: absolute; bottom: 8px; right: 8px; font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: 6px; background: rgba(8,12,20,0.82); color: #cbd5e1;
+    }
+    .render-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .render-body h3 { font-size: 14px; color: #fff; }
+    .render-body p { font-size: 12px; color: var(--muted); line-height: 1.48; flex: 1; }
+    .mat-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip { font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: #1a2436; color: #cbd5e1; border: 1px solid #283650; }
+    .render-actions { display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .render-actions .btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 11.5px; }
+
+    /* Lightbox & Prompt Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(4,7,13,0.88); backdrop-filter: blur(8px);
+      z-index: 999; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 1080px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-box img { width: 100%; border-radius: 10px; max-height: 62vh; object-fit: contain; background: #060a12; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .prompt-pre {
+      background: #0a101d; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 12px; line-height: 1.55; color: #e2e8f0;
+      white-space: pre-wrap; max-height: 58vh; overflow-y: auto;
+    }
+    @media (max-width: 980px) {
+      .sidebar-3d, .plan-side { width: 250px; }
+      .plan-grid-2x2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Villa Sitges Voladizo <span class="badge">Obra Nueva Real · 618 m²</span></h1>
+      <p>Parcela 1.020 m² (30×34 m) · 4 Plantas · Costa de Barcelona (Sitges / Castelldefels)</p>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab3d">🏛️ Tour 3D Realista</button>
+      <button class="tab-btn" id="tab2d">📐 Planos 2D (m² reales)</button>
+      <button class="tab-btn" id="tabGal">📸 Galería 18 Estancias</button>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnShowPrompt">📋 Prompts Renders IA</button>
+      <button class="btn btn-primary" id="btnSnapCurrent">📷 Capturar HD</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. TOUR 3D PBR REALISTA ==================== -->
+    <section id="view3d" class="view active">
+      <div class="viewport-wrap">
+        <canvas id="canvas3d"></canvas>
+        <div class="hud-top">
+          <div class="hud-group" id="floorPills"></div>
+          <div class="hud-group" id="timePills">
+            <button class="pill" data-time="day">☀️ Día</button>
+            <button class="pill active" data-time="sunset">🌅 Hora Azul</button>
+            <button class="pill" data-time="night">🌙 Noche LEDs</button>
+          </div>
+          <div class="hud-group">
+            <button class="pill" id="btnToggleShades" title="Abre o cierra en vivo las persianas motorizadas exteriores y cortinas blackout">🪟 Persianas: Abiertas</button>
+            <button class="pill active" id="btnToggleGarage" title="Alterna entre Puerta Visible (valla abierta + puerta casa cerrada), Todo Abierto (ver coches) y Todo Cerrado">🚗 Garaje: Puerta Visible</button>
+            <button class="pill active" id="btnPoolLed" title="Cambia el color de la tira LED subacuática de la piscina negra y jacuzzi">🔴 Piscina LED: Rojo</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <span><b>Ratón izq:</b> girar 360°</span>
+          <span><b>Rueda:</b> zoom</span>
+          <span><b>Botón der / WASD:</b> moverte por la habitación</span>
+          <span id="activeCamLabel">Vista: <b>Fachada Calle Sur</b></span>
+        </div>
+      </div>
+
+      <aside class="sidebar-3d">
+        <div class="side-sec">
+          <h3>🚪 Entrar a una Habitación</h3>
+          <div class="cam-grid" id="camButtons"></div>
+        </div>
+        <div class="side-sec">
+          <h3>✂️ Cortes Arquitectónicos</h3>
+          <div class="slider-row">
+            <label>Sección Oeste → Este (<span id="valClipX">100%</span>)</label>
+            <input type="range" id="clipX" min="15" max="100" value="100" />
+          </div>
+          <div class="slider-row">
+            <label>Sección Norte → Sur (<span id="valClipZ">100%</span>)</label>
+            <input type="range" id="clipZ" min="15" max="100" value="100" />
+          </div>
+        </div>
+        <div class="side-sec">
+          <h3>🏛️ Memoria Rápida</h3>
+          <div class="spec-box">
+            <strong>Exterior:</strong> SATE blanco mate · Pizarra negra · Listones 3D nogal · Portón doble batiente + puerta seccional garaje animados · Escalera vidrio oscuro opaco (sin madera) · Piscina volcánica negra con LED Rojo/Azul.<br/>
+            <strong>Interior:</strong> Monocromático blanco/negro/Calacatta/Nero Marquina · Parquet gris XL · Los 5 baños 100% equipados · Lavandería y Trastero amueblados · Cortinas blackout motorizadas.<br/>
+            <strong>Claves:</strong> Ventanitas compactas en Audiovisual y sobre armarios del Mega Vestidor · Gaming <strong>Teal & Orange</strong> · Patio inglés en Gym · Mega Suite + Baño Spa.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 2. PLANOS 2D ACOTADOS ==================== -->
+    <section id="view2d" class="view">
+      <div class="plan-main">
+        <div class="plan-toolbar" id="planToolbar">
+          <button class="btn btn-primary" data-plan="2x2">📐 Las 4 Plantas (2×2)</button>
+          <button class="btn" data-plan="f-1">🎱 Planta -1 (Sótano)</button>
+          <button class="btn" data-plan="f0">🛋️ Planta 0 (Día + Jardín)</button>
+          <button class="btn" data-plan="f1">🎮 Planta +1 (Estudios)</button>
+          <button class="btn" data-plan="f2">👑 Planta +2 (Mega Suite)</button>
+        </div>
+        <div id="planCanvasHost"></div>
+      </div>
+      <aside class="plan-side">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="val">1.020 m²</div><div class="lbl">Parcela Llana (30×34 m)</div></div>
+          <div class="kpi"><div class="val">~618 m²</div><div class="lbl">Construidos Cerrados</div></div>
+          <div class="kpi"><div class="val">~168 m²</div><div class="lbl">Porche + Balcón + Terraza</div></div>
+          <div class="kpi"><div class="val">4 Plantas</div><div class="lbl">Sótano -1 a Mega Suite +2</div></div>
+        </div>
+        <div class="spec-box" id="roomInspector">
+          <strong>Haz clic en cualquier estancia del plano</strong> para ver sus dimensiones exactas en metros, superficie útil en m², descripción real de materiales y saltar directamente a verla por dentro en 3D o su render.
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 3. GALERÍA 18 ESTANCIAS ==================== -->
+    <section id="viewGallery" class="view">
+      <div class="gal-banner">
+        <div>
+          <strong>📸 Galería Completa de las 18 Zonas de Villa Sitges Voladizo</strong> — <strong>18/18 renders IA fotorrealistas instalados (100% completos en modo Calco 1:1)</strong> cargados desde <code>./renders/</code>. Además conservas <code>📐 Ref 3D</code> + <code>📋 Calco IA</code> en cada tarjeta por si algún día quieres regenerar una variante desde nuestro 3D.
+        </div>
+        <div class="gal-filters" id="galFilters">
+          <button class="btn btn-primary" data-cat="all">Todas (18)</button>
+          <button class="btn" data-cat="Exterior">Exterior (3)</button>
+          <button class="btn" data-cat="Planta 0">Planta 0 (5)</button>
+          <button class="btn" data-cat="Sótano -1">Sótano -1 (2)</button>
+          <button class="btn" data-cat="Planta +1">Planta +1 (4)</button>
+          <button class="btn" data-cat="Planta +2">Planta +2 (4)</button>
+        </div>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox / Prompt -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="./villa-data.js"></script>
+  <script src="./render-prompts.js"></script>
+  <script src="./villa-2d.js"></script>
+  <script src="./villa-3d-models.js"></script>
+  <script src="./villa-3d.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const D = window.VILLA_REAL_DATA;
+      const P = window.VILLA_RENDER_PROMPTS || {};
+      const PI2I = window.VILLA_IMG2IMG_PROMPTS || {};
+      const engine = new window.Villa3DEngine(document.getElementById('canvas3d'));
+      const snapCache = {};
+
+      // ---- Navegación Pestañas ----
+      const tabs = [
+        ['tab3d', 'view3d'],
+        ['tab2d', 'view2d'],
+        ['tabGal', 'viewGallery'],
+      ];
+      function switchTab(activeTabId) {
+        tabs.forEach(([tb, vw]) => {
+          document.getElementById(tb).classList.toggle('active', tb === activeTabId);
+          document.getElementById(vw).classList.toggle('active', tb === activeTabId);
+        });
+        if (activeTabId === 'tab3d') setTimeout(() => engine.resize(), 40);
+        if (activeTabId === 'tabGal') populateGallerySnapshots();
+      }
+      tabs.forEach(([tb]) => document.getElementById(tb).addEventListener('click', () => switchTab(tb)));
+
+      // ---- Controles 3D ----
+      const floorHost = document.getElementById('floorPills');
+      D.levels.forEach((lv, i) => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (i === 0 ? ' active' : '');
+        b.textContent = lv.short;
+        b.addEventListener('click', () => {
+          floorHost.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          engine.setFloor(lv.id, false);
+        });
+        floorHost.appendChild(b);
+      });
+
+      document.querySelectorAll('#timePills .pill').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#timePills .pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          engine.setTimeOfDay(b.dataset.time);
+        });
+      });
+
+      let shadesClosed = false;
+      const btnShades = document.getElementById('btnToggleShades');
+      btnShades.addEventListener('click', () => {
+        shadesClosed = !shadesClosed;
+        engine.setShadesClosed(shadesClosed);
+        Object.keys(snapCache).forEach(k => delete snapCache[k]);
+        btnShades.classList.toggle('active', shadesClosed);
+        btnShades.textContent = shadesClosed ? '🪟 Persianas: Cerradas' : '🪟 Persianas: Abiertas';
+      });
+
+      const garageModes = [
+        { id: 'door',   label: '🚗 Garaje: Puerta Visible', active: true },
+        { id: 'open',   label: '🚗 Garaje: Todo Abierto',   active: true },
+        { id: 'closed', label: '🚗 Garaje: Todo Cerrado',   active: false },
+      ];
+      let garageIdx = 0;
+      const btnGarage = document.getElementById('btnToggleGarage');
+      btnGarage.addEventListener('click', () => {
+        garageIdx = (garageIdx + 1) % garageModes.length;
+        const m = garageModes[garageIdx];
+        engine.setGarageMode(m.id);
+        Object.keys(snapCache).forEach(k => delete snapCache[k]);
+        btnGarage.classList.toggle('active', m.active);
+        btnGarage.textContent = m.label;
+      });
+
+      let poolRed = true;
+      const btnPoolLed = document.getElementById('btnPoolLed');
+      btnPoolLed.addEventListener('click', () => {
+        poolRed = !poolRed;
+        engine.setPoolLedColor(poolRed ? 'red' : 'blue');
+        Object.keys(snapCache).forEach(k => delete snapCache[k]);
+        btnPoolLed.textContent = poolRed ? '🔴 Piscina LED: Rojo' : '🔵 Piscina LED: Azul';
+      });
+
+      const camHost = document.getElementById('camButtons');
+      D.cameras.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'cam-btn' + (i === 0 ? ' active' : '');
+        b.textContent = c.label;
+        b.dataset.cam = c.id;
+        b.addEventListener('click', () => selectCamera(c.id));
+        camHost.appendChild(b);
+      });
+
+      function selectCamera(camId) {
+        const c = D.cameras.find(x => x.id === camId);
+        if (!c) return;
+        camHost.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === camId));
+        document.getElementById('activeCamLabel').innerHTML = `Vista: <b>${c.label}</b>`;
+        engine.goToCamera(camId, false);
+      }
+
+      document.getElementById('clipX').addEventListener('input', (e) => {
+        document.getElementById('valClipX').textContent = e.target.value + '%';
+        engine.setClip('x', Number(e.target.value));
+      });
+      document.getElementById('clipZ').addEventListener('input', (e) => {
+        document.getElementById('valClipZ').textContent = e.target.value + '%';
+        engine.setClip('z', Number(e.target.value));
+      });
+
+      document.getElementById('btnSnapCurrent').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = document.getElementById('canvas3d').toDataURL('image/png');
+        a.download = 'villa-sitges-voladizo-3d.png';
+        a.click();
+      });
+
+      // ---- Planos 2D ----
+      const planHost = document.getElementById('planCanvasHost');
+      const inspector = document.getElementById('roomInspector');
+
+      function showRoomInfo(room) {
+        const rnd = D.renders.find(r => r.id === room.renderId);
+        inspector.innerHTML = `
+          <div style="font-size:11px;color:#38bdf8;font-weight:700;text-transform:uppercase;margin-bottom:4px;">${room.floor.toUpperCase()} · Ficha Real</div>
+          <div style="font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;">${room.name}</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <span class="chip">📐 ${room.area} m² útiles</span>
+            <span class="chip">📏 ${room.w.toFixed(1)} × ${room.d.toFixed(1)} m</span>
+          </div>
+          <p style="margin-bottom:12px;">${room.summary}</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="inspGo3d">🏛️ Ver por dentro en 3D</button>
+            ${rnd ? `<button class="btn" id="inspGoGal">📸 Ver Ficha / Render</button>` : ''}
+          </div>
+        `;
+        document.getElementById('inspGo3d').addEventListener('click', () => {
+          switchTab('tab3d');
+          selectCamera(room.camId);
+        });
+        if (rnd) {
+          document.getElementById('inspGoGal').addEventListener('click', () => openRenderModal(rnd));
+        }
+      }
+
+      function renderPlans(mode) {
+        planHost.innerHTML = '';
+        if (mode === '2x2') {
+          const grid = document.createElement('div');
+          grid.className = 'plan-grid-2x2';
+          [['f-1', 'Planta -1 · Sótano Club & Gym (-3,00 m)'],
+           ['f0',  'Planta 0 · Salón Cine, Garaje y Jardín (+0,35 m)'],
+           ['f1',  'Planta +1 · Estudios Creativos e Invitados (+3,85 m)'],
+           ['f2',  'Planta +2 · Mega Suite y Mega Terraza (+7,10 m)']].forEach(([fid, title]) => {
+            const card = document.createElement('div');
+            card.className = 'plan-card';
+            const area = D.rooms.filter(r => r.floor === fid && !r.isExt).reduce((s, r) => s + r.area, 0);
+            card.innerHTML = `<h4>${title} <span>~${area} m² útiles</span></h4><div class="svg-slot"></div>`;
+            window.VILLA_2D.renderFloorSVG(card.querySelector('.svg-slot'), fid, showRoomInfo, { compact: true });
+            grid.appendChild(card);
+          });
+          planHost.appendChild(grid);
+        } else {
+          const lv = D.levels.find(l => l.id === mode);
+          const card = document.createElement('div');
+          card.className = 'plan-card';
+          card.innerHTML = `<h4>${lv ? lv.label : mode} <span>Escala real en metros</span></h4><p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">${lv ? lv.desc : ''}</p><div class="svg-slot"></div>`;
+          window.VILLA_2D.renderFloorSVG(card.querySelector('.svg-slot'), mode, showRoomInfo, { compact: false });
+          planHost.appendChild(card);
+        }
+      }
+
+      document.querySelectorAll('#planToolbar .btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#planToolbar .btn').forEach(x => x.classList.remove('btn-primary'));
+          b.classList.add('btn-primary');
+          renderPlans(b.dataset.plan);
+        });
+      });
+      renderPlans('2x2');
+
+      // ---- Galería de 18 Estancias (PNG IA automático con fallback instantáneo PBR HD!) ----
+      const galGrid = document.getElementById('galGrid');
+      let currentCat = 'all';
+
+      function getFallbackSnap(rnd) {
+        if (!snapCache[rnd.id]) {
+          const tMode = rnd.id === 'r01' || rnd.id === 'r05' || rnd.id === 'r07' || rnd.id === 'r08' || rnd.id === 'r10' || rnd.id === 'r14' ? 'day'
+            : (rnd.id === 'r09' || rnd.id === 'r13' ? 'night' : 'sunset');
+          snapCache[rnd.id] = engine.captureCameraSnapshot(rnd.camId, tMode);
+        }
+        return snapCache[rnd.id];
+      }
+
+      function renderGallery() {
+        galGrid.innerHTML = '';
+        const list = currentCat === 'all' ? D.renders : D.renders.filter(r => r.category === currentCat);
+        list.forEach(r => {
+          const card = document.createElement('article');
+          card.className = 'render-card';
+          card.innerHTML = `
+            <div class="render-img-wrap">
+              <img src="${r.file}" alt="${r.title}" data-rid="${r.id}" />
+              <span class="render-tag">${r.category} · ${r.lighting}</span>
+              <span class="render-source-badge" data-badge="${r.id}">Render IA HD</span>
+            </div>
+            <div class="render-body">
+              <h3>${r.title}</h3>
+              <p>${r.desc}</p>
+              <div class="mat-chips">${r.materials.map(m => `<span class="chip">${m}</span>`).join('')}</div>
+              <div class="render-actions">
+                <button class="btn btn-primary" data-go3d="${r.camId}">🏛️ 3D</button>
+                <button class="btn" data-ref3d="${r.id}" title="Descarga captura 1600×900 exacta del 3D para usarla como imagen de referencia en IA">📐 Ref 3D</button>
+                <button class="btn" data-copyi2i="${r.id}" title="Copia el Prompt Pro Calco 1:1 (Img2Img) para usarlo junto con la Ref 3D">📋 Calco IA</button>
+                <button class="btn" data-copy="${r.id}" title="Copia el Prompt de Texto Puro v5 con bloqueo espacial">📝 Texto</button>
+              </div>
+            </div>
+          `;
+          const img = card.querySelector('img');
+          const badge = card.querySelector(`[data-badge="${r.id}"]`);
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = getFallbackSnap(r);
+            badge.textContent = 'Vista PBR 3D en vivo (Render IA pendiente)';
+          };
+          card.querySelector('.render-img-wrap').addEventListener('click', () => openRenderModal(r, img.src));
+          card.querySelector('[data-go3d]').addEventListener('click', () => {
+            switchTab('tab3d');
+            selectCamera(r.camId);
+          });
+          card.querySelector('[data-ref3d]').addEventListener('click', () => {
+            const tMode = r.id === 'r01' || r.id === 'r05' || r.id === 'r07' || r.id === 'r08' || r.id === 'r10' || r.id === 'r14' ? 'day'
+              : (r.id === 'r09' || r.id === 'r13' ? 'night' : 'sunset');
+            const dataUrl = engine.captureCameraSnapshot(r.camId, tMode, 1600, 900);
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = `ref3d_${r.file.replace('./renders/', '')}`;
+            a.click();
+          });
+          card.querySelector('[data-copyi2i]').addEventListener('click', (ev) => {
+            navigator.clipboard.writeText(PI2I[r.id] || P[r.id] || r.desc);
+            ev.target.textContent = '✅ Calco!';
+            setTimeout(() => ev.target.textContent = '📋 Calco IA', 1800);
+          });
+          card.querySelector('[data-copy]').addEventListener('click', (ev) => {
+            navigator.clipboard.writeText(P[r.id] || r.desc);
+            ev.target.textContent = '✅ Copiado!';
+            setTimeout(() => ev.target.textContent = '📝 Texto', 1800);
+          });
+          galGrid.appendChild(card);
+        });
+      }
+
+      function populateGallerySnapshots() {
+        if (!galGrid.children.length) renderGallery();
+      }
+
+      document.querySelectorAll('#galFilters .btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#galFilters .btn').forEach(x => x.classList.remove('btn-primary'));
+          b.classList.add('btn-primary');
+          currentCat = b.dataset.cat;
+          renderGallery();
+        });
+      });
+
+      // ---- Modal Lightbox & Prompt ----
+      const modalBg = document.getElementById('modalBg');
+      const modalBox = document.getElementById('modalContent');
+      modalBg.addEventListener('click', (e) => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+
+      function openRenderModal(r, imgSrc) {
+        const initialSrc = imgSrc || r.file;
+        modalBox.innerHTML = `
+          <div class="modal-head">
+            <div><strong style="font-size:16px;">${r.title}</strong><div style="font-size:12px;color:#94a3b8;">${r.category} · ${r.lighting}</div></div>
+            <button class="btn" id="closeModalBtn">✕ Cerrar</button>
+          </div>
+          <img id="modalRenderImg" src="${initialSrc}" alt="${r.title}" />
+          <p style="font-size:13px;color:#cbd5e1;line-height:1.55;">${r.desc}</p>
+          <div class="mat-chips">${r.materials.map(m => `<span class="chip">${m}</span>`).join('')}</div>
+          <div style="font-size:11.5px;color:#94a3b8;font-weight:700;">Prompt PRO Calco 1:1 (Img2Img con Referencia 3D) — ${r.file}:</div>
+          <div class="prompt-pre">${(PI2I[r.id] || P[r.id] || '').replace(/</g, '&lt;')}</div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+            <button class="btn" id="modalDlRef3d">📐 Descargar Ref 3D (1600×900)</button>
+            <button class="btn" id="modalCopyI2I">📋 Copiar Prompt Calco 1:1</button>
+            <button class="btn" id="modalCopyPrompt">📝 Copiar Prompt Texto Puro</button>
+            <button class="btn btn-primary" id="modalGo3d">🏛️ Entrar a esta sala en 3D</button>
+          </div>
+        `;
+        const mImg = document.getElementById('modalRenderImg');
+        mImg.onerror = () => {
+          mImg.onerror = null;
+          mImg.src = getFallbackSnap(r);
+        };
+        document.getElementById('closeModalBtn').onclick = () => modalBg.classList.remove('open');
+        document.getElementById('modalDlRef3d').onclick = () => {
+          const tMode = r.id === 'r01' || r.id === 'r05' || r.id === 'r07' || r.id === 'r08' || r.id === 'r10' || r.id === 'r14' ? 'day'
+            : (r.id === 'r09' || r.id === 'r13' ? 'night' : 'sunset');
+          const a = document.createElement('a');
+          a.href = engine.captureCameraSnapshot(r.camId, tMode, 1600, 900);
+          a.download = `ref3d_${r.file.replace('./renders/', '')}`;
+          a.click();
+        };
+        document.getElementById('modalCopyI2I').onclick = (ev) => {
+          navigator.clipboard.writeText(PI2I[r.id] || P[r.id] || '');
+          ev.target.textContent = '✅ Calco Copiado';
+        };
+        document.getElementById('modalCopyPrompt').onclick = (ev) => {
+          navigator.clipboard.writeText(P[r.id] || '');
+          ev.target.textContent = '✅ Texto Copiado';
+        };
+        document.getElementById('modalGo3d').onclick = () => {
+          modalBg.classList.remove('open');
+          switchTab('tab3d');
+          selectCamera(r.camId);
+        };
+        modalBg.classList.add('open');
+      }
+
+      document.getElementById('btnShowPrompt').addEventListener('click', () => {
+        const allText = D.renders.map(r => `### ${r.title} (${r.file})\n${P[r.id] || ''}`).join('\n\n');
+        modalBox.innerHTML = `
+          <div class="modal-head">
+            <strong>📋 Los 18 Prompts Fotorrealistas de Obra Nueva (Listos para Copiar)</strong>
+            <button class="btn" id="closeModalBtn">✕ Cerrar</button>
+          </div>
+          <p style="font-size:12.5px;color:#94a3b8;">También tienes el Mega-Prompt Arquitectónico Maestro completo en <code>MEGA_PROMPT_VILLA_SITGES_REAL.md</code>.</p>
+          <div class="prompt-pre">${allText.replace(/</g, '&lt;')}</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" id="copyAllPrompts">📋 Copiar los 18 Prompts</button>
+          </div>
+        `;
+        document.getElementById('closeModalBtn').onclick = () => modalBg.classList.remove('open');
+        document.getElementById('copyAllPrompts').onclick = (ev) => {
+          navigator.clipboard.writeText(allText);
+          ev.target.textContent = '✅ ¡Los 18 prompts copiados!';
+        };
+        modalBg.classList.add('open');
+      });
+    })();
+  </script>
+</body>
+</html>

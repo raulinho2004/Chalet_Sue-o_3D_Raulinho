@@ -1,0 +1,24 @@
+<!doctype html><base href="/"><link rel="icon" href="/mark.svg"><meta charset="utf-8"><style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas></canvas><script type="module">
+import {Stage} from '/src/stage.js'
+import {shots,photoView,getCam,walls} from '/src/site.js'
+import {Walk} from '/src/walk.js'
+import {rooms,doors,floors,planeAt} from '/src/site.js'
+import {Villa3DModels} from '/src/villa-3d-models.js'
+import {preset} from '/src/walk.js'
+window.counts={};window.preset=preset
+for(const key of Object.getOwnPropertyNames(Villa3DModels.prototype).filter(x=>x.startsWith('build'))){
+ const method=Villa3DModels.prototype[key]
+ Villa3DModels.prototype[key]=function(...args){
+   counts[key]=(counts[key]||0)+1
+   return method.apply(this,args)
+ }
+}
+window.stage=await new Stage(document.querySelector('canvas')).init()
+Object.assign(window,{walk:new Walk(stage),rooms,doors,floors,planeAt,walls,shots,getCam})
+window.shoot=async i=>{
+ const v=typeof i==='string'?{...getCam(rooms.find(r=>r.id===i)?.camId||i),time:'day'}:photoView(shots[i-1])
+ stage.cameraTo(v);await stage.sky(v.time,false);stage.state.blue=v.blue
+ stage.update(1,1.52); stage.draw()
+ return stage.canvas.toDataURL('image/jpeg',.955).split(',')[1]
+}
+</script>

@@ -1,0 +1,11 @@
+# Preserve byte-exact snapshots, original resources, and test fixtures on Windows.
+* -text
+*.glb binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.hdr binary
+*.pdf binary
+tests/cc0/* binary
+dist/** linguist-generated=true
+tests/cc0/** linguist-vendored=true

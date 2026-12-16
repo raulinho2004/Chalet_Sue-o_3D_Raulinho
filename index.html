@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141512"><title>Villa Sitges Voladizo · Residencia mediterránea</title>
+<link rel="icon" href="/mark.svg">
+<link rel="preload" href="/renders/fachada-noche.png" as="image">
+</head>
+<body data-mode="home">
+<header id="bar">
+ <button class="brand" data-go="home" aria-label="Villa Sitges · Inicio"><img src="/mark.svg" alt=""><span>VILLA SITGES<small>VOLADIZO</small></span></button>
+ <nav id="nav" aria-label="Vista de la villa"></nav>
+ <div class="tools"><button id="sound" class="icon" title="Activar sonido"></button><button id="full" class="icon" title="Pantalla completa (F)"><i data-icon="Maximize"></i></button></div>
+</header>
+<main>
+ <section id="home">
+  <article class="hero">
+   <div id="cover"></div>
+   <div class="lead">
+    <div class="kicker"><i data-icon="MapPin"></i> Sitges &nbsp;·&nbsp; Barcelona</div>
+    <h1>Villa Sitges<br><em>Voladizo</em></h1>
+    <div class="actions"><button class="cream" data-go="explore"><i data-icon="Box"></i>Explorar en 3D</button><button class="ghost" data-go="tour"><i data-icon="Play"></i>Ver tour</button></div>
+   </div>
+   <div class="herofooter">
+    <button id="discover" class="minor"><i data-icon="ArrowDown"></i>Descubrir la villa</button>
+    <div class="pages"><button class="round" data-slide="-1" aria-label="Anterior"><i data-icon="ArrowLeft"></i></button><span id="counter"></span><div id="lines"></div><span class="faint">05</span><button class="round" data-slide="1" aria-label="Siguiente"><i data-icon="ArrowRight"></i></button></div>
+   </div>
+  </article>
+  <article id="story" class="paper">
+   <div class="articlehead"><span class="kicker">01 &nbsp; / &nbsp; La residencia</span><h2>Entre el mar<br>y la <em>pizarra</em></h2>
+   <p>En una parcela llana de 1.020 m², los voladizos blancos protegen las terrazas del sol. La fachada sur guarda la intimidad de la casa. Al norte, el salón se abre de lado a lado al porche y al agua negra de la piscina.</p>
+   <div class="actions"><button class="under" data-go="plans">Consultar los planos <i data-icon="ArrowUpRight"></i></button><button class="under" data-go="brief">Cuaderno de proyecto <i data-icon="ArrowUpRight"></i></button></div>
+   </div>
+   <button class="feature" data-shot="1"><img src="/renders/piscina-roja.png" alt="Jardín norte con piscina al atardecer" loading="lazy"><span>Jardín norte &nbsp; / &nbsp; Hora azul</span></button>
+  </article>
+  <section class="chapters paper"><span class="kicker">02 &nbsp; / &nbsp; Distribución</span><h2>Cuatro plantas, <em>una casa</em></h2><div id="homes"></div></section>
+  <footer><span>Villa Sitges Voladizo</span><button class="under" data-go="gallery">Ver las 24 imágenes <i data-icon="ArrowUpRight"></i></button><button class="round" data-go="home" title="Volver arriba"><i data-icon="ArrowUp"></i></button></footer>
+ </section>
+ <section id="gallery" class="paper roompage" hidden>
+  <div class="row"><div><div class="kicker">Colección &nbsp; / &nbsp; 24 vistas</div><h2>Galería <em>visual</em></h2></div><button id="allprompts" class="under"><i data-icon="Copy"></i>Copiar prompts</button></div>
+  <div id="filters" class="tabs"></div><div id="galleryGrid"></div>
+ </section>
+ <section id="brief" class="paper roompage" hidden></section>
+ <section id="plans" class="paper roompage" hidden></section>
+ <section id="viewer" hidden>
+  <canvas id="canvas"></canvas>
+  <div id="vshade"></div>
+  <div id="vui"></div>
+  <div id="walkhud"><div id="map" hidden></div><div id="reticle"></div><span id="hint" hidden></span></div>
+  <aside id="panel" hidden></aside>
+ </section>
+ <div id="loader" hidden><img src="/mark.svg" alt=""><span class="kicker">Preparando la villa</span><progress></progress></div>
+ <dialog id="modal"></dialog>
+ <div id="toast" role="status" hidden></div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
