@@ -15,7 +15,7 @@ export function environment(time){
  t.mapping=T.EquirectangularReflectionMapping;return t
  })
 }
-// Conjuntos fotográficos locales de albedo, normales OpenGL y rugosidad.
+// Conjuntos fotográficos locales (Poly Haven + ambientCG 2K CC0): albedo, normales OpenGL y rugosidad.
 async function finishes(e){
  const {M,models:{X}}=e
  const sheets=[
@@ -23,7 +23,7 @@ async function finishes(e){
    ['slate_floor',2.29,.43,[M.slateBlack],0x9ca9bb],
    ['rubber_tiles',2,.65,[M.gymRubber],0xc0c6d1],
    ['leather_white',.30,.65,[X.leatherBlack]],
-   ['rough_linen',.271,.39,[M.fabricLight,M.fabricDark,M.fabricCharc,X.curtainDark,X.clothNavy,X.clothBeige,X.clothBurgundy]]
+   ['rough_linen',.271,.39,[X.clothNavy,X.clothBurgundy]]
  ]
  e.swatches=[]
  await Promise.all(sheets.map(async ([id,meters,normal,materials,tint])=>{
@@ -40,6 +40,45 @@ async function finishes(e){
      mat.normalScale.setScalar(normal)
      if(tint)mat.color.setHex(tint)
      if(id==='rough_linen')mat.color.multiply(new T.Color(2.42,1.66,1.23))
+     mat.needsUpdate=true
+   }
+   e.swatches.push(id)
+ }))
+ // Materiales PBR 2K CC0 de ambientCG para mármoles reales, textiles bouclé, metal cepillado y pavimentos.
+ const pbrs=[
+   ['acg_calacatta',2.4,.22,[M.calacatta],0xf7f7f5,{roughness:.24,metalness:.06}],
+   ['acg_nero_marquina',2.2,.20,[M.neroMarquina],0x484b54,{roughness:.22,metalness:.10}],
+   ['acg_boucle_light',.55,.42,[M.fabricLight,X.clothBeige],0xe8e3da,{roughness:.93}],
+   ['acg_fabric_charcoal',.55,.44,[M.fabricCharc,M.fabricDark,X.curtainDark],0x484d57,{roughness:.92}],
+   ['acg_metal_black',1.4,.28,[M.blackMetal],0x2b3038,{roughness:.34,metalness:.78,hasMetal:true}],
+   ['acg_limestone_tile',2.7,.28,[M.extTile],0xdedbd4,{roughness:.76,metalness:.04}],
+   ['acg_grass_med',3.6,.48,[M.grass],0xa2c18a,{roughness:.94,metalness:0}],
+   ['acg_concrete_arch',3.2,.30,[M.industrial,M.garageEpoxy],null,{roughness:.54,metalness:.08}]
+ ]
+ await Promise.all(pbrs.map(async ([id,meters,normal,materials,tint,opts])=>{
+   const keys=['Color','NormalGL','Roughness']
+   if(opts.hasMetal)keys.push('Metalness')
+   const loaded=await Promise.all(keys.map(async k=>{
+     const tex=await loader.loadAsync('./collection/pbr/'+id+'_'+k+'.jpg')
+     tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=8
+     if(k==='Color')tex.colorSpace=T.SRGBColorSpace
+     return tex
+   }))
+   const [map,normalMap,roughnessMap,metalnessMap]=loaded
+   for(const mat of materials){
+     if(!mat)continue
+     mat.map=map;mat.normalMap=normalMap;mat.roughnessMap=roughnessMap
+     if(metalnessMap)mat.metalnessMap=metalnessMap
+     mat.userData.meters=meters
+     mat.normalScale.setScalar(normal)
+     if(tint)mat.color.setHex(tint)
+     if(mat===M.garageEpoxy){mat.color.setHex(0x88909c);mat.roughness=.32;mat.metalness=.18}
+     else if(mat===M.fabricDark){mat.color.setHex(0x2d323b);mat.roughness=.92}
+     else if(mat===X.curtainDark){mat.color.setHex(0x373c46);mat.roughness=.94}
+     else{
+       if(opts.roughness!==undefined)mat.roughness=opts.roughness
+       if(opts.metalness!==undefined)mat.metalness=opts.metalness
+     }
      mat.needsUpdate=true
    }
    e.swatches.push(id)
@@ -64,60 +103,59 @@ export async function surface(e){
    bind(M.wallWhite,'rough_plaster_03',3,.1,false,0xeeeae4),
    ...(e.basic?[
    bind(M.slateBlack,'concrete_wall_004',2.55,.65,true,0x45454a),
-
    bind(M.woodDark,'dark_wood',2,.52,true,0xf4ccaf),
-   ...[M.fabricLight,M.fabricDark,M.fabricCharc,X.curtainDark].map(t=>bind(t,'fabric_pattern_05',1.45,.42,false))
-   ]:[finishes(e)]),
    bind(M.industrial,'concrete_wall_004',3,.42),
-   bind(M.parquetGray,'brown_planks_03',3,.28),
    bind(M.calacatta,'marble_01',2.15,.28),
    bind(M.neroMarquina,'marble_01',2.15,.16,false),
    bind(M.extTile,'concrete_wall_004',3.6,.18,false),
    bind(M.grass,'grass_path_2',4,.48,true,0x9ec889),
+   ...[M.fabricLight,M.fabricDark,M.fabricCharc,X.curtainDark].map(t=>bind(t,'fabric_pattern_05',1.45,.42,false))
+   ]:[finishes(e)]),
+   bind(M.parquetGray,'brown_planks_03',3,.28),
    bind(M.hedge,'aerial_grass_rock',1.8,.65,true,0x639f57),
    bind(M.paveRoad,'asphalt_02',6,.35,true,0xcacbd4),
    bind(X.volcanicTile,'rock_wall_10',2,.57,true,0x343436),
-
  ])
  M.woodDark.roughness=.91;M.slateBlack.roughness=.96
- // Losas de 90 cm con junta de piedra y árido de grano fino.
- const tiles=document.createElement('canvas');tiles.width=tiles.height=1024
- const face=tiles.getContext('2d'),image=face.createImageData(1024,1024)
- let seed=341
- const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){
-   const i=(y*1024+x)*4,u=x%256,v=y%256
-   const grain=rand()*11-5+(rand()>.986?-26:0)
-   const tone=192+grain+3.1*Math.cos((x>>8)*4.761+(y>>8)*3.11)
-     +1.71*Math.sin(x*.087+y*.061)+2.2*Math.cos(x*.012-y*.038)
-   const brightness=u<1||v<1?tone-53:u===1||v===1?tone+9:tone
-   image.data[i]=brightness+5;image.data[i+1]=brightness+3
-   image.data[i+2]=brightness;image.data[i+3]=255
- }
- face.putImageData(image,0,0)
- const stone=new T.CanvasTexture(tiles)
- stone.colorSpace=T.SRGBColorSpace;stone.wrapS=stone.wrapT=T.RepeatWrapping;stone.anisotropy=8
- M.extTile.map.dispose();M.extTile.map=stone;M.extTile.roughness=.86
- M.extTile.bumpMap=stone;M.extTile.bumpScale=.003
- M.neroMarquina.map.repeat.set(1,1)
- for(const mat of [M.calacatta,M.neroMarquina]){
-   const dark=mat===M.neroMarquina
-   const c=document.createElement('canvas');c.width=c.height=1536
-   const ctx=c.getContext('2d')
-   ctx.fillStyle=dark?'#17171a':'#eeeef1';ctx.fillRect(0,0,1536,1536)
-   // Vetas con ramificaciones, repetidas sin costuras.
-   for(let j=0;j<48;j++)for(let y=0;y<1536;y++){
-    const u=y/1536*Math.PI*2,v=j*11.34
-    const px=1536*j/48+Math.sin(u+v)*234+Math.sin(3*u+v)*36+Math.sin(14*u+v)*7+Math.sin(62*u+v)*2+Math.cos(81*u-v)*1.6+Math.sin(v*550)*100+Math.sin(5*u+v*1.54)*23+Math.sin(u*287+v)*1.42
-    const w=1.2+Math.sin(3*u+v)
-    for(const scale of [1,4,13]){
-     ctx.fillStyle=dark?'rgba(234,236,245,'+(.34/scale)+')':'rgba(57,61,72,'+(.33/scale)+')'
-     if(j%4&&scale===1)continue
-     const r=scale*w*(dark?.55:1)
-     for(const a of [-1536,0,1536])ctx.fillRect(px+a-r,y,r*2,1)
-    }
+ if(e.basic){
+   // En modo básico conservamos las losas y mármoles procedurales de referencia.
+   const tiles=document.createElement('canvas');tiles.width=tiles.height=1024
+   const face=tiles.getContext('2d'),image=face.createImageData(1024,1024)
+   let seed=341
+   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+   for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){
+     const i=(y*1024+x)*4,u=x%256,v=y%256
+     const grain=rand()*11-5+(rand()>.986?-26:0)
+     const tone=192+grain+3.1*Math.cos((x>>8)*4.761+(y>>8)*3.11)
+       +1.71*Math.sin(x*.087+y*.061)+2.2*Math.cos(x*.012-y*.038)
+     const brightness=u<1||v<1?tone-53:u===1||v===1?tone+9:tone
+     image.data[i]=brightness+5;image.data[i+1]=brightness+3
+     image.data[i+2]=brightness;image.data[i+3]=255
    }
-   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;mat.map=t
+   face.putImageData(image,0,0)
+   const stone=new T.CanvasTexture(tiles)
+   stone.colorSpace=T.SRGBColorSpace;stone.wrapS=stone.wrapT=T.RepeatWrapping;stone.anisotropy=8
+   M.extTile.map.dispose();M.extTile.map=stone;M.extTile.roughness=.86
+   M.extTile.bumpMap=stone;M.extTile.bumpScale=.003
+   M.neroMarquina.map.repeat.set(1,1)
+   for(const mat of [M.calacatta,M.neroMarquina]){
+     const dark=mat===M.neroMarquina
+     const c=document.createElement('canvas');c.width=c.height=1536
+     const ctx=c.getContext('2d')
+     ctx.fillStyle=dark?'#17171a':'#eeeef1';ctx.fillRect(0,0,1536,1536)
+     for(let j=0;j<48;j++)for(let y=0;y<1536;y++){
+      const u=y/1536*Math.PI*2,v=j*11.34
+      const px=1536*j/48+Math.sin(u+v)*234+Math.sin(3*u+v)*36+Math.sin(14*u+v)*7+Math.sin(62*u+v)*2+Math.cos(81*u-v)*1.6+Math.sin(v*550)*100+Math.sin(5*u+v*1.54)*23+Math.sin(u*287+v)*1.42
+      const w=1.2+Math.sin(3*u+v)
+      for(const scale of [1,4,13]){
+       ctx.fillStyle=dark?'rgba(234,236,245,'+(.34/scale)+')':'rgba(57,61,72,'+(.33/scale)+')'
+       if(j%4&&scale===1)continue
+       const r=scale*w*(dark?.55:1)
+       for(const a of [-1536,0,1536])ctx.fillRect(px+a-r,y,r*2,1)
+      }
+     }
+     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;mat.map=t
+   }
  }
  M.parquetGray.roughness=.88
  for(const [mat,negative] of [[M.parquetGray,false]]){
@@ -282,7 +320,7 @@ export function bake(e){
     const p=o.geometry.attributes.position,arr=new Float32Array(p.count*2)
     for(let i=0;i<p.count;i++){arr[i*2]=(p.getX(i)+15)/30;arr[i*2+1]=(p.getZ(i)+17)/34}
     o.geometry.setAttribute('uv1',new T.BufferAttribute(arr,2))
-    light.channel=1;o.material.lightMap=light;o.material.lightMapIntensity=1.33
+    light.channel=1;o.material.lightMap=light;o.material.lightMapIntensity=1.42
    }
  }
 }

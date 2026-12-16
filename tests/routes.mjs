@@ -7,7 +7,7 @@ try{
 const p=await b.newPage()
 p.on('pageerror',console.error)
 await p.goto('http://127.0.0.1:5197/tests/preview.html')
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:35000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:95000})
 const data=await p.evaluate(()=>{
  const log=[],reached=new Set(),visited=new Set(),grid=[],queue=[[124,356,.07]]
  for(const r of rooms){

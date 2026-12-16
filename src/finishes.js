@@ -29,10 +29,12 @@ export function furnishing(e){
      }
      box(p,0,1.385,-.082,2.651,.019,.02,M.ledWarm)
    }
+   const bedId=guest?'bespoke_guest_bed':'bespoke_master_bed'
    for(const i of [-1,1]){
      const h=guest?.85:.812
-     box(p,i*.498,h,.362,.779,.432,.228,guest?X.clothBeige:M.fabricLight).rotation.x=-.26
-     box(p,i*.414,h-.031,.551,.572,.357,.191,i===1?moss:M.fabricCharc).rotation.x=-.245
+     const p1=box(p,i*.498,h,.362,.779,.432,.228,guest?X.clothBeige:M.fabricLight);p1.rotation.x=-.26
+     const p2=box(p,i*.414,h-.031,.551,.572,.357,.191,i===1?moss:M.fabricCharc);p2.rotation.x=-.245
+     m.reserve(bedId,p1,p2)
      if(!guest){
        box(p,i*1.58,.45,.576,.574,.174,.02,w)
        box(p,i*1.58,.45,.588,.21,.012,.014,b)
@@ -40,24 +42,26 @@ export function furnishing(e){
        disk(p,i*1.58,2.98,.36,.084,.045,k)
      }
    }
-   box(p,0,(guest?.804:.76),.704,.594,.227,.162,ochre).rotation.x=-.187
+   const p3=box(p,0,(guest?.804:.76),.704,.594,.227,.162,ochre);p3.rotation.x=-.187
    const throwY=guest?.753:.667
-   box(p,0,throwY,1.931,2.06,.062,.589,moss)
-   for(const edge of [1.745,2.125])for(let n=0;n<3;n++)box(p,0,throwY+.032,edge+n*.012,1.96,.002,.005,X.clothBeige)
+   const thr=box(p,0,throwY,1.931,2.06,.062,.589,moss)
+   m.reserve(bedId,p3,thr)
+   for(const edge of [1.745,2.125])for(let n=0;n<3;n++)m.reserve(bedId,box(p,0,throwY+.032,edge+n*.012,1.96,.002,.005,X.clothBeige))
    if(!guest)books(p,-1.561,.56,.431,2)
  }
  // Consola para lectura, estación de carga y cuadernos del estudio.
  const lounge=m.place(g.f2,13.3,7.1,13.28)
- disk(lounge,0,.018,0,.229,.036,k)
- disk(lounge,0,.287,0,.03,.544,b)
- disk(lounge,0,.575,0,.303,.039,w)
+ m.reserve('bk_table_round_walnut',
+   disk(lounge,0,.018,0,.229,.036,k),
+   disk(lounge,0,.287,0,.03,.544,b),
+   disk(lounge,0,.575,0,.303,.039,w))
  books(lounge,0,.593,0)
  const edit=m.place(g.f1,22.3,3.85,18.95,Math.PI)
  books(edit,.896,.765,.236,2)
  disk(edit,.72,.84,.231,.054,.15,X.clothBeige)
  for(let j=-2;j<=2;j++)disk(edit,.72+j*.015,.888,.231,.005,.219,j%2?b:k)
  const foyer=m.place(g.f2,11.56,7.90,22.1,Math.PI/2)
- books(foyer,.39,0,0,3)
+ books(foyer,.39,0,0,3);m.reserve('ph_bronze_ray',...foyer.children.slice(-3))
  disk(foyer,-.286,.021,.01,.129,.042,b)
  m.mesh(foyer,new T.TorusGeometry(.04,.005,7,26),k,-.275,.047,.01,Math.PI/2)
  // Bandejas agrupadas por lavabo. Un frasco ámbar y dos dosificadores de gres.

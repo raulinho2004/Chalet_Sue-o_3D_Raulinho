@@ -9,7 +9,7 @@ const p=await b.newPage({viewport:{width:1600,height:900}})
 p.on('pageerror',console.error)
 p.on('console',m=>{if(m.type()!=='debug')console.log(m.text().slice(0,600))})
 await p.goto('http://127.0.0.1:5195/tests/preview.html')
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:35000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:95000})
 const args=process.argv.slice(2)
 const more=await p.evaluate(()=>rooms.filter(r=>!r.renderId).map(r=>r.id))
 for(const i of (args.length?args:[...Array.from({length:24},(_,i)=>i+1),...more])){

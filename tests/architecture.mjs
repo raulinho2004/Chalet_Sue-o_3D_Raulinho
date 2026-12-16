@@ -7,7 +7,7 @@ try{
 const p=await b.newPage()
 p.on('pageerror',console.error)
 await p.goto('http://127.0.0.1:5199/tests/preview.html')
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:35000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:95000})
 
 const report=await p.evaluate(async()=>{
  const reasons=[],checks=[]

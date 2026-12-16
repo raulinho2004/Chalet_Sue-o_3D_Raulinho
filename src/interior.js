@@ -215,7 +215,8 @@ export function outfit(e){
   tube(m,g.f0,[[x-15-.43,.785,z-17-.415],[x-15,.798,z-17-.43],[x-15+.535,.795,z-17-.415],[x-15+.55,.79,z-17+.38]],.006,M.fabricCharc)
  }
  for(const [f,x,y,z] of [['f1',19.9,4.60,13.47],['f1',19.9,4.60,14.48]]){
-  B(f,x,y,z,.48,.21,.84,M.fabricLight).rotation.z=.22
+  const gp=B(f,x,y,z,.48,.21,.84,M.fabricLight);gp.rotation.z=.22
+  m.reserve('bespoke_guest_bed',gp)
  }
  for(const [f,x,y,z,w,d] of [['f2',11.25,7.69,17.62,2.21,1.31],['f1',20.85,4.515,14,1.43,2.28]]){
   const fold=new T.PlaneGeometry(w,d,72,48)
@@ -228,7 +229,7 @@ export function outfit(e){
   }
   fold.computeVertexNormals()
   const fabric=M.fabricLight.clone();fabric.side=T.DoubleSide
-  m.mesh(g[f],fold,fabric,x-15,y,z-17)
+  m.reserve(f==='f2'?'bespoke_master_bed':'bespoke_guest_bed',m.mesh(g[f],fold,fabric,x-15,y,z-17))
  }
  for(const [f,x,y,z,rot] of [['f0',21.95,.35,19.95,0],['f-1',22.65,-3,19.28,-pi/2],['f1',14.65,3.85,24.7,-pi/2],['f1',15.96,3.85,15.1,pi/2],['f2',7.66,7.1,17.2,-pi/2]]){
   const p=m.place(g[f],x,y,z,rot)
@@ -279,8 +280,12 @@ export function outfit(e){
       leaf.material=M.hedge
     }
   }
+  return k
  }
- for(const a of [['f0',11.19,1.31,14.74],['f0',14.85,1.156,15.03,.82],['f0',21.72,.826,15.69,.55],['f1',21.256,4.615,19,.58],['f2',12.834,7.669,18.75,.71]])vase(...a)
+ for(const a of [['f0',11.19,1.31,14.74],['f0',14.85,1.156,15.03,.82],['f0',21.72,.826,15.69,.55],['f1',21.256,4.615,19,.58],['f2',12.834,7.669,18.75,.71]]){
+  const v=vase(...a)
+  if(a[1]===21.72)m.reserve('bk_sculpture_couple_book',v)
+ }
  for(let j=0;j<4;j++){
   const leg=m.place(g.f0,10.96+j*.093,1.31,17.13)
   m.cyl(leg,.035,.038,.157,j%2?X.bottleAmber:M.blackMetal,0,.078,0)
@@ -290,15 +295,19 @@ export function outfit(e){
  for(const [x,z] of [[11.18,14.74],[11.03,17.17]])B('f0',x,1.316,z,.53,.013,.37,M.woodDark)
  for(let i=0;i<4;i++){
    const k=m.place(g.f0,21.14,.818+i*.024,16.48,i*.063)
+   m.reserve('bk_open_book',k)
    m.box(k,.289,.021,.205,i===3?M.slateBlack:i===1?M.woodDark:M.porcelainW,0,0,0)
    m.box(k,.125,.003,.022,M.brass,-.049,.011,.041)
  }
  
  for(let i=0;i<6;i++)for(const dz of [-.20,.20]){
    const x=6.42+i*.35
-   B('f2',x,8.04,22.2+dz,.052,.017,.26, i%2?X.leatherBlack:M.woodDark)
-   e.cyl(g.f2,.033,.033,.008,x,8.073,22.2+dz,i%2?M.porcelainW:M.blackMetal)
-   B('f2',x,8.079,22.2+dz,.0025,.001,.052,M.brass).rotation.y=i*.33
+   const hand=B('f2',x,8.079,22.2+dz,.0025,.001,.052,M.brass)
+   hand.rotation.y=i*.33
+   m.reserve('bk_watch_rolex',
+     B('f2',x,8.04,22.2+dz,.052,.017,.26, i%2?X.leatherBlack:M.woodDark),
+     e.cyl(g.f2,.033,.033,.008,x,8.073,22.2+dz,i%2?M.porcelainW:M.blackMetal),
+     hand)
  }
  // Dos rieles de luz y pasamanos de la escalera de instalaciones.
  for(const x of [13.746,15.448]){

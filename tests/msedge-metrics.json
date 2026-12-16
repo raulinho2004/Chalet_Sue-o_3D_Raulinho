@@ -2,73 +2,73 @@
   {
     "id": "entry",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.4,
-    "draws": 5040,
+    "actual": 93.2,
+    "draws": 3940,
     "width": 2560,
     "height": 1440,
-    "fps": 119.5
+    "fps": 93.3
   },
   {
     "id": "ext_front",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.3,
-    "draws": 5060,
+    "actual": 106.4,
+    "draws": 4540,
     "width": 2560,
     "height": 1440,
-    "fps": 120
+    "fps": 107.6
   },
   {
     "id": "p0_living",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.4,
-    "draws": 5060,
+    "actual": 114.2,
+    "draws": 4880,
     "width": 2560,
     "height": 1440,
-    "fps": 120
+    "fps": 115.3
   },
   {
     "id": "p1_gaming",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.3,
-    "draws": 5080,
+    "actual": 88.9,
+    "draws": 3780,
     "width": 2560,
     "height": 1440,
-    "fps": 120
+    "fps": 89.5
   },
   {
     "id": "p2_master",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.5,
-    "draws": 5080,
+    "actual": 102.4,
+    "draws": 4340,
     "width": 2560,
     "height": 1440,
-    "fps": 120
+    "fps": 102.8
   },
   {
     "id": "bm_games",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 119.5,
-    "draws": 5060,
+    "actual": 99.3,
+    "draws": 4200,
     "width": 2560,
     "height": 1440,
-    "fps": 120
+    "fps": 99.5
   },
   {
     "id": "ext_pool",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 114.7,
-    "draws": 5082,
+    "actual": 75.1,
+    "draws": 3339,
     "width": 2560,
     "height": 1440,
-    "fps": 114.8
+    "fps": 75.2
   },
   {
     "id": "bm_gym",
     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-    "actual": 101.2,
-    "draws": 4515,
+    "actual": 68.4,
+    "draws": 3066,
     "width": 2560,
     "height": 1440,
-    "fps": 101.9
+    "fps": 69
   }
 ]

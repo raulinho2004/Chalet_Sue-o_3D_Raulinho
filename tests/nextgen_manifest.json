@@ -1,0 +1,2597 @@
+{
+  "models": [
+    {
+      "id": "bk_sofa_wade",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Sofa Wade",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/02aaaefc-be90-494d-8705-7f6685a7c780/",
+      "room": "Estudio de Música / Estudio Audiovisual",
+      "valid": true,
+      "size_kb": 581.2,
+      "triangles": 19304,
+      "meshes": 4,
+      "images": 9,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sofa_modular",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "DL modular sofa",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/003480d7-6ed2-4698-8d5b-0047b6ec8bdd/",
+      "room": "Salón / Estar",
+      "valid": true,
+      "size_kb": 305.4,
+      "triangles": 14144,
+      "meshes": 3,
+      "images": 9,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sofa_vip_led",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Modern Sofa",
+      "author": "Slinc_HD Janzen",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/7735edce-8a5c-465d-a057-1e05858e6654/",
+      "room": "Club VIP Sótano",
+      "valid": true,
+      "size_kb": 8184.7,
+      "triangles": 251596,
+      "meshes": 6,
+      "images": 16,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_daybed_ditre",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Ditre Italia Arlott High Sofa",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/2d312a73-fa7c-4a42-8b97-fb432e9275b6/",
+      "room": "Suite Principal / Mega Terraza",
+      "valid": true,
+      "size_kb": 64782.0,
+      "triangles": 35608,
+      "meshes": 4,
+      "images": 16,
+      "ext_required": [
+        "KHR_draco_mesh_compression"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular"
+      ]
+    },
+    {
+      "id": "bk_sofa_cotton",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Cotton Sofa",
+      "author": "Muhammed Ismayil",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/b392d0fb-a04c-41da-9f13-831d91a63ed0/",
+      "room": "Porche Cubierto",
+      "valid": true,
+      "size_kb": 1069.0,
+      "triangles": 38488,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sofa_leather_cream",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Leather Sofa",
+      "author": "Muhammed Ismayil",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/6c59319d-a7b6-470b-a0f9-981083a415ae/",
+      "room": "Mega Terraza",
+      "valid": true,
+      "size_kb": 777.2,
+      "triangles": 35496,
+      "meshes": 1,
+      "images": 2,
+      "ext_required": [
+        "KHR_draco_mesh_compression"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat"
+      ]
+    },
+    {
+      "id": "bk_armchair_calin",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Calin Armchair",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/36ae9327-5ad0-40f4-8df7-9cf533b049d4/",
+      "room": "Suite Principal / Habitación Invitados",
+      "valid": true,
+      "size_kb": 1904.8,
+      "triangles": 169452,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_armchair_soave_arms",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Soave armchair with arms",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/5e2eaa50-821a-4fd2-9ed5-2433fe0f8b52/",
+      "room": "Balcón Norte P+1",
+      "valid": true,
+      "size_kb": 308.3,
+      "triangles": 27190,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_armchair_soave",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Soave armchair",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/7e479ebd-b069-4dbd-99ff-50adb2080a59/",
+      "room": "Club VIP Sótano (Mesa Ajedrez)",
+      "valid": true,
+      "size_kb": 731.8,
+      "triangles": 22460,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chair_teo",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Vincent shepard Teo",
+      "author": "polimesh ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/9df5c46e-cadf-4c15-816c-31ef905892ee/",
+      "room": "Comedor P0 / Comedor Porche BBQ",
+      "valid": true,
+      "size_kb": 2728.3,
+      "triangles": 3568,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chair_360",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Trecento Sessanta",
+      "author": "polimesh ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/2762707d-892d-4fd1-8ce6-5460da1f0b5a/",
+      "room": "Habitación Invitados / Estudio",
+      "valid": true,
+      "size_kb": 1109.3,
+      "triangles": 10078,
+      "meshes": 2,
+      "images": 5,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chair_ch29",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Carl-hansen-son CHAIR 29",
+      "author": "polimesh ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/dfdffe2b-4c26-4c33-9f13-784fe54c5570/",
+      "room": "Porche / Terraza",
+      "valid": true,
+      "size_kb": 1173.8,
+      "triangles": 7788,
+      "meshes": 6,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_texture_transform"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp",
+        "KHR_texture_transform"
+      ]
+    },
+    {
+      "id": "bk_chair_office",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Office Chair",
+      "author": "abd3d ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/eaeba31c-8d32-4d47-b3ce-2a494ce2b17f/",
+      "room": "Estudio AV / Estudio Música / Invitados",
+      "valid": true,
+      "size_kb": 192.5,
+      "triangles": 7922,
+      "meshes": 8,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_anisotropy",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_pouf_boucle",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Modern Fabric Pouf",
+      "author": "Kamil Macieja",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/c0afe8be-94f7-4c7d-929c-8d8d0a36d7de/",
+      "room": "Vestidor Principal / Suite / Recibidor",
+      "valid": true,
+      "size_kb": 225.0,
+      "triangles": 7864,
+      "meshes": 1,
+      "images": 1,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_stool_tauari",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Tauari stool",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/7ea8739c-f46c-4496-af13-840a0dc6978a/",
+      "room": "Isla de Cocina",
+      "valid": true,
+      "size_kb": 848.2,
+      "triangles": 14340,
+      "meshes": 6,
+      "images": 15,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_stool_bar",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Bar Stool",
+      "author": "LifeLike3D ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/d889e3b1-6e86-48c6-bc5e-c6beeae322fc/",
+      "room": "Barra Club VIP Sótano",
+      "valid": true,
+      "size_kb": 880.0,
+      "triangles": 4782,
+      "meshes": 2,
+      "images": 2,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_texture_transform",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_bench_marina",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Marina Bench without Backrest",
+      "author": "FortaMesh Moezzi",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/722988c3-67ad-497d-84ea-7b5408b05d38/",
+      "room": "Patio Inglés / Recibidor / Piscina",
+      "valid": true,
+      "size_kb": 9981.3,
+      "triangles": 5992,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ]
+    },
+    {
+      "id": "bk_table_noguchi",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Noguchi coffee table",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/499820e7-b642-4756-9042-73604627b3f1/",
+      "room": "Estudio de Música",
+      "valid": true,
+      "size_kb": 920.1,
+      "triangles": 15964,
+      "meshes": 3,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_flatiron",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "FLATIRON TABLE",
+      "author": "Akshay Gawarikar",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/5657fd6b-b4d0-4325-8bd8-609fd94be196/",
+      "room": "Salón / Estudio Audiovisual",
+      "valid": true,
+      "size_kb": 659.6,
+      "triangles": 6554,
+      "meshes": 5,
+      "images": 9,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_round_walnut",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Circular Wood Coffe Table",
+      "author": "Jesús Snz",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/38a3167b-6584-4e90-b04c-af3cabf27a06/",
+      "room": "Suite Principal / Salón",
+      "valid": true,
+      "size_kb": 410.5,
+      "triangles": 4268,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_toco",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Toco table collection",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/183d3f97-e1e6-4cb1-8147-625781b2e1c0/",
+      "room": "Habitación Invitados / Mega Terraza",
+      "valid": true,
+      "size_kb": 837.9,
+      "triangles": 4250,
+      "meshes": 3,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_glass_modern",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Modern coffee table",
+      "author": "Zoltán Péter Fáth",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/ae1bbe53-c7c0-4f57-8181-34470815acb2/",
+      "room": "Club VIP / Salón",
+      "valid": true,
+      "size_kb": 567.2,
+      "triangles": 11056,
+      "meshes": 7,
+      "images": 12,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_outdoor_modern",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Modern Coffee Table",
+      "author": "FortaMesh Moezzi",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/b6bdc26a-36bb-4be3-8f64-312836aae79b/",
+      "room": "Porche Cubierto / Mega Terraza",
+      "valid": true,
+      "size_kb": 321.7,
+      "triangles": 7420,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_table_imperial_black",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Imperial black coffee table",
+      "author": "Vixymiles ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/8748915a-beb5-45fe-a92c-0659478b6690/",
+      "room": "Piscina / Club VIP",
+      "valid": true,
+      "size_kb": 106.2,
+      "triangles": 3884,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_nightstand_darren",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "DARREN Bedside table with drawers",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/adf516a6-12c2-41d4-9b2d-a6ecb91672ea/",
+      "room": "Suite Principal / Invitados",
+      "valid": true,
+      "size_kb": 69.1,
+      "triangles": 3108,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_console_lugo",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Lugo Sideboard",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/ecd82d1f-1034-42c8-91cd-20fa6c8a478e/",
+      "room": "Distribuidor P+2 / Recibidor",
+      "valid": true,
+      "size_kb": 123.6,
+      "triangles": 1252,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_bookshelf_dark",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Dark Narrow Bookshelf",
+      "author": "Maciej Fidor",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/be6c358c-2655-495c-9b0d-4d84459a5400/",
+      "room": "Habitación Invitados / Estudio",
+      "valid": true,
+      "size_kb": 21353.3,
+      "triangles": 788,
+      "meshes": 15,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_cushion_modern",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Pillow Orange Washed Cotton",
+      "author": "Julia ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/5ce55a56-3d85-4e30-bbc3-754e8909fc19/",
+      "room": "Salón / Porche / Mega Terraza / Gaming",
+      "valid": true,
+      "size_kb": 1500.1,
+      "triangles": 33103,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_lamp_tubular",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Tubular floor lamp_DL",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/a71f876f-09bd-47a0-b557-6037a642ae9c/",
+      "room": "Salón / Suite Principal",
+      "valid": true,
+      "size_kb": 154.4,
+      "triangles": 10302,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_lamp_geometric",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Geometric night light",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/a68b690c-fa71-4f41-9d6a-26b5fb87fbf8/",
+      "room": "Suite Principal / Invitados",
+      "valid": true,
+      "size_kb": 1148.2,
+      "triangles": 53752,
+      "meshes": 8,
+      "images": 24,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_lamp_cylinder",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Cylindrical Table Lamp",
+      "author": "Shabbir Merchant",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/268de6fe-b7a4-44b0-82f7-c5545ce610b5/",
+      "room": "Recibidor / Salón",
+      "valid": true,
+      "size_kb": 248.2,
+      "triangles": 32166,
+      "meshes": 3,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_lamp_corner_rgb",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Corner Lamp RGB",
+      "author": "Roland Schuller",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/e59d6ef7-7c07-43d1-b9ea-db61c3f92d1f/",
+      "room": "Habitación Gaming / Club VIP",
+      "valid": true,
+      "size_kb": 45.2,
+      "triangles": 1942,
+      "meshes": 2,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_lamp_corner_warm",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Corner Lamp Warm White",
+      "author": "Roland Schuller",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/c56c8e81-e9c8-481b-bb3d-61c783603652/",
+      "room": "Salón / Estudio Música / Suite",
+      "valid": true,
+      "size_kb": 45.2,
+      "triangles": 1942,
+      "meshes": 2,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chandelier_sputnik",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Color Chandelier SPUTNIK by Stilnovo",
+      "author": "YULIN LAND",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/7a38153e-9325-4a5e-9fd6-fa4804fbac28/",
+      "room": "Recibidor / Doble Altura Escalera",
+      "valid": true,
+      "size_kb": 520.5,
+      "triangles": 18936,
+      "meshes": 1,
+      "images": 4,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sconce_modern",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Wall Light",
+      "author": "abd3d ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/0d8f6d0a-a383-4476-bc1b-a8ae8ff22135/",
+      "room": "Suite Principal / Distribuidores",
+      "valid": true,
+      "size_kb": 484.4,
+      "triangles": 21168,
+      "meshes": 7,
+      "images": 15,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_mirror_organic",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Organic tubular mirror",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/38be32ec-d890-48f8-9aaf-a63631d96906/",
+      "room": "Recibidor / Distribuidor P+2",
+      "valid": true,
+      "size_kb": 75.4,
+      "triangles": 2464,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_bathtub_designer",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Freestanding designer bathtub.",
+      "author": "Joachim Bornemann",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/afd3a7ea-70aa-4525-b26d-d48db6978d1d/",
+      "room": "Mega Baño Spa P+2",
+      "valid": true,
+      "size_kb": 8525.2,
+      "triangles": 11110,
+      "meshes": 7,
+      "images": 17,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_anisotropy",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_bathrobe",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Bathrobe",
+      "author": "Alexander Handjiev",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/578a3dd0-6151-4386-8c11-460c6423e4a8/",
+      "room": "Mega Baño Spa P+2 / Baño Invitados",
+      "valid": true,
+      "size_kb": 528.0,
+      "triangles": 46158,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_hairdryer",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Hair Dryer Salerm 4200",
+      "author": "LifeLike3D ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/af73b3a4-63fb-49fb-8737-99e1df8b013c/",
+      "room": "Mega Baño Spa P+2 / Baño Invitados",
+      "valid": true,
+      "size_kb": 483.4,
+      "triangles": 37972,
+      "meshes": 8,
+      "images": 11,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp",
+        "KHR_materials_sheen"
+      ]
+    },
+    {
+      "id": "bk_perfume_dark",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Perfume Mockup G8",
+      "author": "Gilang Max",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/023a5fb3-46e9-4f5c-a4ee-a29f8e0c338e/",
+      "room": "Baños / Isla Vestidor",
+      "valid": true,
+      "size_kb": 92.8,
+      "triangles": 9192,
+      "meshes": 6,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_perfume_crystal",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Perfume Bottle",
+      "author": "3D Modeler",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/77fb719e-69fe-43f5-acb8-20f421419e2b/",
+      "room": "Mega Baño Spa / Vestidor",
+      "valid": true,
+      "size_kb": 81.9,
+      "triangles": 3700,
+      "meshes": 4,
+      "images": 9,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_ferrari_daytona",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Ferrari Daytona SP3",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/631a6f95-fb33-4102-8053-14904c8d1b83/",
+      "room": "Garaje de Lujo (Plaza 1)",
+      "valid": true,
+      "size_kb": 4272.8,
+      "triangles": 282770,
+      "meshes": 119,
+      "images": 188,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_ferrari_12cilindri",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Ferrari Dodici Cilindri",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/828d733c-8af7-4bda-a638-e885deda9d3c/",
+      "room": "Garaje de Lujo (Plaza 2)",
+      "valid": true,
+      "size_kb": 8812.1,
+      "triangles": 166812,
+      "meshes": 103,
+      "images": 23,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "KHR_texture_transform"
+      ]
+    },
+    {
+      "id": "bk_sonos_arc",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "SONOS Arc Sound Bar",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/1365f0ca-f107-441a-a251-de5fe8280015/",
+      "room": "Salón Cine / Suite Principal / Gimnasio",
+      "valid": true,
+      "size_kb": 1124.7,
+      "triangles": 75876,
+      "meshes": 10,
+      "images": 24,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sonos_sub",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "SONOS Sub Gen 3",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/bf829ab4-ee05-4b37-8816-76e90007a5af/",
+      "room": "Salón Cine / Estudio de Música",
+      "valid": true,
+      "size_kb": 331.7,
+      "triangles": 22028,
+      "meshes": 4,
+      "images": 12,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_speaker_canton",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Canton Reference 9dc",
+      "author": "sudd dendron",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/e416fb90-f61a-4297-830a-7858c9b30864/",
+      "room": "Estudio de Música / Estudio AV",
+      "valid": true,
+      "size_kb": 327.7,
+      "triangles": 17330,
+      "meshes": 2,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_edrums",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Electronic drum kit (low poly)",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/ec73293c-30da-46e7-bda6-fc12a597ab6b/",
+      "room": "Estudio de Música",
+      "valid": true,
+      "size_kb": 588.8,
+      "triangles": 63626,
+      "meshes": 10,
+      "images": 7,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_guitar_classic",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Classic Guitar",
+      "author": "Rohma Ansari",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/8e698ef0-7ab1-4fab-acd6-e5accda027c1/",
+      "room": "Estudio de Música",
+      "valid": true,
+      "size_kb": 1485.8,
+      "triangles": 141217,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_keyboard_mouse",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Wireless dell keyboard and mouse kit",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/03695be8-1139-4cc1-83c2-d7d4508e2e24/",
+      "room": "Estudio Audiovisual / Invitados",
+      "valid": true,
+      "size_kb": 1940.1,
+      "triangles": 181744,
+      "meshes": 8,
+      "images": 24,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_laptop",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Laptop",
+      "author": "Rohma Ansari",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/b147eaa3-47f4-4882-82b4-e338d8d84bb1/",
+      "room": "Estudio Audiovisual / Invitados / Suite",
+      "valid": true,
+      "size_kb": 192.6,
+      "triangles": 18616,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_iphone",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Iphone 17 Air",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/79452882-8740-4786-b78b-81862d28acbc/",
+      "room": "Mesillas / Isla Cocina / Escritorios",
+      "valid": true,
+      "size_kb": 28327.5,
+      "triangles": 15806,
+      "meshes": 14,
+      "images": 17,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "KHR_texture_transform"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "KHR_texture_transform"
+      ]
+    },
+    {
+      "id": "bk_arcade_cabinet",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Fighting Arcade Machine",
+      "author": "Roy aka RGB_V1 Guerra",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/f7b37f2c-c108-4ed8-ac46-8c55d7a82bfa/",
+      "room": "Club VIP Sótano",
+      "valid": true,
+      "size_kb": 1804.3,
+      "triangles": 15605,
+      "meshes": 15,
+      "images": 20,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_gaming_art",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Framed gaming art",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/b0aa3fa6-1298-4ba3-a731-c4769440aa77/",
+      "room": "Habitación Gaming",
+      "valid": true,
+      "size_kb": 3519.0,
+      "triangles": 27752,
+      "meshes": 3,
+      "images": 10,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_alarm_clock",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Digital Alarm Clock",
+      "author": "Faizan Khatri",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/514be0ba-c076-4b07-8d2c-bfa4a809a2b4/",
+      "room": "Suite Principal / Habitación Invitados",
+      "valid": true,
+      "size_kb": 90.6,
+      "triangles": 16688,
+      "meshes": 5,
+      "images": 5,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_texture_transform"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "EXT_texture_webp",
+        "KHR_texture_transform"
+      ]
+    },
+    {
+      "id": "bk_poker_chips",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Royal Bank Cash Game chips",
+      "author": "Joachim Bornemann",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/283aba87-8eef-4ea0-bd96-6cca40009fbb/",
+      "room": "Club VIP Sótano",
+      "valid": true,
+      "size_kb": 3438.7,
+      "triangles": 115536,
+      "meshes": 12,
+      "images": 36,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_dom_perignon",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Dom Perignon champagne bottle",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/92730f85-4553-4e45-8fb0-67e51fcd7762/",
+      "room": "Barra Club VIP / Comedor / Cocina",
+      "valid": true,
+      "size_kb": 590.0,
+      "triangles": 39534,
+      "meshes": 5,
+      "images": 10,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chandon",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Chandon champagne bottle",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/aea96d00-dff9-4069-a823-2778f47de1d7/",
+      "room": "Barra Club VIP / Porche BBQ",
+      "valid": true,
+      "size_kb": 357.0,
+      "triangles": 12070,
+      "meshes": 4,
+      "images": 12,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_wine_deloach",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "De Loach Wine bottle",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/4a0bd73f-7b4a-468b-9771-28e4335b7131/",
+      "room": "Cocina / Comedor / Porche BBQ",
+      "valid": true,
+      "size_kb": 508.2,
+      "triangles": 32114,
+      "meshes": 4,
+      "images": 10,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_wine_set",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Wine bottle with glasses",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/a7666bf4-96f1-496c-9b71-968669c1e4dc/",
+      "room": "Comedor / Porche BBQ / Mega Terraza",
+      "valid": true,
+      "size_kb": 1571.5,
+      "triangles": 19380,
+      "meshes": 8,
+      "images": 19,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_whiskey_glass",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Ballantine's whiskey glass",
+      "author": "Zoltán Péter Fáth",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/a6541fc8-feae-4a8d-bd26-7c57eef3c834/",
+      "room": "Barra Club VIP / Estudio Música",
+      "valid": true,
+      "size_kb": 137.6,
+      "triangles": 49260,
+      "meshes": 3,
+      "images": 0,
+      "ext_required": [
+        "KHR_draco_mesh_compression"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission"
+      ]
+    },
+    {
+      "id": "bk_martini_glass",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Martini Glass with strawberry",
+      "author": "Sepple ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/c2bb8165-ee39-409f-9f04-92c7fd6204aa/",
+      "room": "Barra Club VIP / Piscina",
+      "valid": true,
+      "size_kb": 930.0,
+      "triangles": 9280,
+      "meshes": 4,
+      "images": 12,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_glasses_pack",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Glasses Pack 1",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/5f6d14e2-7346-485c-a405-03ac3f179df2/",
+      "room": "Cocina / Barra Club VIP",
+      "valid": true,
+      "size_kb": 1100.5,
+      "triangles": 47264,
+      "meshes": 8,
+      "images": 24,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_chemex",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Chemex",
+      "author": "Nate Rupsis",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/35306285-155e-4cdc-907f-7d35be27d91f/",
+      "room": "Cocina (Rincón Café)",
+      "valid": true,
+      "size_kb": 5942.6,
+      "triangles": 20188,
+      "meshes": 6,
+      "images": 15,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_coffee_carafe",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Coffee Carafe",
+      "author": "Brian Pickens",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/aa4cfdcb-8d1a-47a6-a1b0-f9049bc357de/",
+      "room": "Cocina",
+      "valid": true,
+      "size_kb": 25.5,
+      "triangles": 3212,
+      "meshes": 1,
+      "images": 1,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_teapot_steel",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Teapot",
+      "author": "Kin Chen",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/ef856542-289b-44d2-a65c-07b0465e7828/",
+      "room": "Cocina",
+      "valid": true,
+      "size_kb": 66.3,
+      "triangles": 9584,
+      "meshes": 3,
+      "images": 0,
+      "ext_required": [
+        "KHR_draco_mesh_compression"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ]
+    },
+    {
+      "id": "bk_coffee_set",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Coffe set",
+      "author": "Zoltán Péter Fáth",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/6c1fbc9d-4d66-4635-875f-980e9eb107b2/",
+      "room": "Salón / Estudio Música / Cocina",
+      "valid": true,
+      "size_kb": 1026.5,
+      "triangles": 49412,
+      "meshes": 3,
+      "images": 9,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_anisotropy",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_watch_rolex",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Rolex submariner 116610",
+      "author": "Jayrenn Reeve",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/2f16de5e-a436-44a0-85a3-aed9a657cd74/",
+      "room": "Vestidor Principal (Isla Relojes)",
+      "valid": true,
+      "size_kb": 2783.8,
+      "triangles": 77888,
+      "meshes": 66,
+      "images": 117,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_watch_tissot",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Wristwatch TISSOT 1853 / PR100",
+      "author": "Joachim Bornemann",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/e868bf10-5ff5-4784-af49-6249525d42e7/",
+      "room": "Vestidor Principal (Isla Relojes)",
+      "valid": true,
+      "size_kb": 1368.3,
+      "triangles": 103472,
+      "meshes": 13,
+      "images": 11,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission",
+        "KHR_materials_specular",
+        "KHR_materials_ior",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_trinket_box",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Billie Agate Trinket Box",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/07da2e9c-a848-4e23-b05d-c62a19f1b428/",
+      "room": "Vestidor Principal / Suite Principal",
+      "valid": true,
+      "size_kb": 31.2,
+      "triangles": 3616,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_open_book",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "dl_open_book",
+      "author": "dleon3D León",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/62c5deaf-3d39-4a10-8c6d-24da0dfc8d88/",
+      "room": "Salón / Estudio Música / Suite Principal",
+      "valid": true,
+      "size_kb": 293.1,
+      "triangles": 21116,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sculpture_couple_book",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Couple sculpture with book",
+      "author": "Flareworks Studio",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/2775f26c-db26-4203-8745-5392afc8fea7/",
+      "room": "Salón / Recibidor / Distribuidor P+2",
+      "valid": true,
+      "size_kb": 775.4,
+      "triangles": 28296,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sculpture_bronze",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Couple Sculpture",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/0fafd07f-218a-4c9b-89b0-2ca9413175cb/",
+      "room": "Salón (Hornacinas) / Distribuidor",
+      "valid": true,
+      "size_kb": 235.3,
+      "triangles": 5592,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_sculpture_chrome",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Generic Sculpture",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/7f93f3e5-959b-4b14-af66-5ec70dfb4f2b/",
+      "room": "Recibidor / Suite Principal",
+      "valid": true,
+      "size_kb": 197.2,
+      "triangles": 3862,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_vase_marble",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Small Marble Vase",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/ae835537-0b62-4705-9fb7-bb75ca2d2089/",
+      "room": "Suite Principal / Salón",
+      "valid": true,
+      "size_kb": 477.7,
+      "triangles": 5564,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_vase_oval",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Oval Vase",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/1264ab5f-bc7e-42f1-80de-c129b72b6200/",
+      "room": "Cocina / Habitación Invitados",
+      "valid": true,
+      "size_kb": 221.9,
+      "triangles": 6640,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_vase_white_tall",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Tall Vase",
+      "author": "Seatla Morake",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/bddd56f3-4d98-4606-84d5-0cadef130161/",
+      "room": "Recibidor / Salón / Comedor",
+      "valid": true,
+      "size_kb": 130.5,
+      "triangles": 6780,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "EXT_texture_webp"
+      ]
+    },
+    {
+      "id": "bk_wall_clock_marble",
+      "ok": true,
+      "source": "BlenderKit",
+      "name": "Wall Clock",
+      "author": "abd3d ",
+      "license": "CC0 1.0",
+      "url": "https://www.blenderkit.com/asset-gallery-detail/36365c6e-d7db-4923-bc45-2615e19caaae/",
+      "room": "Cocina / Gimnasio / Lavandería",
+      "valid": true,
+      "size_kb": 598.8,
+      "triangles": 34656,
+      "meshes": 4,
+      "images": 3,
+      "ext_required": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp"
+      ],
+      "ext_used": [
+        "KHR_draco_mesh_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat"
+      ]
+    },
+    {
+      "id": "ph_ceramic_vase_01",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "ceramic_vase_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/ceramic_vase_01",
+      "room": "Salón / Comedor",
+      "valid": true,
+      "size_kb": 407.7,
+      "triangles": 10296,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_ceramic_vase_02",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "ceramic_vase_02",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/ceramic_vase_02",
+      "room": "Suite Principal / Baños",
+      "valid": true,
+      "size_kb": 731.6,
+      "triangles": 11128,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_potted_plant_01",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "potted_plant_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "room": "Salón / Recibidor / Patio Inglés",
+      "valid": true,
+      "size_kb": 6173.9,
+      "triangles": 176226,
+      "meshes": 4,
+      "images": 6,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_potted_plant_02",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "potted_plant_02",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "room": "Suite Principal / Estudio / Porche",
+      "valid": true,
+      "size_kb": 2570.5,
+      "triangles": 69806,
+      "meshes": 3,
+      "images": 6,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_anthurium",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "anthurium_botany_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/anthurium_botany_01",
+      "room": "Salón / Baño Spa / Distribuidor",
+      "valid": true,
+      "size_kb": 3160.2,
+      "triangles": 67152,
+      "meshes": 6,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ]
+    },
+    {
+      "id": "ph_calathea",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "calathea_orbifolia_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "room": "Suite Principal / Baño Spa",
+      "valid": true,
+      "size_kb": 1828.6,
+      "triangles": 16688,
+      "meshes": 5,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ]
+    },
+    {
+      "id": "ph_pachira",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "pachira_aquatica_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "room": "Recibidor / Salón / Estudio Música",
+      "valid": true,
+      "size_kb": 5013.0,
+      "triangles": 76914,
+      "meshes": 8,
+      "images": 6,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_fern",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "fern_02",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/fern_02",
+      "room": "Jardín / Patio Inglés / Piscina",
+      "valid": true,
+      "size_kb": 1116.8,
+      "triangles": 6232,
+      "meshes": 4,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_shrub_01",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "shrub_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/shrub_01",
+      "room": "Jardín / Piscina / Perímetro",
+      "valid": true,
+      "size_kb": 6715.3,
+      "triangles": 156012,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_shrub_02",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "shrub_02",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "room": "Jardín / Mega Terraza",
+      "valid": true,
+      "size_kb": 1917.2,
+      "triangles": 27254,
+      "meshes": 4,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_succulent",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "cheiridopsis_succulent",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/cheiridopsis_succulent",
+      "room": "Mega Terraza / Jardín",
+      "valid": true,
+      "size_kb": 4666.9,
+      "triangles": 82438,
+      "meshes": 9,
+      "images": 4,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_bronze_whale",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "bronze_whale_statue",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/bronze_whale_statue",
+      "room": "Salón (Hornacinas) / Recibidor",
+      "valid": true,
+      "size_kb": 2137.8,
+      "triangles": 3816,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_specular"
+      ]
+    },
+    {
+      "id": "ph_bronze_ray",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "bronze_ray_statue",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/bronze_ray_statue",
+      "room": "Distribuidor P+2 / Suite Principal",
+      "valid": true,
+      "size_kb": 1969.2,
+      "triangles": 1844,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_specular"
+      ]
+    },
+    {
+      "id": "ph_picture_frame",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "standing_picture_frame_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/standing_picture_frame_01",
+      "room": "Suite / Estudio / Invitados",
+      "valid": true,
+      "size_kb": 667.5,
+      "triangles": 1634,
+      "meshes": 1,
+      "images": 9,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_book_set",
+      "ok": false,
+      "err": ""
+    },
+    {
+      "id": "ph_coffee_table_round",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "coffee_table_round_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/coffee_table_round_01",
+      "room": "Balcón Norte / Suite",
+      "valid": true,
+      "size_kb": 1525.5,
+      "triangles": 4044,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_dartboard",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "dartboard",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/dartboard",
+      "room": "Club VIP Sótano",
+      "valid": true,
+      "size_kb": 2959.3,
+      "triangles": 6800,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_avocado",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "food_avocado_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/food_avocado_01",
+      "room": "Cocina",
+      "valid": true,
+      "size_kb": 570.5,
+      "triangles": 7743,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_pomegranate",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "food_pomegranate_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/food_pomegranate_01",
+      "room": "Cocina / Comedor",
+      "valid": true,
+      "size_kb": 595.5,
+      "triangles": 8142,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_pears",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "food_pears_asian_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/food_pears_asian_01",
+      "room": "Cocina / Comedor",
+      "valid": true,
+      "size_kb": 1679.9,
+      "triangles": 12572,
+      "meshes": 5,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_lime",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "food_lime_01",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/food_lime_01",
+      "room": "Barra Club VIP / Cocina",
+      "valid": true,
+      "size_kb": 564.8,
+      "triangles": 8100,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_croissant",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "croissant",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/croissant",
+      "room": "Cocina / Porche",
+      "valid": true,
+      "size_kb": 2048.6,
+      "triangles": 1990,
+      "meshes": 1,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "ph_bananas",
+      "ok": true,
+      "source": "Poly Haven",
+      "name": "bananas",
+      "author": "Poly Haven",
+      "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/bananas",
+      "room": "Cocina",
+      "valid": true,
+      "size_kb": 2417.9,
+      "triangles": 46868,
+      "meshes": 5,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "kh_chess_set",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "ABeautifulGame",
+      "author": "Khronos Group / Contributors",
+      "license": "CC0 / Khronos",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame",
+      "room": "Club VIP Sótano (Mesa Ajedrez)",
+      "valid": true,
+      "size_kb": 41970.6,
+      "triangles": 573952,
+      "meshes": 15,
+      "images": 33,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_volume"
+      ]
+    },
+    {
+      "id": "kh_watch_chrono",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "ChronographWatch",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos / Adobe)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch",
+      "room": "Vestidor Principal (Isla Relojes)",
+      "valid": true,
+      "size_kb": 7271.8,
+      "triangles": 100002,
+      "meshes": 13,
+      "images": 8,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_variants",
+        "KHR_texture_transform"
+      ]
+    },
+    {
+      "id": "kh_sunglasses",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "SunglassesKhronos",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos",
+      "room": "Vestidor Principal / Recibidor",
+      "valid": true,
+      "size_kb": 362.5,
+      "triangles": 13396,
+      "meshes": 8,
+      "images": 1,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_volume",
+        "KHR_materials_ior",
+        "KHR_materials_iridescence"
+      ]
+    },
+    {
+      "id": "kh_sneaker",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "MaterialsVariantsShoe",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Shopify / Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe",
+      "room": "Vestidor Principal (Zapatero)",
+      "valid": true,
+      "size_kb": 7650.0,
+      "triangles": 22700,
+      "meshes": 1,
+      "images": 5,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_variants"
+      ]
+    },
+    {
+      "id": "kh_vase_flowers",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "GlassVaseFlowers",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassVaseFlowers",
+      "room": "Comedor / Cocina",
+      "valid": true,
+      "size_kb": 1777.2,
+      "triangles": 10218,
+      "meshes": 3,
+      "images": 4,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_volume"
+      ]
+    },
+    {
+      "id": "kh_plant_pot",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "DiffuseTransmissionPlant",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant",
+      "room": "Estudio / Invitados / Baño Spa",
+      "valid": true,
+      "size_kb": 5624.1,
+      "triangles": 68409,
+      "meshes": 9,
+      "images": 7,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_lights_punctual",
+        "KHR_materials_diffuse_transmission"
+      ]
+    },
+    {
+      "id": "kh_teacup",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "DiffuseTransmissionTeacup",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionTeacup",
+      "room": "Suite Principal / Mega Terraza",
+      "valid": true,
+      "size_kb": 4682.6,
+      "triangles": 28184,
+      "meshes": 2,
+      "images": 6,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_diffuse_transmission"
+      ]
+    },
+    {
+      "id": "kh_lamp_iridescent",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "IridescenceLamp",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Wayfair / Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescenceLamp",
+      "room": "Salón / Habitación Invitados",
+      "valid": true,
+      "size_kb": 3988.2,
+      "triangles": 18866,
+      "meshes": 3,
+      "images": 3,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_volume",
+        "KHR_materials_iridescence",
+        "KHR_materials_ior"
+      ]
+    },
+    {
+      "id": "kh_water_bottle",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "WaterBottle",
+      "author": "Khronos Group / Contributors",
+      "license": "CC0 / Khronos",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle",
+      "room": "Gimnasio Sótano",
+      "valid": true,
+      "size_kb": 8756.5,
+      "triangles": 4510,
+      "meshes": 1,
+      "images": 4,
+      "ext_required": [],
+      "ext_used": []
+    },
+    {
+      "id": "kh_car_concept",
+      "ok": true,
+      "source": "Khronos glTF-Sample-Assets",
+      "name": "CarConcept",
+      "author": "Khronos Group / Contributors",
+      "license": "CC-BY-4.0 (Khronos)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "room": "Garaje de Lujo (Alternativo)",
+      "valid": true,
+      "size_kb": 11502.6,
+      "triangles": 213347,
+      "meshes": 97,
+      "images": 14,
+      "ext_required": [],
+      "ext_used": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_iridescence",
+        "KHR_materials_transmission",
+        "KHR_materials_variants",
+        "KHR_texture_transform"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "acg_calacatta",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Marble021",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Marble021",
+      "usage": "Mármol Calacatta (Baños, encimeras, isla vestidor)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "size_kb": 6107.1
+    },
+    {
+      "id": "acg_nero_marquina",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Onyx013",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Onyx013",
+      "usage": "Mármol Nero Marquina (Cocina, chimenea, barra club, piscina)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "size_kb": 7401.8
+    },
+    {
+      "id": "acg_travertine",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Travertine009",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Travertine009",
+      "usage": "Travertino contemporáneo (Mesas, revestimientos)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness",
+        "AmbientOcclusion"
+      ],
+      "size_kb": 6234.0
+    },
+    {
+      "id": "acg_boucle_light",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Fabric082A",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Fabric082A",
+      "usage": "Tapicería bouclé/lino marfil (Sofás, camas, cortinas)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness",
+        "AmbientOcclusion"
+      ],
+      "size_kb": 15022.7
+    },
+    {
+      "id": "acg_fabric_charcoal",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Fabric030",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Fabric030",
+      "usage": "Textil antracita contemporáneo (Alfombras, cabeceros, butacas)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness",
+        "AmbientOcclusion"
+      ],
+      "size_kb": 23155.6
+    },
+    {
+      "id": "acg_walnut_dark",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Wood067",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Wood067",
+      "usage": "Nogal oscuro natural (Carpintería, celosías, paneles)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "size_kb": 12247.4
+    },
+    {
+      "id": "acg_metal_black",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Metal046A",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Metal046A",
+      "usage": "Aluminio negro cepillado (Marcos, barandillas, grifería)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness",
+        "Metalness"
+      ],
+      "size_kb": 8205.8
+    },
+    {
+      "id": "acg_grass_med",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Grass005",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Grass005",
+      "usage": "Césped mediterráneo (Jardín y parcela)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness",
+        "AmbientOcclusion"
+      ],
+      "size_kb": 24400.6
+    },
+    {
+      "id": "acg_limestone_tile",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Tiles143",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Tiles143",
+      "usage": "Pavimento piedra caliza exterior (Terrazas, porche, solárium)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "size_kb": 10167.0
+    },
+    {
+      "id": "acg_concrete_arch",
+      "ok": true,
+      "source": "ambientCG",
+      "name": "Concrete034",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Concrete034",
+      "usage": "Hormigón arquitectónico fino (Garaje, zonas técnicas)",
+      "maps": [
+        "Color",
+        "NormalGL",
+        "Roughness"
+      ],
+      "size_kb": 5235.5
+    }
+  ]
+}

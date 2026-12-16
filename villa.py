@@ -13,7 +13,8 @@ class VillaHandler(SimpleHTTPRequestHandler):
     extensions_map = dict(SimpleHTTPRequestHandler.extensions_map,
                           **{".js": "text/javascript", ".css": "text/css",
                              ".hdr": "application/octet-stream", ".woff2": "font/woff2",
-                             ".svg": "image/svg+xml"})
+                             ".svg": "image/svg+xml", ".wasm": "application/wasm",
+                             ".glb": "model/gltf-binary"})
 
     def log_message(self, fmt, *args):
         if str(args[1]) not in {"200", "304"}:

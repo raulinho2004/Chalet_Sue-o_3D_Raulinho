@@ -127,16 +127,17 @@ export function kitchen(e){
    rim(k,6.997,1.267,z,.089,.006,brass)
    C(k,6.997,1.286,z,.09,.019,wood)
  }
- // Rinconera del café, con dos surtidores, tazas y bandeja ranurada.
+ // Rinconera del café, con dos surtidores, tazas y bandeja ranurada (reservada para la cafetera profesional GLB).
+ const coffeeCorner=new T.Group();k.add(coffeeCorner);m.reserve('bespoke_espresso_machine',coffeeCorner)
  for(const x of [7.829,7.977]){
-   C(k,x,1.143,18.826,.018,.079,steel)
-   C(k,x,1.058,18.811,.046,.077,white)
-   C(k,x,1.097,18.811,.041,.002,wood)
-   m.mesh(k,new T.TorusGeometry(.023,.005,6,21),white,x+.049,1.06,18.811)
+   C(coffeeCorner,x,1.143,18.826,.018,.079,steel)
+   C(coffeeCorner,x,1.058,18.811,.046,.077,white)
+   C(coffeeCorner,x,1.097,18.811,.041,.002,wood)
+   m.mesh(coffeeCorner,new T.TorusGeometry(.023,.005,6,21),white,x+.049,1.06,18.811)
  }
- B(k,7.9,1,18.82,.38,.04,.176,iron)
- for(let i=0;i<13;i++)B(k,7.736+.027*i,1.021,18.82,.006,.003,.15,steel)
- for(let i=0;i<4;i++)m.cyl(k,.01,.01,.012,M.ledWhite,7.817+.055*i,1.22,18.845,PI/2)
+ B(coffeeCorner,7.9,1,18.82,.38,.04,.176,iron)
+ for(let i=0;i<13;i++)B(coffeeCorner,7.736+.027*i,1.021,18.82,.006,.003,.15,steel)
+ for(let i=0;i<4;i++)m.cyl(coffeeCorner,.01,.01,.012,M.ledWhite,7.817+.055*i,1.22,18.845,PI/2)
  B(k,8.205,1.682,19.571,1.171,1.405,.072,wood)
  B(k,8.205,1.54,19.362,1.17,.029,.383,wood)
  B(k,8.205,1.52,19.22,1.08,.015,.022,M.ledWarm)

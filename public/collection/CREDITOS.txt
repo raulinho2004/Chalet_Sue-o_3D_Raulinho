@@ -1,94 +1,159 @@
-VILLA SITGES VOLADIZO
-Mobiliario y materiales del recorrido local
+VILLA SITGES VOLADIZO — NEXT GENERATION
+Créditos, fuentes y licencias de recursos 3D y materiales PBR locales
+======================================================================
 
-POLY HAVEN
-18 modelos y 5 materiales bajo CC0 1.0.
-https://polyhaven.com/license
-https://creativecommons.org/publicdomain/zero/1.0/
+1. MODELOS 3D (.glb en public/collection/)
+----------------------------------------------------------------------
+- bespoke_bbq_grill.glb | Bbq Grill | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_broadcast_mic.glb | Broadcast Mic | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_cinema_camera.glb | Cinema Camera | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_dj_deck.glb | Dj Deck | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_espresso_machine.glb | Espresso Machine | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_folded_wardrobe.glb | Folded Wardrobe | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_gaming_chair.glb | Gaming Chair | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_garage_cabinet.glb | Garage Cabinet | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_guest_bed.glb | Guest Bed | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_gym_bike.glb | Gym Bike | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_gym_dumbbells.glb | Gym Dumbbells | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_gym_treadmill.glb | Gym Treadmill | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_kettal_lounger.glb | Kettal Lounger | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_laundry_hamper.glb | Laundry Hamper | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_marble_fruit_bowl.glb | Marble Fruit Bowl | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_master_bed.glb | Master Bed | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_midi_synth.glb | Midi Synth | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_minotti_sofa_l.glb | Minotti Sofa L | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_olive_tree.glb | Olive Tree | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_ps5_console.glb | Ps5 Console | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_studio_softbox.glb | Studio Softbox | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_terrace_sofa_l.glb | Terrace Sofa L | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_towel_stack.glb | Towel Stack | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bespoke_wc_duravit.glb | Wc Duravit | Esculpido a medida (Villa Sitges) | Autor: Proyecto Villa Sitges | Licencia: CC0 1.0 | local
+- bk_alarm_clock.glb | Digital Alarm Clock | BlenderKit | Autor: Faizan Khatri | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/514be0ba-c076-4b07-8d2c-bfa4a809a2b4/
+- bk_arcade_cabinet.glb | Fighting Arcade Machine | BlenderKit | Autor: Roy aka RGB_V1 Guerra | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/f7b37f2c-c108-4ed8-ac46-8c55d7a82bfa/
+- bk_armchair_calin.glb | Calin Armchair | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/36ae9327-5ad0-40f4-8df7-9cf533b049d4/
+- bk_armchair_soave.glb | Soave armchair | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/7e479ebd-b069-4dbd-99ff-50adb2080a59/
+- bk_armchair_soave_arms.glb | Soave armchair with arms | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/5e2eaa50-821a-4fd2-9ed5-2433fe0f8b52/
+- bk_bathrobe.glb | Bathrobe | BlenderKit | Autor: Alexander Handjiev | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/578a3dd0-6151-4386-8c11-460c6423e4a8/
+- bk_bathtub_designer.glb | Freestanding designer bathtub. | BlenderKit | Autor: Joachim Bornemann | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/afd3a7ea-70aa-4525-b26d-d48db6978d1d/
+- bk_bench_marina.glb | Marina Bench without Backrest | BlenderKit | Autor: FortaMesh Moezzi | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/722988c3-67ad-497d-84ea-7b5408b05d38/
+- bk_bugatti_chiron.glb | Bugatti Chiron | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/95aa5be6-88df-4ff8-ac43-0475dd496809/
+- bk_chair_360.glb | Trecento Sessanta | BlenderKit | Autor: polimesh  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/2762707d-892d-4fd1-8ce6-5460da1f0b5a/
+- bk_chair_ch29.glb | Carl-hansen-son CHAIR 29 | BlenderKit | Autor: polimesh  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/dfdffe2b-4c26-4c33-9f13-784fe54c5570/
+- bk_chair_office.glb | Office Chair | BlenderKit | Autor: abd3d  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/eaeba31c-8d32-4d47-b3ce-2a494ce2b17f/
+- bk_chair_teo.glb | Vincent shepard Teo | BlenderKit | Autor: polimesh  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/9df5c46e-cadf-4c15-816c-31ef905892ee/
+- bk_chandelier_sputnik.glb | Color Chandelier SPUTNIK by Stilnovo | BlenderKit | Autor: YULIN LAND | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/7a38153e-9325-4a5e-9fd6-fa4804fbac28/
+- bk_chandon.glb | Chandon champagne bottle | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/aea96d00-dff9-4069-a823-2778f47de1d7/
+- bk_chemex.glb | Chemex | BlenderKit | Autor: Nate Rupsis | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/35306285-155e-4cdc-907f-7d35be27d91f/
+- bk_coffee_carafe.glb | Coffee Carafe | BlenderKit | Autor: Brian Pickens | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/aa4cfdcb-8d1a-47a6-a1b0-f9049bc357de/
+- bk_coffee_set.glb | Coffe set | BlenderKit | Autor: Zoltán Péter Fáth | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/6c1fbc9d-4d66-4635-875f-980e9eb107b2/
+- bk_console_lugo.glb | Lugo Sideboard | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/ecd82d1f-1034-42c8-91cd-20fa6c8a478e/
+- bk_cushion_modern.glb | Pillow Orange Washed Cotton | BlenderKit | Autor: Julia  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/5ce55a56-3d85-4e30-bbc3-754e8909fc19/
+- bk_dom_perignon.glb | Dom Perignon champagne bottle | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/92730f85-4553-4e45-8fb0-67e51fcd7762/
+- bk_edrums.glb | Electronic drum kit (low poly) | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/ec73293c-30da-46e7-bda6-fc12a597ab6b/
+- bk_ferrari_12cilindri.glb | Ferrari Dodici Cilindri | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/828d733c-8af7-4bda-a638-e885deda9d3c/
+- bk_gaming_art.glb | Framed gaming art | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/b0aa3fa6-1298-4ba3-a731-c4769440aa77/
+- bk_glasses_pack.glb | Glasses Pack 1 | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/5f6d14e2-7346-485c-a405-03ac3f179df2/
+- bk_guitar_classic.glb | Classic Guitar | BlenderKit | Autor: Rohma Ansari | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/8e698ef0-7ab1-4fab-acd6-e5accda027c1/
+- bk_hairdryer.glb | Hair Dryer Salerm 4200 | BlenderKit | Autor: LifeLike3D  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/af73b3a4-63fb-49fb-8737-99e1df8b013c/
+- bk_keyboard_mouse.glb | Wireless dell keyboard and mouse kit | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/03695be8-1139-4cc1-83c2-d7d4508e2e24/
+- bk_lamp_corner_rgb.glb | Corner Lamp RGB | BlenderKit | Autor: Roland Schuller | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/e59d6ef7-7c07-43d1-b9ea-db61c3f92d1f/
+- bk_lamp_corner_warm.glb | Corner Lamp Warm White | BlenderKit | Autor: Roland Schuller | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/c56c8e81-e9c8-481b-bb3d-61c783603652/
+- bk_lamp_cylinder.glb | Cylindrical Table Lamp | BlenderKit | Autor: Shabbir Merchant | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/268de6fe-b7a4-44b0-82f7-c5545ce610b5/
+- bk_lamp_geometric.glb | Geometric night light | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/a68b690c-fa71-4f41-9d6a-26b5fb87fbf8/
+- bk_lamp_tubular.glb | Tubular floor lamp_DL | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/a71f876f-09bd-47a0-b557-6037a642ae9c/
+- bk_laptop.glb | Laptop | BlenderKit | Autor: Rohma Ansari | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/b147eaa3-47f4-4882-82b4-e338d8d84bb1/
+- bk_martini_glass.glb | Martini Glass with strawberry | BlenderKit | Autor: Sepple  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/c2bb8165-ee39-409f-9f04-92c7fd6204aa/
+- bk_mirror_organic.glb | Organic tubular mirror | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/38be32ec-d890-48f8-9aaf-a63631d96906/
+- bk_open_book.glb | dl_open_book | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/62c5deaf-3d39-4a10-8c6d-24da0dfc8d88/
+- bk_perfume_crystal.glb | Perfume Bottle | BlenderKit | Autor: 3D Modeler | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/77fb719e-69fe-43f5-acb8-20f421419e2b/
+- bk_perfume_dark.glb | Perfume Mockup G8 | BlenderKit | Autor: Gilang Max | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/023a5fb3-46e9-4f5c-a4ee-a29f8e0c338e/
+- bk_poker_chips.glb | Royal Bank Cash Game chips | BlenderKit | Autor: Joachim Bornemann | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/283aba87-8eef-4ea0-bd96-6cca40009fbb/
+- bk_pouf_boucle.glb | Modern Fabric Pouf | BlenderKit | Autor: Kamil Macieja | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/c0afe8be-94f7-4c7d-929c-8d8d0a36d7de/
+- bk_sconce_modern.glb | Wall Light | BlenderKit | Autor: abd3d  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/0d8f6d0a-a383-4476-bc1b-a8ae8ff22135/
+- bk_sculpture_bronze.glb | Couple Sculpture | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/0fafd07f-218a-4c9b-89b0-2ca9413175cb/
+- bk_sculpture_chrome.glb | Generic Sculpture | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/7f93f3e5-959b-4b14-af66-5ec70dfb4f2b/
+- bk_sculpture_couple_book.glb | Couple sculpture with book | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/2775f26c-db26-4203-8745-5392afc8fea7/
+- bk_sofa_cotton.glb | Cotton Sofa | BlenderKit | Autor: Muhammed Ismayil | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/b392d0fb-a04c-41da-9f13-831d91a63ed0/
+- bk_sofa_leather_cream.glb | Leather Sofa | BlenderKit | Autor: Muhammed Ismayil | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/6c59319d-a7b6-470b-a0f9-981083a415ae/
+- bk_sofa_vip_led.glb | Modern Sofa | BlenderKit | Autor: Slinc_HD Janzen | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/7735edce-8a5c-465d-a057-1e05858e6654/
+- bk_sofa_wade.glb | Sofa Wade | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/02aaaefc-be90-494d-8705-7f6685a7c780/
+- bk_sonos_arc.glb | SONOS Arc Sound Bar | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/1365f0ca-f107-441a-a251-de5fe8280015/
+- bk_sonos_sub.glb | SONOS Sub Gen 3 | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/bf829ab4-ee05-4b37-8816-76e90007a5af/
+- bk_speaker_canton.glb | Canton Reference 9dc | BlenderKit | Autor: sudd dendron | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/e416fb90-f61a-4297-830a-7858c9b30864/
+- bk_stool_bar.glb | Bar Stool | BlenderKit | Autor: LifeLike3D  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/d889e3b1-6e86-48c6-bc5e-c6beeae322fc/
+- bk_stool_tauari.glb | Tauari stool | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/7ea8739c-f46c-4496-af13-840a0dc6978a/
+- bk_table_flatiron.glb | FLATIRON TABLE | BlenderKit | Autor: Akshay Gawarikar | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/5657fd6b-b4d0-4325-8bd8-609fd94be196/
+- bk_table_glass_modern.glb | Modern coffee table | BlenderKit | Autor: Zoltán Péter Fáth | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/ae1bbe53-c7c0-4f57-8181-34470815acb2/
+- bk_table_imperial_black.glb | Imperial black coffee table | BlenderKit | Autor: Vixymiles  | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/8748915a-beb5-45fe-a92c-0659478b6690/
+- bk_table_noguchi.glb | Noguchi coffee table | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/499820e7-b642-4756-9042-73604627b3f1/
+- bk_table_outdoor_modern.glb | Modern Coffee Table | BlenderKit | Autor: FortaMesh Moezzi | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/b6bdc26a-36bb-4be3-8f64-312836aae79b/
+- bk_table_round_walnut.glb | Circular Wood Coffe Table | BlenderKit | Autor: Jesús Snz | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/38a3167b-6584-4e90-b04c-af3cabf27a06/
+- bk_table_toco.glb | Toco table collection | BlenderKit | Autor: dleon3D León | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/183d3f97-e1e6-4cb1-8147-625781b2e1c0/
+- bk_teapot_steel.glb | Teapot | BlenderKit | Autor: Kin Chen | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/ef856542-289b-44d2-a65c-07b0465e7828/
+- bk_trinket_box.glb | Billie Agate Trinket Box | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/07da2e9c-a848-4e23-b05d-c62a19f1b428/
+- bk_vase_marble.glb | Small Marble Vase | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/ae835537-0b62-4705-9fb7-bb75ca2d2089/
+- bk_vase_oval.glb | Oval Vase | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/1264ab5f-bc7e-42f1-80de-c129b72b6200/
+- bk_vase_white_tall.glb | Tall Vase | BlenderKit | Autor: Seatla Morake | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/bddd56f3-4d98-4606-84d5-0cadef130161/
+- bk_watch_rolex.glb | Rolex submariner 116610 | BlenderKit | Autor: Jayrenn Reeve | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/2f16de5e-a436-44a0-85a3-aed9a657cd74/
+- bk_watch_tissot.glb | Wristwatch TISSOT 1853 / PR100 | BlenderKit | Autor: Joachim Bornemann | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/e868bf10-5ff5-4784-af49-6249525d42e7/
+- bk_whiskey_glass.glb | Ballantine's whiskey glass | BlenderKit | Autor: Zoltán Péter Fáth | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/a6541fc8-feae-4a8d-bd26-7c57eef3c834/
+- bk_wine_deloach.glb | De Loach Wine bottle | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/4a0bd73f-7b4a-468b-9771-28e4335b7131/
+- bk_wine_set.glb | Wine bottle with glasses | BlenderKit | Autor: Flareworks Studio | Licencia: CC0 1.0 | https://www.blenderkit.com/asset-gallery-detail/a7666bf4-96f1-496c-9b71-968669c1e4dc/
+- ceramic_vase_03.glb | Ceramic Vase 03 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/ceramic_vase_03
+- desk_lamp_arm_01.glb | Desk Lamp Arm 01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/desk_lamp_arm_01
+- food_apple_01.glb | Food Apple 01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/food_apple_01
+- kh_lamp_iridescent.glb | IridescenceLamp | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Wayfair / Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescenceLamp
+- kh_plant_pot.glb | DiffuseTransmissionPlant | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant
+- kh_sneaker.glb | MaterialsVariantsShoe | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Shopify / Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
+- kh_sunglasses.glb | SunglassesKhronos | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos
+- kh_teacup.glb | DiffuseTransmissionTeacup | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionTeacup
+- kh_vase_flowers.glb | GlassVaseFlowers | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Khronos) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassVaseFlowers
+- kh_watch_chrono.glb | ChronographWatch | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC-BY-4.0 (Khronos / Adobe) | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch
+- kh_water_bottle.glb | WaterBottle | Khronos glTF-Sample-Assets | Autor: Khronos Group / Contributors | Licencia: CC0 / Khronos | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle
+- lemon.glb | Lemon | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/lemon
+- ph_anthurium.glb | anthurium_botany_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/anthurium_botany_01
+- ph_avocado.glb | food_avocado_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/food_avocado_01
+- ph_bananas.glb | bananas | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/bananas
+- ph_book_set.glb | Book Encyclopedia Set 01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/book_encyclopedia_set_01
+- ph_bronze_ray.glb | bronze_ray_statue | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/bronze_ray_statue
+- ph_bronze_whale.glb | bronze_whale_statue | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/bronze_whale_statue
+- ph_calathea.glb | calathea_orbifolia_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/calathea_orbifolia_01
+- ph_ceramic_vase_01.glb | ceramic_vase_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/ceramic_vase_01
+- ph_ceramic_vase_02.glb | ceramic_vase_02 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/ceramic_vase_02
+- ph_coffee_table_round.glb | coffee_table_round_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/coffee_table_round_01
+- ph_croissant.glb | croissant | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/croissant
+- ph_dartboard.glb | dartboard | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/dartboard
+- ph_fern.glb | fern_02 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/fern_02
+- ph_lime.glb | food_lime_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/food_lime_01
+- ph_pachira.glb | pachira_aquatica_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/pachira_aquatica_01
+- ph_pears.glb | food_pears_asian_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/food_pears_asian_01
+- ph_picture_frame.glb | standing_picture_frame_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/standing_picture_frame_01
+- ph_pomegranate.glb | food_pomegranate_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/food_pomegranate_01
+- ph_potted_plant_01.glb | potted_plant_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/potted_plant_01
+- ph_potted_plant_02.glb | potted_plant_02 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/potted_plant_02
+- ph_shrub_01.glb | shrub_01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/shrub_01
+- ph_shrub_02.glb | shrub_02 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/shrub_02
+- ph_succulent.glb | cheiridopsis_succulent | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/cheiridopsis_succulent
+- potted_plant_04.glb | Potted Plant 04 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/potted_plant_04
+- wine_bottles_01.glb | Wine Bottles 01 | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/wine_bottles_01
+- wooden_cutting_board.glb | Wooden Cutting Board | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/wooden_cutting_board
 
-Se han empaquetado los archivos glTF, las mallas y los mapas originales de los modelos en contenedores GLB. En el visor se ajustan el tamaño, la orientación y algunos acabados y colores. Para las superficies se usan mapas de albedo, normales y rugosidad.
+2. MATERIALES PBR 2K (.jpg en public/collection/ y public/collection/pbr/)
+----------------------------------------------------------------------
+- smoked_walnut_veneer | Smoked Walnut Veneer | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/smoked_walnut_veneer
+- slate_floor | Slate Floor | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/slate_floor
+- rubber_tiles | Rubber Tiles | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/rubber_tiles
+- leather_white | Leather White (tintado antracita) | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/leather_white
+- rough_linen | Rough Linen | Poly Haven | Autor: Poly Haven | Licencia: CC0 1.0 | https://polyhaven.com/a/rough_linen
+- acg_boucle_light (Fabric082A) | Tapicería bouclé/lino marfil (Sofás, camas, cortinas) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Fabric082A
+- acg_calacatta (Marble021) | Mármol Calacatta (Baños, encimeras, isla vestidor) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Marble021
+- acg_concrete_arch (Concrete034) | Hormigón arquitectónico fino (Garaje, zonas técnicas) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Concrete034
+- acg_fabric_charcoal (Fabric030) | Textil antracita contemporáneo (Alfombras, cabeceros, butacas) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Fabric030
+- acg_grass_med (Grass005) | Césped mediterráneo (Jardín y parcela) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Grass005
+- acg_limestone_tile (Tiles143) | Pavimento piedra caliza exterior (Terrazas, porche, solárium) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Tiles143
+- acg_metal_black (Metal046A) | Aluminio negro cepillado (Marcos, barandillas, grifería) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Metal046A
+- acg_nero_marquina (Onyx013) | Mármol Nero Marquina (Cocina, chimenea, barra club, piscina) | ambientCG | Autor: ambientCG (Lennart Demes) | Licencia: CC0 1.0 | https://ambientcg.com/view?id=Onyx013
 
-Dining Chair 02 — James Ray Cock
-https://polyhaven.com/a/dining_chair_02
-
-Modern Arm Chair 01 — Vibrant Nordic
-https://polyhaven.com/a/modern_arm_chair_01
-
-Mid Century Lounge Chair — Kuutti Siitonen
-https://polyhaven.com/a/mid_century_lounge_chair
-
-Modern Coffee Table 01 — Amin
-https://polyhaven.com/a/modern_coffee_table_01
-
-Potted Plant 04 — James Ray Cock
-https://polyhaven.com/a/potted_plant_04
-
-Throw Pillows 01 — Serhii Khromov
-https://polyhaven.com/a/throw_pillows_01
-
-Wine Bottles 01 — Rico Cilliers, Jurita Burger
-https://polyhaven.com/a/wine_bottles_01
-
-Wicker Basket 02 — Kuutti Siitonen
-https://polyhaven.com/a/wicker_basket_02
-
-Gaming Console — Sean Buckley
-https://polyhaven.com/a/gaming_console
-
-Wooden Cutting Board — Kuutti Siitonen
-https://polyhaven.com/a/wooden_cutting_board
-
-Ceramic Vase 03 — James Ray Cock
-https://polyhaven.com/a/ceramic_vase_03
-
-Vintage Video Camera — James Ray Cock, Jenelle van Heerden
-https://polyhaven.com/a/vintage_video_camera
-
-Wooden Bowl 01 — Oliver Harries
-https://polyhaven.com/a/wooden_bowl_01
-
-Food Apple 01 — Oliver Harries
-https://polyhaven.com/a/food_apple_01
-
-Lemon — Kuutti Siitonen
-https://polyhaven.com/a/lemon
-
-Desk Lamp Arm 01 — Yann Kervran, Kuutti Siitonen
-https://polyhaven.com/a/desk_lamp_arm_01
-
-Side Table 01 — James Ray Cock
-https://polyhaven.com/a/side_table_01
-
-Metal Tool Chest — Yann Kervran, John Hutcheson
-https://polyhaven.com/a/metal_tool_chest
-
-Smoked Walnut Veneer — Jenelle van Heerden
-https://polyhaven.com/a/smoked_walnut_veneer
-
-Slate Floor — Dimitrios Savva
-https://polyhaven.com/a/slate_floor
-
-Rough Linen — colormass, Rico Cilliers
-https://polyhaven.com/a/rough_linen
-
-Rubber Tiles — Amal Kumar
-https://polyhaven.com/a/rubber_tiles
-
-Leather White — Rob Tuytel
-https://polyhaven.com/a/leather_white
-
-KHRONOS GROUP · glTF Sample Assets
-
-Sheen Chair
-© 2020 Wayfair, LLC. Autor Eric Chadwick.
-CC0 1.0. https://creativecommons.org/publicdomain/zero/1.0/
-https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
-El visor ajusta la escala y el color del terciopelo.
-
-Sheen Wood Leather Sofa
-© 2024 Darmstadt Graphics Group GmbH. Mejoras de Eric Chadwick.
-Creative Commons Attribution 4.0 International
-https://creativecommons.org/licenses/by/4.0/
-Modelo original de Fran Calvente, 2021, de dominio público bajo CC0 1.0.
-https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenWoodLeatherSofa
-El archivo se distribuye íntegro. El visor modifica las proporciones, la orientación y el tono del armazón para el estudio de música.
+3. DECODIFICADOR LOCAL
+----------------------------------------------------------------------
+- Google Draco glTF WASM Decoder (public/draco/) | Apache-2.0 | incluido desde three.js

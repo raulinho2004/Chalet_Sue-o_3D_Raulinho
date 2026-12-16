@@ -649,9 +649,10 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.models.buildEditingDesk(g, 9.85, Y, 22.8, -Math.PI / 2);
       this.models.buildGearCabinet(g, 6.2, Y, 20.32, 0);
       this.models.buildFlightCases(g, 7.6, Y, 20.6);
-      this.box(g, 5.0, Y, 25.35, 7.6, Y + 0.42, 26.25, M.fabricCharc);
-      this.box(g, 5.0, Y + 0.42, 26.05, 7.6, Y + 0.84, 26.30, M.fabricCharc);
-      this.models.reserve('modern_coffee_table_01',this.box(g,5.6,Y+.34,24.55,7,Y+.4,25.1,M.neroMarquina))
+      this.models.reserve('bk_sofa_wade',
+        this.box(g, 5.0, Y, 25.35, 7.6, Y + 0.42, 26.25, M.fabricCharc),
+        this.box(g, 5.0, Y + 0.42, 26.05, 7.6, Y + 0.84, 26.30, M.fabricCharc));
+      this.models.reserve('bk_table_flatiron',this.box(g,5.6,Y+.34,24.55,7,Y+.4,25.1,M.neroMarquina))
 
       // 2. ESTUDIO DE MÚSICA + CABINA + DISCOS DE ORO/PLATINO + TOCADISCOS + ZONA JAM!
       this.box(g, 2.6, Y, 11.55, 9.8, Y + H, 11.62, M.woodDark);
@@ -669,10 +670,10 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.models.buildGoldRecord(g, 5.5, Y + 1.72, 19.6605, Math.PI, false);
       this.models.buildGoldRecord(g, 6.4, Y + 1.72, 19.6605, Math.PI, true);
       this.box(g, 3.6, Y + 0.01, 16.5, 7.4, Y + 0.03, 19.4, M.fabricCharc, { cast: false });
-      this.models.reserve('SheenWoodLeatherSofa',
+      this.models.reserve('bk_sofa_wade',
         this.box(g,4,Y,18.3,7.2,Y+.42,19.35,M.fabricCharc),
         this.box(g,4,Y+.42,19.1,7.2,Y+.85,19.4,M.fabricCharc))
-      this.models.reserve('modern_coffee_table_01',this.box(g,4.8,Y+.34,17,6.3,Y+.4,17.7,M.neroMarquina))
+      this.models.reserve('bk_table_noguchi',this.box(g,4.8,Y+.34,17,6.3,Y+.4,17.7,M.neroMarquina))
       this.models.addCeilingCoveAndDownlights(g, 2.6, 9.8, Y + H, 11.7, 17.2, M.ledWarm, [[7.6, 13.8], [5.5, 17.8]]);
 
       // 3. SALA GAMING «TEAL & ORANGE» + FOSEADO NARANJA + POUF + ALFOMBRA!
@@ -687,9 +688,10 @@ import { panel, outfit, makeAccess } from './interior.js'
 
       // 4. HABITACIÓN INVITADOS + 2 BAÑOS P+1 100% EQUIPADOS!
       this.box(g, 19.2, Y + 0.01, 12.4, 23.0, Y + 0.03, 15.8, M.fabricLight, { cast: false });
-      this.box(g, 19.3, Y, 12.8, 21.7, Y + 0.44, 15.2, M.fabricCharc);
-      this.box(g, 19.35, Y + 0.44, 12.9, 21.65, Y + 0.64, 15.1, M.porcelainW);
-      this.box(g, 20.85, Y + 0.60, 12.95, 21.62, Y + 0.68, 15.05, M.fabricDark);
+      this.models.reserve('bespoke_guest_bed',
+        this.box(g, 19.3, Y, 12.8, 21.7, Y + 0.44, 15.2, M.fabricCharc),
+        this.box(g, 19.35, Y + 0.44, 12.9, 21.65, Y + 0.64, 15.1, M.porcelainW),
+        this.box(g, 20.85, Y + 0.60, 12.95, 21.62, Y + 0.68, 15.05, M.fabricDark));
       this.box(g, 19.2, Y, 12.6, 19.38, Y + 1.38, 15.4, M.fabricCharc);
       [12.3, 15.39].forEach(nz => {
         this.box(g, 19.25, Y + 0.34, nz - 0.16, 19.75, Y + 0.54, nz + 0.12, M.blackMetal);
@@ -706,8 +708,8 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.models.buildP1SharedBath(g, Y, H);
       this.models.buildP1GuestBath(g, Y, H);
 
-      // Forjado techo P+1 -> P+2 respetando hueco escalera (14.8..19.0, 21.1..26.4)
-      this.box(g, 2.0, Y + H, 10.9, 26.6, Y + H + 0.35, 20.2, M.stuccoWhite, { ceilingOf: 'f1' });
+      // Forjado techo P+1 -> P+2 respetando hueco escalera (14.8..19.0, 21.1..26.4); 15mm bajo el pavimento exterior de la terraza para evitar Z-fighting.
+      this.box(g, 2.0, Y + H, 10.9, 26.6, Y + H + 0.335, 20.2, M.stuccoWhite, { ceilingOf: 'f1' });
       this.box(g, 2.0, Y + H, 19.8, 14.8, Y + H + 0.35, 27.0, M.stuccoWhite, { ceilingOf: 'f1' });
       this.box(g, 14.8, Y + H, 19.8, 19.4, Y + H + 0.35, 21.1, M.stuccoWhite, { ceilingOf: 'f1' });
     }

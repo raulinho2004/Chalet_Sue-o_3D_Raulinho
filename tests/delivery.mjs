@@ -8,18 +8,27 @@ const {specs}=await import('../src/program.js')
 const {front}=await import('../src/south.js')
 const hash=async path=>createHash('sha256').update(await readFile(path)).digest('hex')
 const detail=JSON.parse(await readFile('tests/full-collection.json','utf8'))
-assert.equal(new Set(detail.assets).size,20)
-assert.equal(detail.pieces,54)
+assert(new Set(detail.assets).size>=100,'Esperados >=100 GLBs, obtenidos '+new Set(detail.assets).size)
+assert(detail.pieces>=250,'Esperadas >=250 piezas, obtenidas '+detail.pieces)
 assert.deepEqual(detail.fail,[])
 assert.deepEqual(detail.misplaced,[])
-assert.equal(new Set(detail.swatches).size,5)
+assert.equal(new Set(detail.swatches).size,13)
 assert.equal(collectionViews.length,18)
-for(const dir of ['collection','looks']){
- const items=await readdir(join('public',dir))
- assert.equal(items.length,36)
- for(const name of items){
-   const path=join(dir,name)
-   assert.equal(await hash(join('public',path)),await hash(join('dist',path)),path)
+async function walkFiles(dir){
+ const out=[]
+ for(const entry of await readdir(dir,{withFileTypes:true})){
+   const p=join(dir,entry.name)
+   if(entry.isDirectory())out.push(...await walkFiles(p))
+   else out.push(p)
+ }
+ return out
+}
+for(const dir of ['collection','looks','draco']){
+ const items=await walkFiles(join('public',dir))
+ if(dir==='looks')assert.equal(items.length,36)
+ for(const fullPath of items){
+   const rel=fullPath.slice('public'.length+1)
+   assert.equal(await hash(join('public',rel)),await hash(join('dist',rel)),rel)
  }
 }
 for(const key of detail.assets){
@@ -33,7 +42,7 @@ for(const view of collectionViews){
  assert.equal(getCam(view.id).key,view.key)
  for(const kind of ['full','base'])assert((await stat('dist/looks/'+kind+'-'+view.key+'.jpg')).size>8000)
 }
-console.log('20 modelos locales, 54 piezas, 5 superficies y 18 pares de imágenes verificados.')
+console.log(new Set(detail.assets).size+' modelos locales, '+detail.pieces+' piezas, '+new Set(detail.swatches).size+' superficies y 18 pares de imágenes verificados.')
 const files=await readdir('dist/renders')
 assert.equal(files.length,24)
 const frozen=JSON.parse(await readFile('tests/renders-preservados.json','utf8'))

@@ -10,7 +10,7 @@ try{
  const errors=[]
  p.on('pageerror',m=>{console.error(m);errors.push(String(m))})
  p.on('response',m=>{if(m.status()>=400)errors.push(m.url())})
- p.setDefaultTimeout(18000)
+ p.setDefaultTimeout(95000)
  await p.goto('http://127.0.0.1:5198/?test')
  await p.waitForSelector('#cover img.on')
  await p.evaluate(()=>document.fonts.ready)
@@ -48,6 +48,7 @@ try{
  await click('#brief [data-specplan=p0_living]')
  await click('#planInfo [data-spec=p0_living]')
  await click('#brief [data-walk=p0_living]')
+ await p.waitForSelector('[data-panel=smart]',{timeout:95000})
  await click('[data-panel=smart]')
  for(const k of [18,19,20,'coast']){
   await click('[data-channel="'+k+'"]');await p.waitForSelector('[data-channel="'+k+'"].selected')

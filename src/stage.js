@@ -15,6 +15,53 @@ import {surface,environment,batch,bake} from './materials.js'
 import {base,getCam,planeAt,floors,doors,rooms,getRoom} from './site.js'
 const V=T.Vector3,lerp=T.MathUtils.lerp
 export const world=([x,y,z])=>new V(x-15,y,z-17)
+
+// Perfiles gráficos escalables desde PCs modestos (Rendimiento) hasta NVIDIA RTX 3090 (Ultra / Cinemático / Fotografía)
+export const PROFILES={
+ performance:{label:'Rendimiento',desc:'PCs modestos · Máxima fluidez',pixelRatio:1,msaa:0,post:false,aoScale:0,aoSamples:0,bloom:false,shadow:1024,spots:4,mirrors:false,poolReflect:false,propDist:7,midDist:16,propShadows:false},
+ high:{label:'Alto',desc:'Equilibrio calidad y velocidad',pixelRatio:1.15,msaa:2,post:true,aoScale:.45,aoSamples:6,bloom:true,shadow:2048,spots:6,mirrors:true,poolReflect:true,propDist:11,midDist:28,propShadows:false},
+ ultra:{label:'Ultra',desc:'RTX 3090 · >60 FPS en 1440p',pixelRatio:1.35,msaa:2,post:true,aoScale:.56,aoSamples:8,bloom:true,shadow:4096,spots:8,mirrors:true,poolReflect:true,propDist:13.5,midDist:36,propShadows:false},
+ cinematic:{label:'Cinemático',desc:'Máxima calidad interactiva',pixelRatio:1.75,msaa:2,post:true,aoScale:.78,aoSamples:14,bloom:true,shadow:4096,spots:8,mirrors:true,poolReflect:true,propDist:24,midDist:65,propShadows:true},
+ photo:{label:'Fotografía',desc:'Trazado de rayos 4K progresivo',pixelRatio:1.5,msaa:2,post:true,aoScale:.85,aoSamples:12,bloom:true,shadow:4096,spots:8,mirrors:true,poolReflect:true,propDist:140,midDist:140,propShadows:true}
+}
+
+function detectProfile(gl){
+ try{
+   const q=new URLSearchParams(location.search).get('profile')
+   if(q&&PROFILES[q])return q
+   const saved=localStorage.getItem('villa_profile')
+   if(saved&&PROFILES[saved]&&saved!=='photo')return saved
+ }catch{}
+ try{
+   const ctx=gl.getContext()
+   const dbg=ctx.getExtension('WEBGL_debug_renderer_info')
+   const gpu=dbg?String(ctx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||''):''
+   if(/RTX\s*(30[789]0|40[6789]0|50[789]0)|RX\s*(6[89]00|7[89]00|9070)|Apple M[234]\s*(Pro|Max|Ultra)/i.test(gpu))return 'ultra'
+   if(/SwiftShader|llvmpipe|Intel.*(HD|UHD|Iris\s*Plus)|Mali|Adreno|Mesa|Software/i.test(gpu))return 'performance'
+ }catch{}
+ return 'high'
+}
+
+// Mapa PMREM cálido para el sótano sin ventanas: evita que el cielo diurno se refleje en el mármol de la barra VIP.
+function buildInteriorEnv(renderer){
+ const pmrem=new T.PMREMGenerator(renderer)
+ const s=new T.Scene()
+ s.background=new T.Color(0x0b0c10)
+ const add=(col,pos,size)=>{
+   const m=new T.Mesh(new T.BoxGeometry(...size),new T.MeshBasicMaterial({color:col}))
+   m.position.set(...pos);s.add(m)
+ }
+ add(0x201d1a,[0,-4,0],[18,.2,18])
+ add(0x14151a,[0,4,0],[18,.2,18])
+ add(0xffd6a0,[0,3.2,0],[6,.12,6])
+ add(0x9b6bff,[-6,1.2,-2],[.2,2.4,5])
+ add(0x38bdf8,[6,1.2,-3],[.2,2.2,4])
+ add(0xffb874,[0,1.4,6],[5,.25,.2])
+ const rt=pmrem.fromScene(s,.032)
+ pmrem.dispose()
+ return rt.texture
+}
+
 const skies={
  day:[.78,.44,2.52,0xfff0d7,26,38,28,.76,1],
  sunset:[.42,.34,2,0xffb875,-27,13,-24,.66,.85],
@@ -27,11 +74,12 @@ const lamps=[
  [13,6.32,14.4,0xff8d39],[6.5,6.3,14.4],[6.5,6.3,23,0xeefff3],[12.8,6.4,24.9,0xfff4e3],[17.6,6.4,14.8,0xfff6ed],[22.7,6.36,15.6],[13,6.28,18.65],
  [11.4,9.7,15.8],[5.6,9.65,15.5,0xfff7e9],[7.3,9.75,22.2],[12.7,9.7,22.2],[18,9.6,15.6],[6.1,2.13,27.8],[11.21,3.26,27.63],[13.55,3.26,27.63],[11.15,2.54,34.31],[13.62,2.54,34.31],[20,3.18,10.45],[9,3.18,10.45],[22.7,2.1,25.24],[4.7,2.9,17.4],[17.2,2.8,20.33],[17.2,9.8,20.3]
 ]
+
 export class Stage extends Architecture{
  constructor(canvas){
   super()
   this.canvas=canvas
-  const gl=this.renderer=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})
+  const gl=this.renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})
   gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap
   gl.shadowMap.autoUpdate=false;gl.toneMapping=T.ACESFilmicToneMapping
   this.camera=new T.PerspectiveCamera(56,16/9,.045,260)
@@ -39,7 +87,8 @@ export class Stage extends Architecture{
   this.controls.enableDamping=true;this.controls.minDistance=.32;this.controls.maxDistance=91
   this.controls.maxPolarAngle=Math.PI*.84
   this.state={tvs:{},tones:{},screens:{},screen:"coast",lights:true,lamps:{},power:{music:false,tv:true,fire:true,dj:true,studio:true,games:true,spa:true,pool:true},shade:false,shades:{},gate:true,garage:false,blue:false}
-  this.times=[1,0];this.post=true;this.zone='all';this.time='day';this.clip=[100,100]
+  this.times=[1,0];this.profile=detectProfile(gl);this.post=PROFILES[this.profile].post
+  this.zone='all';this.time='day';this.clip=[100,100]
   this.cameraTo('ext_front')
  }
  async init(){
@@ -49,18 +98,12 @@ export class Stage extends Architecture{
   furnish()
   this.screenMaps={coast:Promise.resolve(this.models.X.screenCinema.map)}
   this.light();bake(this);this.softLights=practicals(this);this.grazing=grazers(this);this.midnight=darkSky()
+  // Asigna el entorno cálido subterráneo a todos los materiales del sótano (Club VIP, barra, gimnasio)
+  this.interiorEnv=buildInteriorEnv(this.renderer)
+  this.bindBasementEnv()
   await this.sky('day',false)
-  const {scene,camera,renderer}=this
-  const cp=this.fx=new EffectComposer(renderer)
-  cp.addPass(new RenderPass(scene,camera))
-  const ao=this.ao=new GTAOPass(scene,camera,960,540)
-  ao.updateGtaoMaterial({radius:.45,distanceExponent:1.55,thickness:.48,samples:8})
-  ao.updatePdMaterial({radius:5,rings:2,samples:8})
-  ao.blendIntensity=.98;cp.addPass(ao)
-  this.bloom=new UnrealBloomPass(new T.Vector2(960,540),.19,.28,1.1);cp.addPass(this.bloom)
-  cp.addPass(new OutputPass())
+  this.buildComposer()
   this.mirrors=[]
-  // No se vuelve a entrar en el render de otro espejo desde una cámara virtual.
   let nested=false
   const guarded=o=>{
     const render=o.onBeforeRender
@@ -92,8 +135,73 @@ export class Stage extends Architecture{
     .replace('#include <tonemapping_fragment>', 'gl_FragColor.a = 0.26;\n#include <tonemapping_fragment>')
   guarded(pond)
   pond.renderOrder=2;this.groups.ext.add(pond)
+  this.setProfile(this.profile,false)
   this.resize();this.update(1)
   return this
+ }
+ bindBasementEnv(){
+  const env=this.interiorEnv,seen=new Map()
+  this.groups['f-1'].traverse(o=>{
+    if(!o.isMesh||!o.material)return
+    const list=Array.isArray(o.material)?o.material:[o.material]
+    const next=list.map(m=>{
+      if(!m||m===this.M.mirror||!(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial))return m
+      if(!seen.has(m)){
+        const c=m.clone()
+        c.onBeforeCompile=m.onBeforeCompile
+        c.customProgramCacheKey=m.customProgramCacheKey
+        c.envMap=env
+        c.envMapIntensity=Math.min(c.envMapIntensity??1,.65)
+        seen.set(m,c)
+      }
+      return seen.get(m)
+    })
+    o.material=Array.isArray(o.material)?next:next[0]
+  })
+ }
+ buildComposer(){
+  const {scene,camera,renderer}=this
+  const prof=PROFILES[this.profile]||PROFILES.ultra
+  if(this.fx){
+    try{this.fx.renderTarget1?.dispose();this.fx.renderTarget2?.dispose()}catch{}
+  }
+  const w=Math.max(1,this.canvas.clientWidth||1280),h=Math.max(1,this.canvas.clientHeight||720)
+  const rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:prof.msaa})
+  const cp=this.fx=new EffectComposer(renderer,rt)
+  cp.addPass(new RenderPass(scene,camera))
+  const ao=this.ao=new GTAOPass(scene,camera,Math.max(256,w*(prof.aoScale||.5)|0),Math.max(144,h*(prof.aoScale||.5)|0))
+  ao.updateGtaoMaterial({radius:.44,distanceExponent:1.55,thickness:.46,samples:Math.max(4,prof.aoSamples||8)})
+  ao.updatePdMaterial({radius:4,rings:2,samples:Math.max(4,prof.aoSamples||8)})
+  ao.blendIntensity=.94
+  ao.enabled=prof.aoScale>0
+  cp.addPass(ao)
+  this.bloom=new UnrealBloomPass(new T.Vector2(w*.68|0,h*.68|0),.17,.28,1.12)
+  this.bloom.enabled=!!prof.bloom
+  cp.addPass(this.bloom)
+  cp.addPass(new OutputPass())
+ }
+ setProfile(name,savePref=true){
+  if(!PROFILES[name])return
+  this.profile=name
+  const prof=PROFILES[name]
+  this.post=prof.post
+  if(savePref&&name!=='photo')try{localStorage.setItem('villa_profile',name)}catch{}
+  const pr=Math.min(window.devicePixelRatio||1,prof.pixelRatio)
+  this.renderer.setPixelRatio(pr)
+  if(this.sun){
+    if(this.sun.shadow.mapSize.x!==prof.shadow){
+      this.sun.shadow.mapSize.set(prof.shadow,prof.shadow)
+      this.sun.shadow.map?.dispose();this.sun.shadow.map=null
+    }
+  }
+  if(this.fx)this.buildComposer()
+  if(this.propGroups){
+    for(const p of this.propGroups){
+      if(p.tier==='prop')p.g.traverse(o=>{if(o.isMesh)o.castShadow=!!prof.propShadows})
+    }
+  }
+  this.resize()
+  this.invalidate()
  }
  light(){
   const s=this.scene
@@ -118,7 +226,7 @@ export class Stage extends Architecture{
    const y=r.id==='bm_tech'?-2.34:r.id==='bm_corr'?-1.1:base(r.floor)+(r.isExt?1.93:2.55)
    this.sources.push({pos:world([x,y,z]),room:r.id,color:0xffe6c6,strength:r.isExt?1.25:2.6})
   }
-  this.spots=Array.from({length:6},()=>{const l=new T.PointLight(0xffffff,0,6.8,2);s.add(l);return l})
+  this.spots=Array.from({length:8},()=>{const l=new T.PointLight(0xffffff,0,6.8,2);s.add(l);return l})
   for(const l of this.models.poolLights){l.distance=4.8;l.decay=2}
  }
  async sky(mode,animate=true){
@@ -143,8 +251,15 @@ export class Stage extends Architecture{
  invalidate(){this.renderer.shadowMap.needsUpdate=true}
  resize(w=this.canvas.clientWidth,h=this.canvas.clientHeight){
   if(!w||!h)return
+  const prof=PROFILES[this.profile]||PROFILES.ultra
+  const pr=this.renderer.getPixelRatio()
   this.camera.aspect=w/h;this.camera.updateProjectionMatrix()
-  this.renderer.setSize(w,h,false);this.fx?.setSize(w,h);this.ao?.setSize(w*.56|0,h*.56|0);this.bloom?.setSize(w*.68|0,h*.68|0)
+  this.renderer.setSize(w,h,false)
+  if(this.fx){
+    this.fx.setPixelRatio(pr);this.fx.setSize(w,h)
+    if(this.ao&&prof.aoScale>0)this.ao.setSize(Math.max(256,w*prof.aoScale|0),Math.max(144,h*prof.aoScale|0))
+    if(this.bloom)this.bloom.setSize(Math.max(256,w*.68|0),Math.max(144,h*.68|0))
+  }
  }
  cameraTo(cam){
   const c=typeof cam==='string'?getCam(cam):cam
@@ -211,6 +326,7 @@ export class Stage extends Architecture{
  }
  update(dt,t=performance.now()/1000){
   this.transition(dt)
+  const prof=PROFILES[this.profile]||PROFILES.ultra
   for(const {light,byRoom,data,last} of this.maps)for(const [id,pixels] of byRoom){
     const tone=this.roomLight(id)?this.state.tones[id]||neutral:null
     if(last[id]===tone)continue
@@ -274,10 +390,13 @@ export class Stage extends Architecture{
   for(const l of list)l.dist=l.pos.distanceToSquared(position)+(this.roomLight(l.room)?0:230)
   list.sort((a,b)=>a.dist-b.dist)
   const far=position.length()>20
+  const maxSpots=prof.spots
+  const frontLights=[[12.43,2.58,27.89,10.64,'ext'],[6.15,2.19,29.03,8.2,'ext'],[12.4,5.95,25.54,8.3,'p1_sbath'],[8.69,5.83,28.18,7.85,'ext'],[22.5,5.94,18.55,14.5,'p1_guest'],[12.15,1.52,32.45,9.54,'ext']]
   for(const [i,pt] of this.spots.entries()){
+   if(i>=maxSpots){pt.intensity=0;continue}
    const l=far?list.filter(x=>['ext','ext_porch','p2_terrace','p1_balcony','p0_living','p1_guest','p1_gaming'].includes(x.room))[i]||list[i]:list[i]
-   if(front&&this.time!=='day'){
-      const [x,y,z,k,r]=[[12.43,2.58,27.89,10.64,'ext'],[6.15,2.19,29.03,8.2,'ext'],[12.4,5.95,25.54,8.3,'p1_sbath'],[8.69,5.83,28.18,7.85,'ext'],[22.5,5.94,18.55,14.5,'p1_guest'],[12.15,1.52,32.45,9.54,'ext']][i]
+   if(front&&this.time!=='day'&&i<frontLights.length){
+      const [x,y,z,k,r]=frontLights[i]
       pt.position.copy(world([x,y,z]));pt.color.setHex(0xffc484)
       if(s.tones[r]?.shade)pt.color.copy(s.tones[r].shade)
       pt.intensity=this.roomLight(r)?k*(s.tones[r]?.k??1):0;continue
@@ -293,18 +412,35 @@ export class Stage extends Architecture{
   this.interior=room&&!room.isExt&&!room.id.includes('stairs')&&this.zone==='all'
   this.mirrors.forEach((o,i)=>{
     const spec=this.specular[i],dist=position.distanceTo(o.position)
-    o.visible=Math.abs(y-o.position.y)<2.38&&(room?.id===spec.room||dist<4.2)&&spec.normal.dot(position)>spec.normal.dot(o.position)
+    o.visible=prof.mirrors&&Math.abs(y-o.position.y)<2.38&&(room?.id===spec.room||dist<4.2)&&spec.normal.dot(position)>spec.normal.dot(o.position)
   })
-  this.reflection.visible=this.zone==='all'&&!this.interior&&y>-.01&&z<16
+  this.reflection.visible=prof.poolReflect&&this.zone==='all'&&!this.interior&&y>-.01&&z<16
   this.reflection.material.uniforms.drift.value=t*.018
   if(this.bubbles){this.bubbles.visible=s.power.spa;this.bubbles.position.y=.018*Math.sin(t*8);this.bubbles.scale.y=1+.026*Math.cos(t*11)}
+  // Culling inteligente por distancia, nivel y cerramientos (garaje cerrado / sótano oculto):
+  // multiplica los FPS en 1440p y en PCs modestos sin perder ni un detalle visible en estancia.
+  if(this.propGroups){
+    const dProp2=prof.propDist*prof.propDist,dMid2=(prof.midDist||40)**2
+    const garageClosed=!s.garage&&this.zone==='all'&&(z>26.8||y>3.7||x>14.5)&&x>2.2
+    const hideOtherFloor=this.zone==='all'&&this.interior
+    for(const p of this.propGroups){
+      if(p.room==='p0_garage'&&garageClosed){p.g.visible=false;continue}
+      if(hideOtherFloor&&p.floor!=='ext'&&p.floor!==f&&Math.abs(p.pos.y-y)>3.35){p.g.visible=false;continue}
+      if(p.tier==='prop'){p.g.visible=position.distanceToSquared(p.pos)<=dProp2;continue}
+      if(p.tier==='mid'){p.g.visible=position.distanceToSquared(p.pos)<=dMid2;continue}
+      p.g.visible=true
+    }
+  }
  }
  draw(){
   const culled=[]
-  if(this.walking&&this.zone==='all'&&!this.renderer.shadowMap.needsUpdate){
-    const z=this.camera.position.z+17
-    // Las plantas se ocultan sólo durante el paseo y lejos del hueco de escalera.
-    if((z>27.5||z<7.6)&&this.camera.position.y>0)culled.push(this.groups['f-1'])
+  if(this.zone==='all'&&!this.renderer.shadowMap.needsUpdate){
+    const x=this.camera.position.x+15,z=this.camera.position.z+17,y=this.camera.position.y
+    const nearPatio=x>21&&z>7&&z<19,nearStairs=x>13.5&&x<20&&z>19&&z<27.5
+    // El sótano queda oculto bajo forjado desde la calle o plantas altas (salvo junto al patio inglés o hueco de escalera)
+    if(y>3.7||(y>0.2&&(z>27.2||z<7.2)&&!nearPatio&&!nearStairs))culled.push(this.groups['f-1'])
+    else if(y<-0.4&&this.interior)culled.push(this.groups.f1,this.groups.f2,this.groups.roof)
+    if(this.walking&&y>4.0&&this.interior&&!nearStairs)culled.push(this.groups['f-1'])
   }
   for(const g of culled)g.visible=false
   try{

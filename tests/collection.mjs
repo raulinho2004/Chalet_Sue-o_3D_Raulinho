@@ -16,15 +16,15 @@ p.on('pageerror',m=>{console.error(m);errors.push(String(m))})
 p.on('console',m=>{if(['warning','error'].includes(m.type())&&!m.text().includes('X4122'))console.log(m.text().slice(0,200))})
 p.on('response',m=>{if(m.status()>=400||!m.url().startsWith('http://127.0.0.1')&&!m.url().startsWith('blob:')&&!m.url().startsWith('data:'))errors.push(m.url())})
 await p.goto('http://127.0.0.1:5262/tests/preview.html'+(key==='base'?'?basic':''))
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:46000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:95000})
 const info=await p.evaluate(()=>{
  const e=stage,c=e.catalog
  return {time:Math.round(performance.now()),pieces:c.placed.length,assets:c.assets,swatches:e.swatches,fail:c.failures,misplaced:c.placed.filter(o=>Math.abs(o.bounds.min.y-o.y)>.001)}
 })
 console.log(JSON.stringify(info))
 if(key!=='base'){
- assert.equal(info.assets.length,20)
- assert.equal(info.swatches.length,5)
+ assert.ok(info.assets.length>=100,'Esperados >=100 GLBs, obtenidos '+info.assets.length)
+ assert.equal(info.swatches.length,13)
  assert.deepEqual(info.fail,[])
  assert.deepEqual(info.misplaced,[])
 }

@@ -24,11 +24,12 @@ export function finishRooms(e){
    C(bm,x,-.166,12.3,.044,.035,BR)
  }
  for(const z of [14,16])C(bm,12.2,-2.962,z,.239,.083,BM)
- B(bm,9.31,-2.952,18.96,4.57,.063,.87,BM)
+ m.reserve('bk_sofa_vip_led',B(bm,9.31,-2.952,18.96,4.57,.063,.87,BM))
  B(bm,14.444,-.85,13.50,.096,.06,.085,BM)
  C(bm,14.47,-.799,13.5,.015,.085,M.chrome)
- for(const z of [11.342,11.958])for(const x of [20.62,22.17])C(bm,x,-2.984,z,.052,.044,X.rubberTire)
+ for(const z of [11.342,11.958])for(const x of [20.62,22.17])m.reserve('bespoke_gym_treadmill',C(bm,x,-2.984,z,.052,.044,X.rubberTire))
  const bike=m.place(g[bm],21.2,-3,13.75,-pi/2)
+ m.reserve('bespoke_gym_bike',bike)
  for(const i of [-1,1]){
    m.box(bike,.55,.045,.112,X.rubberTire,0,.022,i*.494)
    joint(bike,[0,.052,i*.486],[0,.32,.045],.041,BM)
@@ -40,9 +41,8 @@ export function finishRooms(e){
  m.cyl(bike,.105,.105,.076,X.rubberTire,0,.33,.045,0,0,pi/2)
  m.mesh(bike,new T.TorusGeometry(.23,.023,8,42),X.caliperRed,0,.48,-.34,0,pi/2)
  // Planta baja. Zócalos retranqueados, kit de carga y soportes del tendedero.
- B('f0',18.80,.395,16.1,1.05,.056,4.09,BM)
- B('ext',20,.36,9.8,3.2,.048,.8,WM)
- B('ext',21.2,.36,10.86,.8,.048,1.12,WM)
+ m.reserve('bespoke_minotti_sofa_l',B('f0',18.80,.395,16.1,1.05,.056,4.09,BM))
+ m.reserve('bk_sofa_cotton',B('ext',20,.36,9.8,3.2,.048,.8,WM),B('ext',21.2,.36,10.86,.8,.048,1.12,WM))
  e.cyl(g.f0,.49,.49,.095,10.146,1.97,24.6,BM,0,pi/2)
  for(const x of [4.5,7.8])B('f0',x,1.57,19.971,.24,.31,.113,BM)
  for(const z of [14.7,16.1]){
@@ -68,8 +68,9 @@ export function finishRooms(e){
  B('f2',11.511,7.77,22.10,.379,.135,1.266,BM)
  B('f2',11.703,7.77,22.10,.014,.009,1.213,BR)
  for(const [x,z,r] of [[5.55,17.35,1],[6.3,24.825,.8]]){
+   const tid=x===5.55?'bk_table_noguchi':'bk_table_flatiron'
    for(const sign of [-1,1]){
-     m.reserve('modern_coffee_table_01',
+     m.reserve(tid,
        B('f1',x+.51*sign,4.042,z,.128,.302,.47*r,WM),
        B('f1',x+.51*sign,3.874,z,.132,.047,.475*r,BR))
    }
@@ -79,6 +80,7 @@ export function finishRooms(e){
      m.box(book,.364,.023,.255,M.porcelainW,.006,0,-.004)
    }
    const cup=m.place(g.f1,x+.30,4.25,z)
+   m.reserve('bk_coffee_set',cup)
    m.cyl(cup,.10,.082,.011,M.porcelainW,0,.006,0)
    m.cyl(cup,.054,.037,.083,M.porcelainW,0,.052,0)
    m.cyl(cup,.048,.048,.002,WM,0,.094,0)
@@ -87,12 +89,12 @@ export function finishRooms(e){
  for(const [x,z,w] of [[5.60,19.05,3.2],[6.30,26,2.6]]){
    for(const d of [-1,1]){
      const p=m.place(g.f1,x+d*(w/2-.39),4.47,z-.111,d*.244)
-     if(x===5.60)m.reserve('SheenWoodLeatherSofa',p)
+     m.reserve('bk_sofa_wade',p)
      m.box(p,.50,.44,.177,d===1?M.fabricLight:X.clothBurgundy,0,0,0,-.24)
    }
    for(const s of [-1,0,1]){
      const pad=B('f1',x+s*(w/3),4.284,z-.296,w/3-.01,.109,.62,M.fabricCharc)
-     if(x===5.6)m.reserve('SheenWoodLeatherSofa',pad)
+     m.reserve('bk_sofa_wade',pad)
    }
  }
  roofAndTerraces(e,B,C)
@@ -114,7 +116,7 @@ function roofAndTerraces(e,B,C){
  }
  for(const [x,z,w] of [[19.72,9.62,-.42],[21.98,9.62,.42]]){
    const p=m.place(g.f1,x,3.85,z,w+Math.PI)
-   m.reserve('modern_arm_chair_01',p)
+   m.reserve('bk_armchair_soave_arms',p)
    for(const i of [-1,1]){
      for(const j of [-1,1])m.box(p,.054,.526,.054,M.woodDark,i*.4,.26,j*.325)
      m.box(p,.066,.047,.82,M.woodDark,i*.4,.54,0)
@@ -124,8 +126,9 @@ function roofAndTerraces(e,B,C){
    m.box(p,.743,.517,.17,M.fabricLight,0,.568,-.312,-.182)
    m.box(p,.415,.232,.145,M.fabricCharc,0,.536,-.161,-.24)
  }
- C('f1',20.85,4.278,9.73,.37,.036,M.neroMarquina)
- C('f1',20.85,4.06,9.73,.186,.421,metal)
+ m.reserve('ph_coffee_table_round',
+   C('f1',20.85,4.278,9.73,.37,.036,M.neroMarquina),
+   C('f1',20.85,4.06,9.73,.186,.421,metal))
  C('f1',20.85,4.3,9.73,.162,.012,M.brass)
  for(let j=0;j<2;j++)C('f1',20.76+.15*j,4.38,9.73,.043,.15,M.glassClear)
  for(const [f,x,y,z,w,d] of [['f1',16.35,4.90,8.625,19.7,.05],['f1',6.525,4.90,10,.05,2.8],['f1',26.175,4.90,10,.05,2.8],['f2',20.60,8.15,11.825,11.2,.05],['f2',26.175,8.15,15.60,.05,7.6],['f2',22.60,8.15,19.375,7.2,.05]]){

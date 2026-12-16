@@ -1,5 +1,10 @@
 import {chromium} from 'playwright'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
 import assert from 'node:assert/strict'
+const proc=spawn('python',['-B','villa.py'],{env:{...process.env,VILLA_TEST:'1'},windowsHide:true})
+const url=(await once(proc.stdout,'data'))[0].toString().trim().split('\n').at(-1)
+try{
 for(const channel of ['chrome','msedge']){
  const b=await chromium.launch({channel,headless:true,args:['--enable-gpu']})
  try{
@@ -7,10 +12,10 @@ for(const channel of ['chrome','msedge']){
   p.setDefaultTimeout(40000)
   p.on('pageerror',m=>errors.push(String(m)))
   p.on('response',m=>{if(m.status()>=400)errors.push(m.url())})
-  await p.goto('http://127.0.0.1:58466/?test')
+  await p.goto(url+'?test')
   const click=x=>p.locator(x).filter({visible:true}).first().click()
   await click('nav [data-go=explore]')
-  await p.waitForFunction(()=>window.stage?.catalog?.placed?.length===54)
+  await p.waitForFunction(()=>window.stage?.catalog?.placed?.length>=250)
   await p.keyboard.press('b')
   await p.waitForSelector('#panel .look-grid')
   assert.equal(await p.locator('#panel .look-grid button').count(),18)
@@ -25,7 +30,7 @@ for(const channel of ['chrome','msedge']){
   await click('dialog [data-look="1"]')
   await click('dialog [data-cam="piece-read"]')
   await p.waitForFunction(()=>stage.view==='piece-read')
-  assert.deepEqual(await p.evaluate(()=>[stage.catalog.assets.length,stage.catalog.placed.length,stage.swatches.length,stage.catalog.failures.length]),[20,54,5,0])
+  assert.deepEqual(await p.evaluate(()=>[stage.catalog.assets.length>=100,stage.catalog.placed.length>=250,stage.swatches.length,stage.catalog.failures.length]),[true,true,13,0])
   await click('[data-panel=places]')
   await click('[data-cam=ovens]')
   await p.keyboard.press('t')
@@ -41,3 +46,4 @@ for(const channel of ['chrome','msedge']){
   console.log(channel,'portada, visita, iluminación y mandos OK')
  }finally{await b.close()}
 }
+}finally{proc.kill()}

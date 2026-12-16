@@ -195,7 +195,7 @@ function fill(){
       const [room,subject]=v.label.split(' · ')
       return `<button data-cam="${v.id}" aria-pressed="${v.id===stage.view}"><img width="260" height="169" loading="lazy" src="./looks/full-${v.key}.jpg" alt=""><span><small>${room}</small>${subject}</span></button>`
     }).join('')}</div>
-    <p>Modelos y materiales de Poly Haven y de la colección glTF de Khronos. <a href="./collection/CREDITOS.txt" target="_blank" rel="noopener">Autores y licencias</a></p>`
+    <p>Catálogo local con más de 130 modelos 3D (BlenderKit CC0, Poly Haven, Khronos) y texturas PBR 2K (ambientCG). <a href="./collection/CREDITOS.txt" target="_blank" rel="noopener">Autores y licencias</a></p>`
  }else if(idx==='windows'){
    title='Ventanas y cortinas'
    const fabrics=stage.models.animatedShades
@@ -248,12 +248,13 @@ function fill(){
  }else if(idx==='camera'){
    title='Fotografía'
    html=range('lens','Campo de visión',Math.round(stage.camera.fov),28,86)+h('Captura instantánea')+row([['hd','HD'],['4k','4K PNG']],'snap')+h('Trazado de rayos · 4K')+
-   '<p>La primera muestra puede tardar varios minutos. Usa 8 para comprobar el encuadre y 96 para reducir el grano. Pulsa Esc para cancelar.</p>'+sel('samples',[[8,'8 muestras · Prueba'],[32,'32 muestras · Estándar'],[96,'96 muestras · Alta calidad']])+'<progress id="photoProgress" max="1" value="0"></progress><p id="stat"></p><button class="cream" id="trace">Renderizar y descargar</button>'
+   '<p>Rebotes físicos (6), conservación de madera real y filtro bilateral antirruido. Usa 8 para probar encuadre y 32–96 para fotografía final. Pulsa Esc para cancelar.</p>'+sel('samples',[[8,'8 muestras · Prueba rápida'],[32,'32 muestras · Estándar + Denoiser'],[96,'96 muestras · Alta calidad']])+'<div class="options list">'+toggle('Reducción de ruido (Denoiser)','denoise',stage.denoise!==false)+'</div><progress id="photoProgress" max="1" value="0"></progress><p id="stat"></p><button class="cream" id="trace">Renderizar y descargar</button>'
  }else if(idx==='chapters'){
    title='Capítulos';html=row(routes.map((v,j)=>[j,num(j+1)+' · '+shots[v].name]),'route',chapter,true)
  }else{
    title='Controles'
-   html='<p>En Explorar, arrastra para girar, usa el botón derecho para desplazar y la rueda para acercarte.</p><div class="help">'+[['WASD','Caminar'],['Mayús','Andar rápido'],['Ratón','Mirar'],['E','Usar o levantarse'],['V','Ventanas y cortinas'],['T','Luz y pantallas'],['B','Mobiliario y materiales'],['M','Minimapa'],['R','Volver a la entrada'],['F','Pantalla completa'],['Esc','Liberar ratón']].map(([key,t])=>'<p><kbd>'+key+'</kbd>'+t+'</p>').join('')+'</div><p>En Pasear, mira hacia una puerta, mueble o aparato y pulsa E cuando aparezca la acción. Sube por el tramo izquierdo de la escalera y gira en el rellano.</p><button class="cream" data-walk="entry">Volver a la calle</button>'+h('Gráficos')+'<div class="options list">'+toggle('Oclusión y resplandor','post',stage.post)+'</div>'
+   const profList=[['performance','Rendimiento (PCs modestos)'],['high','Alto'],['ultra','Ultra (RTX 3090)'],['cinematic','Cinemático'],['photo','Fotografía 4K']]
+   html='<p>En Explorar, arrastra para girar, usa el botón derecho para desplazar y la rueda para acercarte.</p><div class="help">'+[['WASD','Caminar'],['Mayús','Andar rápido'],['Ratón','Mirar'],['E','Usar o levantarse'],['V','Ventanas y cortinas'],['T','Luz y pantallas'],['B','Mobiliario y materiales'],['M','Minimapa'],['R','Volver a la entrada'],['F','Pantalla completa'],['Esc','Liberar ratón']].map(([key,t])=>'<p><kbd>'+key+'</kbd>'+t+'</p>').join('')+'</div><p>En Pasear, mira hacia una puerta, mueble o aparato y pulsa E cuando aparezca la acción. Sube por el tramo izquierdo de la escalera y gira en el rellano.</p><button class="cream" data-walk="entry">Volver a la calle</button>'+h('Perfil gráfico')+row(profList,'profile',stage.profile,true)+'<p><b>Rendimiento</b> asegura fluidez en PCs modestos; <b>Ultra</b> activa MSAA 2× y GTAO a >60 FPS en RTX 3090.</p><div class="options list">'+toggle('Oclusión y resplandor','post',stage.post)+'</div>'
  }
  panel.innerHTML=`<button class="round close" aria-label="Cerrar panel" data-panel="${card}">${icon('X')}</button><h3>${title}</h3>${html}`
  if(idx==='windows'){
@@ -295,6 +296,7 @@ async function programTV(key){
 function toggle(k){
  const s=stage.state,[key,part]=k.split('/')
  if(key==='post')stage.post=!stage.post
+ else if(key==='denoise')stage.denoise=stage.denoise===false?true:false
  else if(key==='tv'&&part)s.tvs[part]=!(s.tvs[part]??s.power.tv)
  else if(key==='tv'){s.tvs={};s.power.tv=!s.power.tv}
  else if(key==='room')s.lamps[part]=!stage.roomLight(part)
@@ -419,7 +421,7 @@ async function photo(kind){
   if(kind==='trace')trace.textContent='Cancelar'
   status.textContent='Preparando la captura…'
   const {capture}=await import('./photo.js')
-  const file=await capture(stage,kind,+$('#samples').value,(v,msg)=>{status.textContent=msg;meter.value=v},()=>cancel)
+  const file=await capture(stage,kind,+$('#samples').value,(v,msg)=>{status.textContent=msg;meter.value=v},()=>cancel,{denoise:stage.denoise!==false})
   if(file&&!cancel){
     const url=URL.createObjectURL(file)
     save(url,'Villa-Sitges-'+kind+'.png')
@@ -485,6 +487,11 @@ document.addEventListener('click',async ev=>{
  else if(d.chapter)tourTo(chapter+ +d.chapter)
  else if(d.route){closePanel();tourTo(+d.route)}
  else if(d.snap)photo(d.snap)
+ else if(d.profile){
+  stage.setProfile(d.profile)
+  if(d.profile==='photo'){panels('camera');toast('Perfil Fotografía 4K listo para trazar rayos')}
+  else{fill();toast('Perfil gráfico: '+d.profile.toUpperCase())}
+ }
 })
 canvas.onclick=()=>{if(mode==='walk'&&!document.pointerLockElement)lock()}
 document.addEventListener('pointerlockchange',()=>{document.body.classList.toggle('locked',!!document.pointerLockElement);walk?.keys.clear()})

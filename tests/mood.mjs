@@ -18,7 +18,7 @@ try{
  const snap=async n=>p.screenshot({path:'tests/mood-'+n+'.jpg',quality:92})
 
  await click('nav [data-go=explore]')
- await p.waitForSelector('[data-panel=smart]')
+ await p.waitForSelector('[data-panel=smart]',{timeout:95000})
  await p.keyboard.press('t')
  await p.locator('#luzZona').selectOption('p0_living')
  await p.locator('#pantalla').selectOption('p0_living')

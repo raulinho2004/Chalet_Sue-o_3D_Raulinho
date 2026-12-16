@@ -9,7 +9,7 @@ const seats=[
  [5.4,3.85,18.67,1.18,0,'Sofá de música'],[13.65,7.1,14.187,1.20,Math.PI-.86,'Butaca de lectura'],[18.84,7.1,15.85,1.1,Math.PI/2,'Sofá de terraza'],
  [19.6,.35,10.48,1.16,0,'Sofá del porche'],[22.09,.04,5.08,1.02,Math.PI,'Jacuzzi'],[11.1,3.85,14.35,1.23,Math.PI/2,'Silla gaming'],
  ...[3.3,5,6.7].map(z=>[4.34,.05,z,.95,-Math.PI/2,'Tumbona']),
- ...[12.8,15.2,17.6].map(z=>[23.34,7.1,z,.95,-Math.PI/2,'Tumbona']),
+ ...[12.6,14.5,16.4].map(z=>[23.34,7.1,z,.95,-Math.PI/2,'Tumbona']),
  ...[14.5,15.5,16.5,17.5].flatMap(z=>[[13.45,.35,z,1.23,-Math.PI/2,'Silla'],[16.25,.35,z,1.23,Math.PI/2,'Silla']])
 ]
 const items=[
@@ -54,7 +54,9 @@ export class Walk {
   const newSeats=[
     [19.72,3.85,9.62,1.186,-.42,'Sillón oeste del balcón'],
     [21.98,3.85,9.62,1.186,.42,'Sillón este del balcón'],
-    ...e.catalog?.assets.includes('SheenChair')?[[23.588,3.85,12.473,1.19,Math.PI-.84,'Butaca de invitados']]:[]
+    ...e.catalog?.assets.includes('bk_armchair_calin')?[[23.588,3.85,12.473,1.19,Math.PI-.84,'Butaca de invitados']]:[],
+    ...e.catalog?.assets.includes('bk_armchair_soave')?[[12.20,-3,14.0,1.18,Math.PI,'Sillón club ajedrez']]:[],
+    ...e.catalog?.assets.includes('bk_sofa_leather_cream')?[[22.90,7.1,18.65,1.15,0,'Sofá sur terraza']]:[]
   ]
   for(const [x,y,z,h,angle,label] of [...seats,...newSeats])add([x,y+.6,z],()=>label==='Jacuzzi'?'Entrar en el jacuzzi':'Sentarse · '+label,()=>{
     this.seated={...this.p,yaw:this.yaw,pitch:this.pitch}
