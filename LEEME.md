@@ -41,7 +41,7 @@ La domótica controla luces, persianas, cortinas, puertas, pantallas y efectos v
 
 En **Explorar 3D**, pulsa **B** o el botón de la butaca. Elige una de las 18 vistas de detalle o pulsa **Comparar antes y ahora**. Arrastra la línea central para ver ambas versiones desde el mismo punto. **Ver en 3D** abre ese encuadre en el modelo y permite girar la cámara.
 
-Las 54 piezas utilizan 20 modelos locales. Prueba las sillas tapizadas del comedor, el sofá de cuero del estudio o la butaca de la suite. El sofá en L del salón conserva su diseño original. Las nuevas texturas incluyen nogal ahumado, pizarra, caucho, lino y cuero. Los cambios se ven en el recorrido, las vistas del modelo y el dosier. Las 24 imágenes artísticas de la galería se conservan.
+Las **279 piezas colocadas** utilizan **133 modelos 3D contemporáneos locales** (BlenderKit CC0, Poly Haven CC0, Khronos glTF y 24 piezas escultóricas a medida, con decodificador Draco local y cero dependencias externas), sustituyendo los 12 modelos vintage de la primera versión. Las **13 familias de texturas PBR 2K** incluyen travertino exterior, hormigón visto, revoco blanco mineral, pizarra negra, mármol Nero Marquina, Calacatta, nogal oscuro, roble ahumado, bouclé, lino carbón, metal negro cepillado, césped y caucho de gimnasio. Desde **Controles (`?`) → Perfil gráfico** puedes elegir entre **5 perfiles** (*Rendimiento* para PCs modestos, *Alto*, *Ultra* a >60 FPS en 1440p con RTX 3090, *Cinemático* y *Fotografía 4K* con trazado de rayos de 6 rebotes y reductor de ruido). Los cambios se ven en el recorrido, las 39 vistas del modelo y el dosier. Las 24 imágenes artísticas de la galería se conservan intactas.
 
 ## Qué probar en el modelo revisado
 

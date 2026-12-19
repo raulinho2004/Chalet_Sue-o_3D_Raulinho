@@ -18,6 +18,8 @@ La visita funciona en el ordenador local. [Guía de controles y fotografía](LEE
 
 | Para consultar | Archivo |
 |---|---|
+| **Evolución Next-Gen (Gemini → ChatGPT)** | [Handoff técnico y mejoras](docs/handoff-gemini-nextgen.md) · [Progreso y benchmarks FPS](PROGRESO.md) |
+| **Inventario 3D (133 GLBs · 279 piezas · 13 PBR)** | [Inventario completo](INVENTARIO_RECURSOS.md) · [Análisis UE5 / Blender / WebGPU](INFORME_MOTORES_EXTERNOS.md) |
 | El programa de la casa y sus acabados | [34 fichas de estancias](Cuadro%20de%20estancias.csv) · [Alzado sur](Alzado%20sur.svg) |
 | Cómo se llegó a la distribución actual | [Decisiones de diseño](docs/decisiones.md) · [Plan de trabajo](docs/plan.md) |
 | El diálogo de proyecto | [Conversación](docs/conversacion.md) · [Encargo adjunto](docs/encargo-01.md) |
