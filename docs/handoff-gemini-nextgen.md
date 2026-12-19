@@ -80,7 +80,25 @@ Definidos en `PROFILES` dentro de `src/stage.js` y seleccionables en vivo desde 
 
 ---
 
-## 5. Cómo Continuar desde ChatGPT (Recomendaciones Prácticas)
+## 5. Nueva Biblioteca Lista Para Integrar (`nuevos_modelos_3d/` — +206 Modelos `.glb` Gratuitos)
+
+Además de los 133 modelos ya integrados en `public/collection/`, se ha ejecutado una auditoría completa con **4 subagentes (uno por planta)** y se han descargado, validado y organizado **206 modelos `.glb` gratuitos adicionales** (184 de Sketchfab + 22 de Poly Haven CC0, **339 modelos únicos en total en el repo**) en la carpeta `nuevos_modelos_3d/`:
+
+- **Catálogo completo por planta y estancia:** [`nuevos_modelos_3d/CATALOGO_NUEVOS_MODELOS_3D.md`](../nuevos_modelos_3d/CATALOGO_NUEVOS_MODELOS_3D.md) y [`nuevos_modelos_3d/catalogo_descargas.json`](../nuevos_modelos_3d/catalogo_descargas.json)
+- **Créditos y licencias CC listos para anexar:** [`nuevos_modelos_3d/CREDITOS_NUEVOS_MODELOS.txt`](../nuevos_modelos_3d/CREDITOS_NUEVOS_MODELOS.txt)
+- **Auditoría de las 4 plantas y 45 bugs reales de solapamiento/geometría (archivo y línea exacta):** [`docs/auditoria-4-plantas-y-lista-3d.md`](auditoria-4-plantas-y-lista-3d.md)
+
+### Distribución de los 206 nuevos `.glb` (aún sin integrar en `src/`):
+- `00_compartidos_banos_arq/` (15 modelos): interruptores modernos, enchufes, manillas de puerta CC0, focos empotrados, termostato domótico Ecobee, detector de humos + sanitarios/ducha lluvia/lavabo/grifo/mueble baño/toallero/toallas para los 5 baños.
+- `01_sotano_f-1/` (40 modelos): Club VIP completo (billar, futbolín, ping-pong, 2 pinballs, DJ, PA, bola de espejos, cabezas móviles, 19 botellas, grifo cerveza, coctelera, ajedrez futurista, sofá negro, mesa mármol, neón), Gimnasio completo (cinta, spinning, poleas Body Solid, rack sentadillas, mancuernas, banco, saco boxeo, kettlebell, yoga, agua, reloj LED), Patio inglés y Cuarto técnico (filtro arena, bomba, Powerwall, cuadro eléctrico, extintor, regletas LED).
+- `02_planta_baja_f0/` (52 modelos): Salón 5.1 (4 torres altavoces Diapson Dynamis, sofá L italiano BertO Joey, chimenea, OLED, arco Bowood, 2 mesas centro, mando TV, cuadros), Comedor (mesa mármol, sillas modernas, lámpara Mantra, vajilla, candelabros), Cocina (horno Electrolux, frigo americano, inducción Caple, campana, fregadero/grifo, cafetera espresso, taburetes piel, tostadora, hervidor, KitchenAid, cuchillos, Le Creuset, frutero), Recibidor (lámpara techo moderna, consola mármol, banco piel, espejo, perchero), Garaje (BMW i-Home Wallbox EV, armario herramientas, hidrolimpiadora, llanta BBS, bici carretera, gato, casco SC04, taladro, carraca, bomba), Lavandería y Trastero.
+- `03_planta_1_f1/` (58 modelos): Estudio Música (Fender Strat, Gibson Les Paul, Bajo PJ, Marshall, Yamaha HS8, MOTU M2, MIDI Edirol, micro estudio, ultrawide, auriculares, Technics SL-1210MK2, paneles acústicos, batería Tama, atril, ukelele), Estudio AV (RED Weapon 8K, softbox, boom mic, silla director, Mac Studio, Stream Deck, objetivo, DJI Mini 3 Pro, aro LED, Pelican, claqueta, silla ergonómica), Habitación Gaming + Kallax turquesas (26 modelos: silla gaming, PC RGB, monitor curvo, Logitech RGB, ratón, PS5 + DualSense, QuadCast, cascos, Xbox Series X, Switch, Insta360, Nanoleaf, Quest 2, puf, Funkos Deadpool y Harry Potter, Be@rBrick, cascos Mandalorian y Stormtrooper, GameBoy, Dark Astronaut, McLaren F1, luz PlayStation, libros y Razer Nommo) e Invitados (cama italiana BertO Chelsea, escritorio moderno, Apple Pro Display XDR, mueble, marco).
+- `04_planta_2_f2/` (21 modelos): Master Suite (cama king moderna, mesita CC0, lámpara, mueble TV, butaca, cortinas drapeadas, cargador 4-en-1, marco), Mega Vestidor (camisa y chaqueta en perchas, ropa doblada, zapatillas beige, botines Chelsea, bolso Chanel, mochila, caja relojes, cajonera, otomana), Mega Baño Spa (bañera blanca exenta), Recibidor P+2 (busto mármol) y Escalera 4 plantas (lámpara vertical Saturno Lightstar).
+- `05_exteriores_y_cubierta/` (20 modelos): Porche BBQ y Piscina (barbacoa gas inox, tumbonas piscina, sofá exterior, mesa brasero, parasol voladizo, mesa comedor exterior Catania, agave, ducha exterior, estufa terraza, farolillos, escalera piscina, flotador), Entrada/Tendedero (videoportero inteligente, cámara CCTV, portería fútbol + balón, tendedero) y Cubierta Solar (panel fotovoltaico, inversor solar y unidad exterior aerotermia/clima).
+
+---
+
+## 6. Cómo Continuar desde ChatGPT (Recomendaciones Prácticas)
 
 ### Si el objetivo es elevar aún más el realismo sustituyendo "muebles héroe"
 Las **12–15 piezas con mayor retorno visual** si el propietario descarga modelos `.glb` gratuitos con cuenta propia (Sketchfab Free / Fab Free / CGTrader Free / 3dsky Free) y sustituye los `bespoke_*.glb` actuales son:

@@ -18,6 +18,7 @@ La visita funciona en el ordenador local. [Guía de controles y fotografía](LEE
 
 | Para consultar | Archivo |
 |---|---|
+| **Nuevos modelos 3D listos para integrar (+206 GLBs)** | [Catálogo de 206 nuevos GLBs](nuevos_modelos_3d/CATALOGO_NUEVOS_MODELOS_3D.md) · [Auditoría 4 plantas y 45 bugs](docs/auditoria-4-plantas-y-lista-3d.md) |
 | **Evolución Next-Gen (Gemini → ChatGPT)** | [Handoff técnico y mejoras](docs/handoff-gemini-nextgen.md) · [Progreso y benchmarks FPS](PROGRESO.md) |
 | **Inventario 3D (133 GLBs · 279 piezas · 13 PBR)** | [Inventario completo](INVENTARIO_RECURSOS.md) · [Análisis UE5 / Blender / WebGPU](INFORME_MOTORES_EXTERNOS.md) |
 | El programa de la casa y sus acabados | [34 fichas de estancias](Cuadro%20de%20estancias.csv) · [Alzado sur](Alzado%20sur.svg) |
