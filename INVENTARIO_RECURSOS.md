@@ -1,3 +1,86 @@
+# Inventario de la edición local
+
+La edición local integra 206 modelos nuevos y conserva 70 de los anteriores. Son **276 GLB activos**, con 670 colocaciones y 54 anclajes móviles, y 13 familias PBR. Las 63 referencias sustituidas se conservan fuera de la web. Los 339 archivos de partida no se cargan simultáneamente.
+
+[Inventario de incorporaciones, medidas y créditos](docs/coleccion-206.md) · [Revisión de los 45 puntos](docs/revision-206.md) · [Resultados de las pruebas](docs/pruebas-locales.md)
+
+La colección de distribución ocupa 257,96 MiB en GLB. Los modelos anteriores que siguen activos son los siguientes.
+
+- `bk_alarm_clock` · 1 en escena
+- `bk_arcade_cabinet` · 1 en escena
+- `bk_armchair_calin` · 1 en escena
+- `bk_armchair_soave` · 2 en escena
+- `bk_armchair_soave_arms` · 3 en escena
+- `bk_bugatti_chiron` · 1 en escena
+- `bk_chair_360` · 1 en escena
+- `bk_chair_ch29` · 2 en escena
+- `bk_chair_office` · 1 en escena
+- `bk_chair_teo` · 6 en escena
+- `bk_chandon` · 2 en escena
+- `bk_coffee_set` · 1 en escena
+- `bk_console_lugo` · 1 en escena
+- `bk_dom_perignon` · 2 en escena
+- `bk_ferrari_12cilindri` · 1 en escena
+- `bk_glasses_pack` · 2 en escena
+- `bk_keyboard_mouse` · 2 en escena
+- `bk_lamp_corner_rgb` · 3 en escena
+- `bk_lamp_corner_warm` · 1 en escena
+- `bk_lamp_cylinder` · 1 en escena
+- `bk_lamp_geometric` · 1 en escena
+- `bk_laptop` · 1 en escena
+- `bk_martini_glass` · 1 en escena
+- `bk_mirror_organic` · 1 en escena
+- `bk_open_book` · 3 en escena
+- `bk_poker_chips` · 1 en escena
+- `bk_pouf_boucle` · 1 en escena
+- `bk_sculpture_bronze` · 1 en escena
+- `bk_sculpture_couple_book` · 1 en escena
+- `bk_sofa_wade` · 2 en escena
+- `bk_sonos_arc` · 3 en escena
+- `bk_sonos_sub` · 1 en escena
+- `bk_speaker_canton` · 2 en escena
+- `bk_table_flatiron` · 1 en escena
+- `bk_table_imperial_black` · 2 en escena
+- `bk_table_noguchi` · 1 en escena
+- `bk_table_outdoor_modern` · 1 en escena
+- `bk_table_round_walnut` · 1 en escena
+- `bk_table_toco` · 1 en escena
+- `bk_trinket_box` · 2 en escena
+- `bk_vase_marble` · 1 en escena
+- `bk_watch_rolex` · 2 en escena
+- `bk_watch_tissot` · 2 en escena
+- `bk_whiskey_glass` · 3 en escena
+- `bk_wine_deloach` · 2 en escena
+- `bk_wine_set` · 1 en escena
+- `ceramic_vase_03` · 2 en escena
+- `kh_plant_pot` · 1 en escena
+- `kh_sunglasses` · 3 en escena
+- `kh_vase_flowers` · 1 en escena
+- `kh_watch_chrono` · 2 en escena
+- `lemon` · 1 en escena
+- `ph_anthurium` · 2 en escena
+- `ph_avocado` · 1 en escena
+- `ph_book_set` · 1 en escena
+- `ph_bronze_whale` · 1 en escena
+- `ph_calathea` · 1 en escena
+- `ph_ceramic_vase_01` · 2 en escena
+- `ph_ceramic_vase_02` · 1 en escena
+- `ph_coffee_table_round` · 1 en escena
+- `ph_croissant` · 1 en escena
+- `ph_dartboard` · 1 en escena
+- `ph_fern` · 2 en escena
+- `ph_pachira` · 1 en escena
+- `ph_potted_plant_01` · 3 en escena
+- `ph_potted_plant_02` · 3 en escena
+- `ph_shrub_01` · 1 en escena
+- `ph_shrub_02` · 1 en escena
+- `potted_plant_04` · 2 en escena
+- `wooden_cutting_board` · 1 en escena
+
+## Inventario histórico de partida
+
+El listado siguiente conserva la procedencia de la versión anterior, incluidas las piezas retiradas a archivo-v1. Para consultar el estado efectivo se usa el catálogo anterior de esta página y las 206 incorporaciones enlazadas.
+
 # Inventario Completo de Recursos 3D y Materiales PBR — Villa Sitges Voladizo (Next-Gen)
 
 - **Modelos 3D GLB distintos integrados:** **133** (100 % locales, sin dependencias externas en ejecución)

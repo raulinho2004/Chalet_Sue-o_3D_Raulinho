@@ -1,13 +1,13 @@
 import {Ambience} from './sound.js'
 import {Euler,Vector3,MathUtils} from 'three'
-import {walls,doors,base,floors,planeAt,rooms,getRoom,getCam,elevations,court,flight} from './site.js'
+import {walls,doors,base,floors,planeAt,rooms,getRoom,getCam,elevations,court,flight,ramp} from './site.js'
 const clamp=MathUtils.clamp
 export const devices={music:'Audio de la casa',tv:'Televisores',fire:'Chimeneas',studio:'Estudios y ordenadores',games:'Recreativas',dj:'Música y DJ',spa:'Hidromasaje',pool:'Luz de piscina'}
 export const scenes=['Bienvenida','Cine','Fiesta','Trabajo / Directo','Spa','Noche','Todo apagado']
 const seats=[
- [19.08,.35,16.5,1.3,-Math.PI/2,'Sofá del salón'],[20.3,.35,14.61,1.1,-Math.PI/2,'Chaise longue'],...[7.49,8.394,9.298,10.202,11.106].map(x=>[x,-3,18.82,1.19,0,'Sofá del club']),[25.18,-3,15.25,1.2,0,'Banco del patio'],
- [5.4,3.85,18.67,1.18,0,'Sofá de música'],[13.65,7.1,14.187,1.20,Math.PI-.86,'Butaca de lectura'],[18.84,7.1,15.85,1.1,Math.PI/2,'Sofá de terraza'],
- [19.6,.35,10.48,1.16,0,'Sofá del porche'],[22.09,.04,5.08,1.02,Math.PI,'Jacuzzi'],[11.1,3.85,14.35,1.23,Math.PI/2,'Silla gaming'],
+ [19.02,.35,16.5,1.3,-Math.PI/2,'Sofá del salón'],[20.3,.35,14.68,1.1,-Math.PI/2,'Chaise longue'],...[7.49,8.394,9.298,10.202,11.106].map(x=>[x,-3,18.82,1.19,0,'Sofá del club']),[25.18,-3,15.25,1.2,0,'Banco del patio'],
+ [5.4,3.85,18.67,1.18,0,'Sofá de música'],[13.65,7.1,14.187,1.20,Math.PI-.86,'Butaca de lectura'],[18.84,7.1,17.13,1.1,0,'Sofá de terraza'],
+ [19.36,.35,10.97,1.16,0,'Sofá del porche'],[22.09,.04,5.08,1.02,Math.PI,'Jacuzzi'],[11.61,3.85,14.40,1.23,Math.PI/2,'Silla gaming'],
  ...[3.3,5,6.7].map(z=>[4.34,.05,z,.95,-Math.PI/2,'Tumbona']),
  ...[12.6,14.5,16.4].map(z=>[23.34,7.1,z,.95,-Math.PI/2,'Tumbona']),
  ...[14.5,15.5,16.5,17.5].flatMap(z=>[[13.45,.35,z,1.23,-Math.PI/2,'Silla'],[16.25,.35,z,1.23,Math.PI/2,'Silla']])
@@ -15,7 +15,7 @@ const seats=[
 const items=[
  ['tv',18.2,-3,16.6],['tv',24,.35,16],['tv',11.25,7.1,12.25],['tv',25.7,3.85,14],
  ['fire',23.8,-.25,16],['fire',16.5,6.64,15.8],['games',9.85,-3,15.22],['games',11.05,-3,15.22],
- ['dj',3.76,-3,13.2],['studio',10.7,3.85,14.4],['studio',7.9,3.85,12.4],['studio',5.4,3.85,23.1],['pool',19.43,-.6,3.65],['spa',23.6,-.4,4.84]
+ ['dj',3.98,-3,13.2],['studio',10.7,3.85,14.4],['studio',7.9,3.85,12.4],['studio',5.4,3.85,23.1],['pool',19.43,-.6,3.65],['spa',23.6,-.4,4.84]
 ]
 export function preset(e,i){
  const s=e.state
@@ -52,11 +52,14 @@ export class Walk {
     }
   }
   const newSeats=[
+    ...[14.7,15.55,16.45,17.3].map(z=>[12.12,.35,z,1.411,Math.PI/2,'Taburete de cocina']),
+    ...[3.5,4.35,5.2].map(x=>[x,-3,15.82,1.435,Math.PI,'Bar del club']),
+    [6.22,-3,17.9,1.435,Math.PI/2,'Bar del club'],
     [19.72,3.85,9.62,1.186,-.42,'Sillón oeste del balcón'],
     [21.98,3.85,9.62,1.186,.42,'Sillón este del balcón'],
     ...e.catalog?.assets.includes('bk_armchair_calin')?[[23.588,3.85,12.473,1.19,Math.PI-.84,'Butaca de invitados']]:[],
     ...e.catalog?.assets.includes('bk_armchair_soave')?[[12.20,-3,14.0,1.18,Math.PI,'Sillón club ajedrez']]:[],
-    ...e.catalog?.assets.includes('bk_sofa_leather_cream')?[[22.90,7.1,18.65,1.15,0,'Sofá sur terraza']]:[]
+    ...e.catalog?.assets.includes('bk_armchair_soave_arms')?[[22.90,7.1,18.65,1.15,0,'Sofá sur terraza']]:[]
   ]
   for(const [x,y,z,h,angle,label] of [...seats,...newSeats])add([x,y+.6,z],()=>label==='Jacuzzi'?'Entrar en el jacuzzi':'Sentarse · '+label,()=>{
     this.seated={...this.p,yaw:this.yaw,pitch:this.pitch}
@@ -127,7 +130,8 @@ export class Walk {
    }
    if(x>court.edge&&x<court.end&&z>court.z&&z<court.south)return NaN
    if(x>8.5&&x<19.5&&z>2.6&&z<7.4)return x<9.75?-.32:x<10.65?-.68:x<11.55?-1.06:-1.24
-   if(x>2.86&&x<9.44&&z>26.58&&z<28.32)return .03+.32*(28.32-z)/1.74
+   if(Math.abs(x-ramp.x)<ramp.width/2&&z>=ramp.top&&z<=ramp.toe)
+     return MathUtils.lerp(ramp.high,ramp.low,(z-ramp.top)/(ramp.toe-ramp.top))
    if(x>11&&x<13.8&&z>26.55&&z<27.6)return .04+.31*(27.6-z)/1.05
    if(x>2.4&&x<24.65&&z>=12.18&&z<19.8||x>2.4&&x<19&&z>=19.8&&z<=26.6||x>=19&&x<23.2&&z>=19.8&&z<24.4)return .35
    if(x>.6&&x<2.4&&z>12.2&&z<17.2)return x>1.91?.22:.08
@@ -140,8 +144,8 @@ export class Walk {
    if(y>-.5&&y<1&&x>2.44&&x<9.76){
     if(!open&&z>30&&z<34.24){
       const theta=this.e.times[0]*1.54
-      const u=Math.min(x-2.55,9.65-x),v=33.86-z
-      const t=clamp(u*Math.cos(theta)+v*Math.sin(theta),0,3.52)
+      const u=Math.min(x-2.72,9.48-x),v=33.86-z
+      const t=clamp(u*Math.cos(theta)+v*Math.sin(theta),0,3.365)
       if(Math.hypot(u-t*Math.cos(theta),v-t*Math.sin(theta))<.25)return 'gate'
     }
     if(!open&&this.e.times[1]<.84&&Math.abs(z-26.55)<.29)return 'garage'

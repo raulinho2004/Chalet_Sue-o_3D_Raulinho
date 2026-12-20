@@ -1,5 +1,5 @@
 import {createServer} from 'vite'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5195,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5195,strictPort:true}})
 await server.listen()
 import {chromium} from 'playwright'
 import {writeFile} from 'node:fs/promises'

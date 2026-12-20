@@ -1,0 +1,3108 @@
+[
+  {
+    "id": "club_pool_table",
+    "ok": true,
+    "size": [
+      2.220000743865967,
+      2.453073740005493,
+      1.4463990330696106
+    ],
+    "tris": 64965,
+    "mats": [
+      "Black_Matte",
+      "Plastic_M_Matte",
+      "Wood_3",
+      "Glass",
+      "Metal_Shine",
+      "Wood_1"
+    ]
+  },
+  {
+    "id": "club_ping_pong_table",
+    "ok": true,
+    "size": [
+      2.723844718501269,
+      0.9030161955898954,
+      1.8538303221529766
+    ],
+    "tris": 4619,
+    "mats": [
+      "ping_pong",
+      "pong_red_ALFA"
+    ]
+  },
+  {
+    "id": "club_foosball_table",
+    "ok": true,
+    "size": [
+      1.3573304414749146,
+      0.8699876604342842,
+      1.0077838003635406
+    ],
+    "tris": 65029,
+    "mats": [
+      "Mirror-Handles",
+      "wood",
+      "Blue_plastic",
+      "Red_plastic",
+      "Black_plastic",
+      "Field_lines"
+    ]
+  },
+  {
+    "id": "club_pinball_01",
+    "ok": true,
+    "size": [
+      0.7200058102607727,
+      2.0024192333221436,
+      1.3589750528335571
+    ],
+    "tris": 63910,
+    "mats": [
+      "ball_metal",
+      "board_wood",
+      "board_metal_sheet",
+      "exit_cover",
+      "locknut_metal",
+      "black_metal"
+    ]
+  },
+  {
+    "id": "club_pinball_02",
+    "ok": true,
+    "size": [
+      0.7447849376823479,
+      1.970955433222958,
+      1.4698380559078243
+    ],
+    "tris": 65014,
+    "mats": [
+      "PLASTIK",
+      "PLASTIK.WHITE",
+      "material",
+      "PLASTIK.BLUE",
+      "ARCHMODELS_47_050_8__0",
+      "TABLO"
+    ]
+  },
+  {
+    "id": "club_dj_controller",
+    "ok": true,
+    "size": [
+      1521.5792236328125,
+      149.42778396606445,
+      679.3170776367188
+    ],
+    "tris": 22491,
+    "mats": [
+      "PitchBend",
+      "Volume",
+      "Gain",
+      "material",
+      "Botton_03",
+      "Pitch"
+    ]
+  },
+  {
+    "id": "club_pa_speaker",
+    "ok": true,
+    "size": [
+      107.66729736328125,
+      259.0450439453125,
+      108.63179016113281
+    ],
+    "tris": 6940,
+    "mats": [
+      "small_speaker_1_1001"
+    ]
+  },
+  {
+    "id": "club_disco_ball",
+    "ok": true,
+    "size": [
+      18.195079362178816,
+      32.24894042819649,
+      18.195079362178774
+    ],
+    "tris": 22486,
+    "mats": [
+      "DiscoBall",
+      "Reflective",
+      "Metal"
+    ]
+  },
+  {
+    "id": "club_moving_head_light",
+    "ok": true,
+    "size": [
+      0.3826006054878235,
+      0.4837799966335297,
+      0.30659428238868713
+    ],
+    "tris": 20481,
+    "mats": [
+      "Mat_pkr_chp_vlo07"
+    ]
+  },
+  {
+    "id": "club_bar_stool",
+    "ok": true,
+    "size": [
+      0.46821366399977804,
+      0.6539066512541348,
+      0.4668965614141264
+    ],
+    "tris": 3304,
+    "mats": [
+      "DefaultMaterial"
+    ]
+  },
+  {
+    "id": "club_mini_fridge",
+    "ok": true,
+    "size": [
+      2.5289414974857474,
+      2.7392756421605786,
+      2.8105952739715576
+    ],
+    "tris": 2091,
+    "mats": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": "club_liquor_bottles_pack",
+    "ok": true,
+    "size": [
+      21.552500933408737,
+      3.1098430156707764,
+      1.1352769136428833
+    ],
+    "tris": 22500,
+    "mats": [
+      "M_Liquor_Bottles_Atlas"
+    ]
+  },
+  {
+    "id": "club_beer_tap",
+    "ok": true,
+    "size": [
+      0.19306828809107923,
+      0.3897645621713415,
+      0.11217016315884307
+    ],
+    "tris": 2836,
+    "mats": [
+      "BeerTap"
+    ]
+  },
+  {
+    "id": "club_cocktail_shaker",
+    "ok": true,
+    "size": [
+      0.1797545709222632,
+      0.4795979479390143,
+      0.1797545709222632
+    ],
+    "tris": 13328,
+    "mats": [
+      "cocktailshaker_metal"
+    ]
+  },
+  {
+    "id": "club_chess_set",
+    "ok": true,
+    "size": [
+      0.3940170104648839,
+      0.11496057968674797,
+      0.3940170104648839
+    ],
+    "tris": 22852,
+    "mats": [
+      "Metal",
+      "Plastic",
+      "Plastic_1",
+      "Plastic_2",
+      "Plastic_4"
+    ]
+  },
+  {
+    "id": "club_billiard_cue",
+    "ok": true,
+    "size": [
+      14.959000587463374,
+      4.2776603102684,
+      0.277660310268402
+    ],
+    "tris": 768,
+    "mats": [
+      "Cue_exp",
+      "LP_Cue"
+    ]
+  },
+  {
+    "id": "club_linear_pendant",
+    "ok": true,
+    "size": [
+      48.42521667480469,
+      29.713958740234375,
+      3.1168179512023926
+    ],
+    "tris": 10026,
+    "mats": [
+      "Plastico",
+      "Madeira",
+      "Cromado",
+      "Fio2"
+    ]
+  },
+  {
+    "id": "club_neon_bar_sign",
+    "ok": true,
+    "size": [
+      3.4075048066488307,
+      1.7570483005706592,
+      0.06437826012719583
+    ],
+    "tris": 14252,
+    "mats": [
+      "material",
+      "AroundBar"
+    ]
+  },
+  {
+    "id": "club_luxury_sofa_black",
+    "ok": true,
+    "size": [
+      2.8066320419311523,
+      0.9956681934541289,
+      1.1387682039442795
+    ],
+    "tris": 65003,
+    "mats": [
+      "velvet.001",
+      "outside",
+      "golden.001",
+      "pillow2.001",
+      "Pillow1.001",
+      "pillow3.001"
+    ]
+  },
+  {
+    "id": "club_marble_coffee_table",
+    "ok": true,
+    "size": [
+      0.4999884068965912,
+      0.3136276304721832,
+      0.8899999856948853
+    ],
+    "tris": 11832,
+    "mats": [
+      "BlackMarble",
+      "Metall"
+    ]
+  },
+  {
+    "id": "gym_treadmill",
+    "ok": true,
+    "size": [
+      3.475982588321358,
+      2.6937353294997948,
+      1.8954697757481824
+    ],
+    "tris": 6092,
+    "mats": [
+      "treadmill"
+    ]
+  },
+  {
+    "id": "gym_spin_bike",
+    "ok": true,
+    "size": [
+      4.293552156963148,
+      7.038878982251049,
+      7.289870910711613
+    ],
+    "tris": 65001,
+    "mats": [
+      "plastic9",
+      "plastic11",
+      "plastic8",
+      "metal1",
+      "plastic4",
+      "plastic7"
+    ]
+  },
+  {
+    "id": "gym_cable_machine",
+    "ok": true,
+    "size": [
+      1.681232708875541,
+      1.9743020399582747,
+      1.1611911637774024
+    ],
+    "tris": 18000,
+    "mats": [
+      "body_solid"
+    ]
+  },
+  {
+    "id": "gym_squat_rack",
+    "ok": true,
+    "size": [
+      1.5548478351194888,
+      2.4982934011900397,
+      2.4388032082848303
+    ],
+    "tris": 9676,
+    "mats": [
+      "barbell",
+      "squat_rack"
+    ]
+  },
+  {
+    "id": "gym_dumbbell_rack",
+    "ok": true,
+    "size": [
+      0.9701301357866043,
+      0.6410492000692234,
+      0.4086810142114282
+    ],
+    "tris": 64998,
+    "mats": [
+      "HG_Metal",
+      "HG_Metal_0"
+    ]
+  },
+  {
+    "id": "gym_weight_bench",
+    "ok": true,
+    "size": [
+      38.84114870948127,
+      26.20593557192529,
+      32.78496071600691
+    ],
+    "tris": 5252,
+    "mats": [
+      "Material.002",
+      "Material",
+      "Material.003",
+      "Material.004",
+      "Material.001"
+    ]
+  },
+  {
+    "id": "gym_punching_bag",
+    "ok": true,
+    "size": [
+      0.5383015655866039,
+      2.3730892413909146,
+      0.530447132383898
+    ],
+    "tris": 22499,
+    "mats": [
+      "saco"
+    ]
+  },
+  {
+    "id": "gym_kettlebell",
+    "ok": true,
+    "size": [
+      0.21454203765990343,
+      0.23487800543171744,
+      0.13785024447739413
+    ],
+    "tris": 2454,
+    "mats": [
+      "Kettlebell"
+    ]
+  },
+  {
+    "id": "gym_yoga_mat",
+    "ok": true,
+    "size": [
+      34.53797912597656,
+      74.20048987865448,
+      22.305212020874038
+    ],
+    "tris": 2316,
+    "mats": [
+      "Material.011"
+    ]
+  },
+  {
+    "id": "gym_water_dispenser",
+    "ok": true,
+    "size": [
+      0.3158566154718301,
+      1.0700655239559165,
+      0.40290002637336636
+    ],
+    "tris": 1388,
+    "mats": [
+      "BLACK_PLASTIC",
+      "GREY_PLASTIC",
+      "M_2022_09_17_1_1"
+    ]
+  },
+  {
+    "id": "gym_led_wall_clock",
+    "ok": true,
+    "size": [
+      4.081828913301251,
+      2.156804349761444,
+      0.3588727486990848
+    ],
+    "tris": 164,
+    "mats": [
+      "Plastic",
+      "Digital_Clock1"
+    ]
+  },
+  {
+    "id": "bath_wall_hung_toilet",
+    "ok": true,
+    "size": [
+      11.063707180685384,
+      7.519755786662788,
+      6.100621811882661
+    ],
+    "tris": 64996,
+    "mats": [
+      "Plastic",
+      "Metal_2",
+      "Plastic_3"
+    ]
+  },
+  {
+    "id": "bath_vessel_sink",
+    "ok": true,
+    "size": [
+      10.649535894776818,
+      2.989098138754857,
+      10.649211187752826
+    ],
+    "tris": 14306,
+    "mats": [
+      "Plastic",
+      "Metal"
+    ]
+  },
+  {
+    "id": "bath_modern_faucet",
+    "ok": true,
+    "size": [
+      4.052255114931605,
+      2.9418430428186566,
+      0.9124282716858287
+    ],
+    "tris": 22499,
+    "mats": [
+      "Material.001"
+    ]
+  },
+  {
+    "id": "bath_heated_towel_rail",
+    "ok": true,
+    "size": [
+      0.5374945402145386,
+      1.4964808225631714,
+      0.18765952732792357
+    ],
+    "tris": 22500,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "bath_soap_dispenser",
+    "ok": true,
+    "size": [
+      6.877418068030693,
+      17.330145545543843,
+      8.337518734801826
+    ],
+    "tris": 1052,
+    "mats": [
+      "02_-_Default",
+      "01_-_Default"
+    ]
+  },
+  {
+    "id": "bath_folded_towels",
+    "ok": true,
+    "size": [
+      0.42261470937987655,
+      0.1512150450681753,
+      0.4441808999118772
+    ],
+    "tris": 6006,
+    "mats": [
+      "Folded_Towel_Set_-_PBR_Atlas"
+    ]
+  },
+  {
+    "id": "patio_potted_tree",
+    "ok": true,
+    "size": [
+      3.986095715584381,
+      7.920711865965757,
+      3.8020125262465134
+    ],
+    "tris": 51328,
+    "mats": [
+      "PotMaterial",
+      "Leaves",
+      "DirtMat",
+      "Trunk"
+    ]
+  },
+  {
+    "id": "hall_abstract_sculpture",
+    "ok": true,
+    "size": [
+      0.44359159669202786,
+      0.5879683564057432,
+      0.18738833363801657
+    ],
+    "tris": 22500,
+    "mats": [
+      "default"
+    ]
+  },
+  {
+    "id": "tech_sand_filter_tank",
+    "ok": true,
+    "size": [
+      0.6574550238972324,
+      1.7868001543667575,
+      0.6390128612057646
+    ],
+    "tris": 11728,
+    "mats": [
+      "phong2",
+      "phong1"
+    ]
+  },
+  {
+    "id": "tech_water_pump",
+    "ok": true,
+    "size": [
+      0.3504099242645999,
+      0.31730021399811104,
+      0.48196627556956895
+    ],
+    "tris": 22499,
+    "mats": [
+      "lambert1"
+    ]
+  },
+  {
+    "id": "tech_tesla_powerwall",
+    "ok": true,
+    "size": [
+      0.7530010818019264,
+      1.149999974295497,
+      0.14698583274366328
+    ],
+    "tris": 7021,
+    "mats": [
+      "Color_M00",
+      "Color_M07",
+      "Color_M09",
+      "material",
+      "Color_G06"
+    ]
+  },
+  {
+    "id": "tech_electrical_panel",
+    "ok": true,
+    "size": [
+      0.35548749566078186,
+      0.503142774105072,
+      0.41924214363098145
+    ],
+    "tris": 21272,
+    "mats": [
+      "material"
+    ]
+  },
+  {
+    "id": "tech_fire_extinguisher",
+    "ok": true,
+    "size": [
+      1.0809656381607056,
+      2,
+      0.5509201288223267
+    ],
+    "tris": 2792,
+    "mats": [
+      "extincteur"
+    ]
+  },
+  {
+    "id": "music_electric_guitar_fender",
+    "ok": true,
+    "size": [
+      0.23222410159060003,
+      1.0859957754034784,
+      0.6916311684146716
+    ],
+    "tris": 23039,
+    "mats": [
+      "Material.006",
+      "Material.002",
+      "Material.004",
+      "Material",
+      "Material.005",
+      "Material.003"
+    ]
+  },
+  {
+    "id": "music_electric_guitar_lespaul",
+    "ok": true,
+    "size": [
+      10.312352925539017,
+      3.5578830242156982,
+      0.9120517373085044
+    ],
+    "tris": 4996,
+    "mats": [
+      "initialShadingGroup"
+    ]
+  },
+  {
+    "id": "music_electric_bass_fender",
+    "ok": true,
+    "size": [
+      0.3213071823120117,
+      1.1237170696258545,
+      0.06793675571680065
+    ],
+    "tris": 22409,
+    "mats": [
+      "BodyMaterial",
+      "NeckMaterial",
+      "StringMaterial"
+    ]
+  },
+  {
+    "id": "music_midi_keyboard",
+    "ok": true,
+    "size": [
+      12.989722894674474,
+      5.927688179008469,
+      5.486413747814731
+    ],
+    "tris": 20959,
+    "mats": [
+      "Cube.006",
+      "Material.012",
+      "black-keys",
+      "white-keys",
+      "Material.006",
+      "Material.008"
+    ]
+  },
+  {
+    "id": "music_guitar_amp_marshall",
+    "ok": true,
+    "size": [
+      0.13626344501972198,
+      0.1338182148888789,
+      0.07560257001001602
+    ],
+    "tris": 9388,
+    "mats": [
+      "material"
+    ]
+  },
+  {
+    "id": "music_studio_monitor_yamaha",
+    "ok": true,
+    "size": [
+      0.3276318456717888,
+      0.5111175337806344,
+      0.4390678521030651
+    ],
+    "tris": 19984,
+    "mats": [
+      "lambert5SG"
+    ]
+  },
+  {
+    "id": "music_audio_interface_motu",
+    "ok": true,
+    "size": [
+      1.18983530809831,
+      0.29979186513133615,
+      0.7838671589043447
+    ],
+    "tris": 3622,
+    "mats": [
+      "motu-m2"
+    ]
+  },
+  {
+    "id": "music_studio_microphone",
+    "ok": true,
+    "size": [
+      2.659624994797903,
+      3.427824117431208,
+      2.6790005921117443
+    ],
+    "tris": 20733,
+    "mats": [
+      "wire",
+      "foam",
+      "material",
+      "mic_net",
+      "plastic",
+      "table_leg"
+    ]
+  },
+  {
+    "id": "music_ultrawide_monitor",
+    "ok": true,
+    "size": [
+      10.70837707064944,
+      6.2275679270053885,
+      2.8669953736471725
+    ],
+    "tris": 22519,
+    "mats": [
+      "Screen",
+      "Body",
+      "Lights"
+    ]
+  },
+  {
+    "id": "music_studio_headphones",
+    "ok": true,
+    "size": [
+      5.181792282122371,
+      5.319791890657638,
+      2.4917808987263794
+    ],
+    "tris": 22500,
+    "mats": [
+      "Headphones"
+    ]
+  },
+  {
+    "id": "music_turntable_technics",
+    "ok": true,
+    "size": [
+      0.6666666865348816,
+      0.18794708017350462,
+      0.5181432719472029
+    ],
+    "tris": 22328,
+    "mats": [
+      "Material__61",
+      "Material__602",
+      "Material__601",
+      "Material__60"
+    ]
+  },
+  {
+    "id": "music_acoustic_panel",
+    "ok": true,
+    "size": [
+      0.38941800594329834,
+      0.38941800594329834,
+      0.033193290233612144
+    ],
+    "tris": 1068,
+    "mats": [
+      "Foam_Acouster_base.005"
+    ]
+  },
+  {
+    "id": "music_drum_kit_tama",
+    "ok": true,
+    "size": [
+      176.27545166015625,
+      122.62242317199706,
+      137.4342803955078
+    ],
+    "tris": 39248,
+    "mats": [
+      "Drums_1",
+      "Drums_2",
+      "Drums_Clear",
+      "Inner"
+    ]
+  },
+  {
+    "id": "music_sheet_stand",
+    "ok": true,
+    "size": [
+      36.7193489074707,
+      71.49037025914221,
+      15.82226570853219
+    ],
+    "tris": 1616,
+    "mats": [
+      "Material.004",
+      "Material.012"
+    ]
+  },
+  {
+    "id": "av_cinema_camera_red8k",
+    "ok": true,
+    "size": [
+      8.668597068488676,
+      3.4502632617950444,
+      8.660222471487165
+    ],
+    "tris": 22657,
+    "mats": [
+      "CHolloway_REDCameraAsset_TopHandleMetal_Mat",
+      "CHolloway_REDCameraAsset_DefaultCameraDark_Mat",
+      "CHolloway_REDCameraAsset_LensGlass_Mat",
+      "CHolloway_REDCameraAsset_ShinyRedButton_Logo_Mat",
+      "CHolloway_REDCameraAsset_MattePlastic_Mat",
+      "CHolloway_REDCameraAsset_HardPlastic_Mat"
+    ]
+  },
+  {
+    "id": "av_studio_softbox",
+    "ok": true,
+    "size": [
+      623.1456995010376,
+      1353.5707222251494,
+      542.1388706175906
+    ],
+    "tris": 13118,
+    "mats": [
+      "Material.003"
+    ]
+  },
+  {
+    "id": "av_boom_microphone",
+    "ok": true,
+    "size": [
+      471.024227142334,
+      2633.3478952620085,
+      117.33413934707488
+    ],
+    "tris": 6118,
+    "mats": [
+      "main_material"
+    ]
+  },
+  {
+    "id": "av_director_chair",
+    "ok": true,
+    "size": [
+      1.4247208849030528,
+      2.6638634658486353,
+      0.9341651498978172
+    ],
+    "tris": 8624,
+    "mats": [
+      "Chair_Fabric",
+      "Chair_Metal",
+      "Chair_Wood"
+    ]
+  },
+  {
+    "id": "av_mac_studio",
+    "ok": true,
+    "size": [
+      2.5694353278916493,
+      1.2635743123042724,
+      2.5621861021607515
+    ],
+    "tris": 22049,
+    "mats": [
+      "botton_box",
+      "botton_black",
+      "Material",
+      "gris_part",
+      "Material.001",
+      "Material.002"
+    ]
+  },
+  {
+    "id": "av_elgato_stream_deck",
+    "ok": true,
+    "size": [
+      0.7869781756836501,
+      0.3643341814168149,
+      0.8130871656006315
+    ],
+    "tris": 3766,
+    "mats": [
+      "material",
+      "material_1",
+      "material_2",
+      "material_3",
+      "material_4",
+      "material_5"
+    ]
+  },
+  {
+    "id": "av_camera_lens",
+    "ok": true,
+    "size": [
+      0.04936048397361148,
+      0.03953719527563759,
+      0.03953719527563759
+    ],
+    "tris": 12588,
+    "mats": [
+      "blinn2"
+    ]
+  },
+  {
+    "id": "av_dji_mini_3_pro",
+    "ok": true,
+    "size": [
+      0.28176953150620476,
+      0.08443637585048462,
+      0.2975739449468366
+    ],
+    "tris": 22440,
+    "mats": [
+      "black-paint",
+      "huise-paint",
+      "waike",
+      "glass",
+      "jinshu",
+      "xianquan"
+    ]
+  },
+  {
+    "id": "av_ring_light",
+    "ok": true,
+    "size": [
+      111.59864044189453,
+      389.3015441894531,
+      106.80188751220712
+    ],
+    "tris": 8764,
+    "mats": [
+      "Mat.2_1",
+      "Mat.1_1",
+      "Mat_1"
+    ]
+  },
+  {
+    "id": "av_pelican_flight_case",
+    "ok": true,
+    "size": [
+      0.8241590708494186,
+      0.4171257615504228,
+      0.33144654607299057
+    ],
+    "tris": 22497,
+    "mats": [
+      "pelican1120b",
+      "pelican1120t"
+    ]
+  },
+  {
+    "id": "av_clapperboard",
+    "ok": true,
+    "size": [
+      28,
+      24.078616095947268,
+      2.6566972732543945
+    ],
+    "tris": 1212,
+    "mats": [
+      "initialShadingGroup_1001"
+    ]
+  },
+  {
+    "id": "av_ergonomic_chair",
+    "ok": true,
+    "size": [
+      1.0264432955829728,
+      1.3567650713210828,
+      1.0668180509943013
+    ],
+    "tris": 64992,
+    "mats": [
+      "Black_painted_metal",
+      "Black_PBA",
+      "Black_rubber",
+      "Material",
+      "Mesh",
+      "material_0"
+    ]
+  },
+  {
+    "id": "gaming_chair_pro",
+    "ok": true,
+    "size": [
+      281.01348876953125,
+      451.68281927731573,
+      251.92151925015787
+    ],
+    "tris": 65420,
+    "mats": [
+      "Material",
+      "Material.001",
+      "Material.002",
+      "aseito_logo"
+    ]
+  },
+  {
+    "id": "gaming_curved_monitor",
+    "ok": true,
+    "size": [
+      0.8652876690332268,
+      1.349948902245396,
+      2.9933758993740756
+    ],
+    "tris": 22499,
+    "mats": [
+      "Korpus.001",
+      "Material.002",
+      "Display.001",
+      "Cylinder.002__0",
+      "LIGHT.001",
+      "Monitor_light_bar_1.001"
+    ]
+  },
+  {
+    "id": "gaming_pc_rgb_tower",
+    "ok": true,
+    "size": [
+      60.07168258837737,
+      129.18847656250003,
+      117.58324303796599
+    ],
+    "tris": 4740,
+    "mats": [
+      "12_-_Default",
+      "04_-_Default",
+      "07_-_Default",
+      "03_-_Default",
+      "Material_26",
+      "11_-_Default"
+    ]
+  },
+  {
+    "id": "gaming_keyboard_rgb",
+    "ok": true,
+    "size": [
+      445.1061010360718,
+      35.422853953440296,
+      130.4333229002055
+    ],
+    "tris": 22496,
+    "mats": [
+      "Tastatur_Seite",
+      "Tastatur_Untergrund",
+      "Tastatur_Unterseite",
+      "Tastatur_Fchen",
+      "Tasten",
+      "Tasten_Emission"
+    ]
+  },
+  {
+    "id": "gaming_mouse_wireless",
+    "ok": true,
+    "size": [
+      0.15580155501213167,
+      0.06674107421465642,
+      0.2075649978019669
+    ],
+    "tris": 17190,
+    "mats": [
+      "mouse",
+      "adapter"
+    ]
+  },
+  {
+    "id": "gaming_ps5_console",
+    "ok": true,
+    "size": [
+      132.28075504302979,
+      329.14335336854117,
+      265.4838099651238
+    ],
+    "tris": 22944,
+    "mats": [
+      "material",
+      "PSLOGO",
+      "PS_Body_plastic",
+      "ports_silver",
+      "PS_Light",
+      "PS_Fan"
+    ]
+  },
+  {
+    "id": "gaming_ps5_dualsense",
+    "ok": true,
+    "size": [
+      0.3912752131307844,
+      0.2543517828486933,
+      0.16032373724395704
+    ],
+    "tris": 22497,
+    "mats": [
+      "1011",
+      "1001",
+      "1002"
+    ]
+  },
+  {
+    "id": "gaming_mic_quadcast",
+    "ok": true,
+    "size": [
+      2.0027987234740228,
+      4.996127989972236,
+      2.1533852670110067
+    ],
+    "tris": 22586,
+    "mats": [
+      "Mic_Body",
+      "Screws",
+      "Filter",
+      "Stand",
+      "String",
+      "Supports"
+    ]
+  },
+  {
+    "id": "gaming_headset",
+    "ok": true,
+    "size": [
+      3.7672859070088256,
+      4.250565974512831,
+      2.198204278945923
+    ],
+    "tris": 22498,
+    "mats": [
+      "RoughPlastic",
+      "Silver",
+      "Plastic",
+      "Logo",
+      "Black_Leather",
+      "material"
+    ]
+  },
+  {
+    "id": "gaming_xbox_series_x",
+    "ok": true,
+    "size": [
+      179.50324082215957,
+      366.4476797838057,
+      180.56684093317716
+    ],
+    "tris": 22070,
+    "mats": [
+      "Main",
+      "Soft_Black",
+      "Metal",
+      "Emission",
+      "Xbox"
+    ]
+  },
+  {
+    "id": "gaming_nintendo_switch",
+    "ok": true,
+    "size": [
+      0.335208636212031,
+      0.02834752988851712,
+      0.15511851591649495
+    ],
+    "tris": 8763,
+    "mats": [
+      "Nintendo_Switch_Material"
+    ]
+  },
+  {
+    "id": "gaming_webcam_insta360",
+    "ok": true,
+    "size": [
+      0.8773570740837044,
+      1.0838897668612535,
+      0.5487976262057259
+    ],
+    "tris": 22573,
+    "mats": [
+      "insta_plastic_glance",
+      "insta_plastic",
+      "Material.002",
+      "glass",
+      "insta_plastic2",
+      "metall.001"
+    ]
+  },
+  {
+    "id": "gaming_nanoleaf_panels",
+    "ok": true,
+    "size": [
+      0.0540580538623355,
+      2.3251743223468173,
+      5.140594632969156
+    ],
+    "tris": 4150,
+    "mats": [
+      "yellow",
+      "grey",
+      "white",
+      "violet",
+      "blue",
+      "material"
+    ]
+  },
+  {
+    "id": "gaming_vr_quest2",
+    "ok": true,
+    "size": [
+      1.0267950770268464,
+      0.5658930495380693,
+      0.841906820171735
+    ],
+    "tris": 22498,
+    "mats": [
+      "Controllers",
+      "Headset"
+    ]
+  },
+  {
+    "id": "gaming_bean_bag_pouf",
+    "ok": true,
+    "size": [
+      2.9157837702877396,
+      1.7244801166868413,
+      2.9050789188253674
+    ],
+    "tris": 22492,
+    "mats": [
+      "Bean_Bag"
+    ]
+  },
+  {
+    "id": "kallax_funko_deadpool",
+    "ok": true,
+    "size": [
+      39.46853427405949,
+      3.619414530943982,
+      39.46853427405949
+    ],
+    "tris": 22509,
+    "mats": [
+      "FLOOR",
+      "Deadpool"
+    ]
+  },
+  {
+    "id": "kallax_funko_harrypotter",
+    "ok": true,
+    "size": [
+      0.6185598969459534,
+      0.8790160417556763,
+      0.4835433363914489
+    ],
+    "tris": 22500,
+    "mats": [
+      "mat0"
+    ]
+  },
+  {
+    "id": "kallax_bearbrick_toy",
+    "ok": true,
+    "size": [
+      1.154011978022881,
+      2.4673624567802563,
+      0.8580718420391164
+    ],
+    "tris": 22492,
+    "mats": [
+      "head",
+      "ears",
+      "body",
+      "arms",
+      "hands",
+      "material"
+    ]
+  },
+  {
+    "id": "kallax_helmet_mandalorian",
+    "ok": true,
+    "size": [
+      1.6627705097198486,
+      2,
+      1.9338968992233276
+    ],
+    "tris": 8180,
+    "mats": [
+      "lambert1"
+    ]
+  },
+  {
+    "id": "kallax_helmet_stormtrooper",
+    "ok": true,
+    "size": [
+      0.4739493440680107,
+      0.4812786402142853,
+      0.4638440676957329
+    ],
+    "tris": 19286,
+    "mats": [
+      "Untitled_d3011c1b-8d32-da8f-0e14-00c13cd8da71"
+    ]
+  },
+  {
+    "id": "kallax_retro_gameboy",
+    "ok": true,
+    "size": [
+      64.92442321777344,
+      24.657190341567503,
+      64.90263366699219
+    ],
+    "tris": 23540,
+    "mats": [
+      "material",
+      "material_1",
+      "material_2",
+      "material_3",
+      "B1_B4",
+      "V_M_MET"
+    ]
+  },
+  {
+    "id": "kallax_dark_astronaut",
+    "ok": true,
+    "size": [
+      5.460277173722765,
+      18.203784543982277,
+      4.804665511292648
+    ],
+    "tris": 22498,
+    "mats": [
+      "Armure",
+      "Corps"
+    ]
+  },
+  {
+    "id": "kallax_f1_mclaren",
+    "ok": true,
+    "size": [
+      2.034873127937317,
+      1.1909207701683049,
+      5.679599761962891
+    ],
+    "tris": 22491,
+    "mats": [
+      "mcl35m_c_png",
+      "mcl35m_h_png",
+      "mcl35m_m_png",
+      "mcl35m_png",
+      "rim_png",
+      "st_wheel_png"
+    ]
+  },
+  {
+    "id": "kallax_playstation_light",
+    "ok": true,
+    "size": [
+      0.5372092127799988,
+      0.1391206685088946,
+      0.08597446233034134
+    ],
+    "tris": 6244,
+    "mats": [
+      "tappetino_mouse",
+      "TRIANGOLO_PLAY",
+      "cerchio_play",
+      "X_play",
+      "quadrato_play"
+    ]
+  },
+  {
+    "id": "kallax_books_magazines",
+    "ok": true,
+    "size": [
+      25.849437713623047,
+      12.535551309149016,
+      10.73905086517334
+    ],
+    "tris": 2188,
+    "mats": [
+      "book003",
+      "book002",
+      "book004",
+      "book005",
+      "book006",
+      "book01"
+    ]
+  },
+  {
+    "id": "gaming_razer_speakers",
+    "ok": true,
+    "size": [
+      37.50392532348633,
+      43.0801467895508,
+      66.29754066467285
+    ],
+    "tris": 2816,
+    "mats": [
+      "02_-_Default",
+      "07_-_Default",
+      "Material_26"
+    ]
+  },
+  {
+    "id": "living_tower_speaker_51",
+    "ok": true,
+    "size": [
+      0.4500141043212835,
+      1.256978274022714,
+      0.6852444304843743
+    ],
+    "tris": 2619,
+    "mats": [
+      "DiapsonDynamis"
+    ]
+  },
+  {
+    "id": "living_sofa_l_berto",
+    "ok": true,
+    "size": [
+      132.03031568085936,
+      35.04616976567385,
+      95.81032626007324
+    ],
+    "tris": 63852,
+    "mats": [
+      "Tessuto_032EXP1",
+      "Cuoio1",
+      "Filo1",
+      "Pvc_nero1"
+    ]
+  },
+  {
+    "id": "living_modern_fireplace",
+    "ok": true,
+    "size": [
+      91.40957641601562,
+      267.8606119155884,
+      93.60039520263672
+    ],
+    "tris": 50302,
+    "mats": [
+      "ava._EMBER",
+      "ava._STEEL",
+      "ava._FIRE-02",
+      "ava._FIRE-01"
+    ]
+  },
+  {
+    "id": "living_smart_tv_oled",
+    "ok": true,
+    "size": [
+      175.60853576660156,
+      4.3249635696411275,
+      112.62055206298831
+    ],
+    "tris": 76,
+    "mats": [
+      "Material"
+    ]
+  },
+  {
+    "id": "living_arc_floor_lamp",
+    "ok": true,
+    "size": [
+      0.5484301549841383,
+      1.830049431039187,
+      0.7269399329771786
+    ],
+    "tris": 23544,
+    "mats": [
+      "A_28_RetroDarkOak",
+      "D_21_BlackMetallicBase",
+      "D_13_GenericChromeParts",
+      "B_13_WhiteBorder",
+      "B_01_WhiteFabric",
+      "D_08_WhiteCable"
+    ]
+  },
+  {
+    "id": "living_round_coffee_table",
+    "ok": true,
+    "size": [
+      119.98501993883784,
+      65.00000409291017,
+      119.98502550330802
+    ],
+    "tris": 20840,
+    "mats": [
+      "Giotto-C",
+      "Nickel_chrome.002",
+      "Ceramic_dark_cyan.001",
+      "Ceramic_dark_cyan.002"
+    ]
+  },
+  {
+    "id": "living_tv_remote",
+    "ok": true,
+    "size": [
+      190.22712013342527,
+      181.99580322117453,
+      90.65124495345081
+    ],
+    "tris": 22471,
+    "mats": [
+      "Turquoise",
+      "Yellow",
+      "material_0",
+      "Black",
+      "Dark_red",
+      "Gray"
+    ]
+  },
+  {
+    "id": "living_abstract_wall_art",
+    "ok": true,
+    "size": [
+      0.029989173301864347,
+      0.6999781971971939,
+      1.764186288278904
+    ],
+    "tris": 84,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "dining_marble_table",
+    "ok": true,
+    "size": [
+      3.2679449021816254,
+      1.0614194455556574,
+      1.5452601313591003
+    ],
+    "tris": 338,
+    "mats": [
+      "Material.005",
+      "Middle",
+      "material"
+    ]
+  },
+  {
+    "id": "dining_linear_chandelier",
+    "ok": true,
+    "size": [
+      39.370079040527344,
+      29.184611368469785,
+      3.589968204498291
+    ],
+    "tris": 28128,
+    "mats": [
+      "Metal_Branco",
+      "Plastico",
+      "Material_214597",
+      "Metal_Escuro",
+      "cromado",
+      "Fio2"
+    ]
+  },
+  {
+    "id": "foyer_modern_ceiling_lamp",
+    "ok": true,
+    "size": [
+      0.4316495656967163,
+      0.9515514969825745,
+      0.4316495656967163
+    ],
+    "tris": 5602,
+    "mats": [
+      "modern_ceiling_globe",
+      "modern_ceiling_lamp_01_glass"
+    ]
+  },
+  {
+    "id": "living_modern_coffee_table",
+    "ok": true,
+    "size": [
+      1.1991106271743774,
+      0.3692561686038971,
+      1.1996503472328186
+    ],
+    "tris": 13645,
+    "mats": [
+      "modern_coffee_table_02_base",
+      "modern_coffee_table_02_wood"
+    ]
+  },
+  {
+    "id": "living_ceramic_vase_04",
+    "ok": true,
+    "size": [
+      0.18112075328826904,
+      0.3419442092999816,
+      0.18112075328826904
+    ],
+    "tris": 9000,
+    "mats": [
+      "ceramic_vase_04"
+    ]
+  },
+  {
+    "id": "living_books_encyclopedia",
+    "ok": true,
+    "size": [
+      0.5512974057346582,
+      0.2374144016443731,
+      0.16306571662425995
+    ],
+    "tris": 22498,
+    "mats": [
+      "book_encyclopedia_set_01_cover",
+      "book_encyclopedia_set_01_paper"
+    ]
+  },
+  {
+    "id": "guest_modern_cabinet",
+    "ok": true,
+    "size": [
+      2.440000534057617,
+      0.6801649183034897,
+      0.5199903249740601
+    ],
+    "tris": 24976,
+    "mats": [
+      "modern_wooden_cabinet"
+    ]
+  },
+  {
+    "id": "dressing_drawer_cabinet",
+    "ok": true,
+    "size": [
+      1.1410846710205078,
+      1.881253957748413,
+      0.48806849122047424
+    ],
+    "tris": 26406,
+    "mats": [
+      "drawer_cabinet"
+    ]
+  },
+  {
+    "id": "dressing_modern_ottoman",
+    "ok": true,
+    "size": [
+      0.8845577836036682,
+      0.6243223102319462,
+      0.6211368441581726
+    ],
+    "tris": 4240,
+    "mats": [
+      "Ottoman_01"
+    ]
+  },
+  {
+    "id": "storage_steel_shelves",
+    "ok": true,
+    "size": [
+      2.3510769605636597,
+      2.3118057250976562,
+      0.7212429940700531
+    ],
+    "tris": 8396,
+    "mats": [
+      "steel_frame_shelves_03",
+      "steel_frame_shelves_03_drawers"
+    ]
+  },
+  {
+    "id": "roof_hvac_aircon_unit",
+    "ok": true,
+    "size": [
+      1.7999845147132874,
+      0.9278970956802368,
+      0.37416622042655945
+    ],
+    "tris": 18986,
+    "mats": [
+      "exterior_aircon_unit_01",
+      "exterior_aircon_unit_02",
+      "exterior_aircon_unit_rusted_01",
+      "exterior_aircon_unit_rusted_02"
+    ]
+  },
+  {
+    "id": "tech_led_batten_lights",
+    "ok": true,
+    "size": [
+      0.9121809005737305,
+      0.035354770720005035,
+      0.6454333066940308
+    ],
+    "tris": 17820,
+    "mats": [
+      "mounted_fluorescent_lights",
+      "mounted_fluorescent_lights_glass"
+    ]
+  },
+  {
+    "id": "ext_security_camera",
+    "ok": true,
+    "size": [
+      0.14066748321056366,
+      0.20859168469905853,
+      0.39378485083580017
+    ],
+    "tris": 12477,
+    "mats": [
+      "security_camera_02",
+      "security_camera_02_glass"
+    ]
+  },
+  {
+    "id": "ext_soccer_ball",
+    "ok": true,
+    "size": [
+      0.5088775604963303,
+      0.2218797653913498,
+      0.22215931117534637
+    ],
+    "tris": 4296,
+    "mats": [
+      "football"
+    ]
+  },
+  {
+    "id": "hall_hanging_frame",
+    "ok": true,
+    "size": [
+      0.5939897894859314,
+      0.840999960899353,
+      0.015758965972054284
+    ],
+    "tris": 2586,
+    "mats": [
+      "hanging_picture_frame_01_glass",
+      "hanging_picture_frame_01_artwork",
+      "hanging_picture_frame_01"
+    ]
+  },
+  {
+    "id": "master_standing_frame",
+    "ok": true,
+    "size": [
+      0.10027620196342468,
+      0.24965811520814896,
+      0.2007962167263031
+    ],
+    "tris": 1634,
+    "mats": [
+      "standing_picture_frame_01_glass",
+      "standing_picture_frame_01_artwork",
+      "standing_picture_frame_01"
+    ]
+  },
+  {
+    "id": "patio_modular_bench",
+    "ok": true,
+    "size": [
+      4.339999794960022,
+      0.9499822587570441,
+      0.7703655660152435
+    ],
+    "tris": 25156,
+    "mats": [
+      "modular_street_seating_armrests",
+      "modular_street_seating_supports",
+      "modular_street_seating_timber",
+      "modular_street_seating_connectors"
+    ]
+  },
+  {
+    "id": "foyer_marble_sculpture",
+    "ok": true,
+    "size": [
+      0.27174896001815796,
+      0.5149431750178337,
+      0.29970645904541016
+    ],
+    "tris": 17456,
+    "mats": [
+      "marble_bust_01"
+    ]
+  },
+  {
+    "id": "garage_cordless_drill",
+    "ok": true,
+    "size": [
+      0.18288229405879974,
+      0.18506235629320145,
+      0.05241748318076134
+    ],
+    "tris": 2926,
+    "mats": [
+      "Drill_01"
+    ]
+  },
+  {
+    "id": "garage_ratchet_wrench",
+    "ok": true,
+    "size": [
+      0.04409027472138405,
+      0.24620075523853302,
+      0.043391503393650055
+    ],
+    "tris": 8796,
+    "mats": [
+      "ratchet_wrench"
+    ]
+  },
+  {
+    "id": "garage_tire_pump",
+    "ok": true,
+    "size": [
+      0.25489598512649536,
+      0.5795293497430976,
+      0.10097149759531021
+    ],
+    "tris": 6572,
+    "mats": [
+      "tire_pump"
+    ]
+  },
+  {
+    "id": "garage_leather_care_can",
+    "ok": true,
+    "size": [
+      0.07042460888624191,
+      0.16968917846679688,
+      0.07042460888624191
+    ],
+    "tris": 2296,
+    "mats": [
+      "leather_cleaner_can"
+    ]
+  },
+  {
+    "id": "music_ukulele",
+    "ok": true,
+    "size": [
+      0.17786820232868195,
+      0.5269626826047897,
+      0.05075515806674957
+    ],
+    "tris": 8912,
+    "mats": [
+      "Ukulele_01"
+    ]
+  },
+  {
+    "id": "kitchen_cake_dessert",
+    "ok": true,
+    "size": [
+      0.24426066875457764,
+      0.0791963016809234,
+      0.24026507139205933
+    ],
+    "tris": 22500,
+    "mats": [
+      "strawberry_chocolate_cake"
+    ]
+  },
+  {
+    "id": "dining_chair_modern",
+    "ok": true,
+    "size": [
+      1.0470086016525961,
+      1.0814712191827591,
+      1.0759278066663631
+    ],
+    "tris": 1232,
+    "mats": [
+      "Chair"
+    ]
+  },
+  {
+    "id": "dining_tableware_set",
+    "ok": true,
+    "size": [
+      297.3590087890625,
+      101.19408082962042,
+      481.0801575375772
+    ],
+    "tris": 2920,
+    "mats": [
+      "24_-_Default",
+      "02_-_Default",
+      "03_-_Default",
+      "02_-_Default_0",
+      "Material_25",
+      "09_-_Default"
+    ]
+  },
+  {
+    "id": "dining_candle_holders",
+    "ok": true,
+    "size": [
+      0.28974125161767006,
+      0.47072344459304105,
+      0.08975992351770401
+    ],
+    "tris": 22530,
+    "mats": [
+      "material",
+      "Wick",
+      "Wick_Burned",
+      "HM_Candlestick_GOLD",
+      "HM_Candlestick_Bottom"
+    ]
+  },
+  {
+    "id": "kitchen_built_in_oven",
+    "ok": true,
+    "size": [
+      0.6509718298848952,
+      0.5842125766735882,
+      0.5950322626458081
+    ],
+    "tris": 23795,
+    "mats": [
+      "preto",
+      "vidro_preto",
+      "Material.002",
+      "vidro_preto_TRANSP",
+      "CROMADO",
+      "Material"
+    ]
+  },
+  {
+    "id": "kitchen_french_door_fridge",
+    "ok": true,
+    "size": [
+      0.9595843240314709,
+      1.8180820501788681,
+      0.6205344675219335
+    ],
+    "tris": 1566,
+    "mats": [
+      "Fridge_Stainless",
+      "Fridge_Plastic",
+      "Fridge_Gasket",
+      "Fridge_Body",
+      "Fridge_Brushed",
+      "Fridge_Radiator"
+    ]
+  },
+  {
+    "id": "kitchen_induction_cooktop",
+    "ok": true,
+    "size": [
+      0.7995533681015659,
+      0.12412744244648266,
+      0.5191838720623281
+    ],
+    "tris": 22756,
+    "mats": [
+      "Metal_1",
+      "Metal",
+      "Plastic",
+      "Metal_2",
+      "Custom",
+      "Custom_1"
+    ]
+  },
+  {
+    "id": "kitchen_range_hood",
+    "ok": true,
+    "size": [
+      0.7619999647140503,
+      0.7619999647140503,
+      0.5045427083969116
+    ],
+    "tris": 7876,
+    "mats": [
+      "Hood_metal",
+      "Hood_light_2",
+      "Hood_light"
+    ]
+  },
+  {
+    "id": "kitchen_sink_faucet",
+    "ok": true,
+    "size": [
+      48.500404357910156,
+      54.611152747727346,
+      50.493961334228516
+    ],
+    "tris": 23165,
+    "mats": [
+      "12_Mocco",
+      "Silver",
+      "Filter_1",
+      "Zagl",
+      "material"
+    ]
+  },
+  {
+    "id": "kitchen_espresso_machine",
+    "ok": true,
+    "size": [
+      4.909812664915336,
+      5.624448841263749,
+      8.738694099011488
+    ],
+    "tris": 55977,
+    "mats": [
+      "Material",
+      "portafilter"
+    ]
+  },
+  {
+    "id": "kitchen_counter_stool",
+    "ok": true,
+    "size": [
+      0.4995645383845826,
+      0.9899622946131892,
+      0.5090927252276582
+    ],
+    "tris": 64996,
+    "mats": [
+      "fine_grained_wood",
+      "Gold_Sheen",
+      "White_leather",
+      "leather_red_02"
+    ]
+  },
+  {
+    "id": "kitchen_toaster",
+    "ok": true,
+    "size": [
+      0.7251279179754109,
+      0.38765106525513715,
+      0.42469436759549584
+    ],
+    "tris": 19308,
+    "mats": [
+      "Material.001",
+      "Material.002"
+    ]
+  },
+  {
+    "id": "kitchen_electric_kettle",
+    "ok": true,
+    "size": [
+      0.07979550957679749,
+      0.13602431455636652,
+      0.12681009796920478
+    ],
+    "tris": 22497,
+    "mats": [
+      "dark",
+      "dark.001",
+      "metallic"
+    ]
+  },
+  {
+    "id": "kitchen_stand_mixer",
+    "ok": true,
+    "size": [
+      0.11381062868367636,
+      0.12883354762304106,
+      0.18838708533907494
+    ],
+    "tris": 23784,
+    "mats": [
+      "SSP_581268Aluminum_SSP_581268",
+      "aiStandardSurface5",
+      "aiStandardSurface4",
+      "SSP_304254Metallic_SSP_304254"
+    ]
+  },
+  {
+    "id": "kitchen_knife_block",
+    "ok": true,
+    "size": [
+      231.43183232449007,
+      364.74765980620236,
+      477.9909178530638
+    ],
+    "tris": 1062,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "kitchen_dutch_oven",
+    "ok": true,
+    "size": [
+      0.3074081540107727,
+      0.22217077363153784,
+      0.1925393790006612
+    ],
+    "tris": 22499,
+    "mats": [
+      "glaze",
+      "Material.001",
+      "metal",
+      "plastic"
+    ]
+  },
+  {
+    "id": "kitchen_fruit_bowl",
+    "ok": true,
+    "size": [
+      0.9824999570846558,
+      0.5529839260686686,
+      0.9989318841313155
+    ],
+    "tris": 22500,
+    "mats": [
+      "tripo_mat_acb3410d"
+    ]
+  },
+  {
+    "id": "arch_light_switch",
+    "ok": true,
+    "size": [
+      0.999614037581964,
+      0.999614037581964,
+      0.12336922161200886
+    ],
+    "tris": 7670,
+    "mats": [
+      "plastic_04",
+      "anodized_alu_03"
+    ]
+  },
+  {
+    "id": "arch_wall_socket",
+    "ok": true,
+    "size": [
+      0.8149650692939758,
+      1.240141277218749,
+      0.06910926849760587
+    ],
+    "tris": 3461,
+    "mats": [
+      "P_White",
+      "P_Black"
+    ]
+  },
+  {
+    "id": "arch_door_handle",
+    "ok": true,
+    "size": [
+      0.1541530645814273,
+      0.05300114286266,
+      0.04699816935484669
+    ],
+    "tris": 766,
+    "mats": [
+      "DoorHandle3"
+    ]
+  },
+  {
+    "id": "arch_recessed_spotlight",
+    "ok": true,
+    "size": [
+      0.20000000298023224,
+      0.02000186497992802,
+      0.2000000062389417
+    ],
+    "tris": 78,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "arch_smart_thermostat",
+    "ok": true,
+    "size": [
+      0.10283999890089035,
+      0.10283999890089035,
+      0.01822770098442561
+    ],
+    "tris": 9269,
+    "mats": [
+      "Bezel",
+      "Blue",
+      "Display",
+      "Housing",
+      "InnerDisplay",
+      "White"
+    ]
+  },
+  {
+    "id": "arch_smoke_detector",
+    "ok": true,
+    "size": [
+      10,
+      9.999999761581421,
+      1.812795221805573
+    ],
+    "tris": 2114,
+    "mats": [
+      "hole",
+      "redbulb",
+      "whiteplastic"
+    ]
+  },
+  {
+    "id": "foyer_console_table",
+    "ok": true,
+    "size": [
+      99.32212024902344,
+      55.25590896606446,
+      19.893221013763437
+    ],
+    "tris": 1764,
+    "mats": [
+      "wood",
+      "Image6",
+      "Carrera_Marble",
+      "bronze1"
+    ]
+  },
+  {
+    "id": "foyer_entry_bench",
+    "ok": true,
+    "size": [
+      1.1584278198427702,
+      0.49668125858187273,
+      0.45913578795301435
+    ],
+    "tris": 1114,
+    "mats": [
+      "ModernLeatherBench"
+    ]
+  },
+  {
+    "id": "foyer_round_mirror",
+    "ok": true,
+    "size": [
+      0.050669869983480983,
+      0.9565801675334606,
+      0.9636086144089697
+    ],
+    "tris": 284,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "foyer_coat_stand",
+    "ok": true,
+    "size": [
+      0.4141381094020349,
+      1.589842867386091,
+      0.4141381127138065
+    ],
+    "tris": 1164,
+    "mats": [
+      "Rack_baked"
+    ]
+  },
+  {
+    "id": "garage_ev_wallbox",
+    "ok": true,
+    "size": [
+      0.26225817536380513,
+      0.44706137504925336,
+      0.14205768165726912
+    ],
+    "tris": 14480,
+    "mats": [
+      "BMW_Charger"
+    ]
+  },
+  {
+    "id": "garage_tool_cabinet",
+    "ok": true,
+    "size": [
+      19.46886901971567,
+      19.584041136110045,
+      13.051772383386833
+    ],
+    "tris": 10348,
+    "mats": [
+      "material",
+      "CornerFlap",
+      "material_0",
+      "Handle",
+      "EndCorner",
+      "Bush"
+    ]
+  },
+  {
+    "id": "garage_pressure_washer",
+    "ok": true,
+    "size": [
+      1.2670176029205322,
+      1.902413249015808,
+      1.0451167821884155
+    ],
+    "tris": 22416,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "garage_alloy_wheel",
+    "ok": true,
+    "size": [
+      62.404405593872056,
+      19.3584110736847,
+      59.58575820922851
+    ],
+    "tris": 13786,
+    "mats": [
+      "Textures",
+      "D2Logo",
+      "SeconadryColor",
+      "Tire",
+      "Material.001",
+      "MainColor"
+    ]
+  },
+  {
+    "id": "garage_road_bike",
+    "ok": true,
+    "size": [
+      239.6123034954071,
+      139.1104932121761,
+      57.35888475484086
+    ],
+    "tris": 64989,
+    "mats": [
+      "Material.010",
+      "Material.011",
+      "Material.007",
+      "Material.001",
+      "Material.002",
+      "material_0"
+    ]
+  },
+  {
+    "id": "garage_floor_jack",
+    "ok": true,
+    "size": [
+      1.216074690485523,
+      1.18311842152447,
+      0.36526401244933127
+    ],
+    "tris": 12916,
+    "mats": [
+      "default"
+    ]
+  },
+  {
+    "id": "garage_racing_helmet",
+    "ok": true,
+    "size": [
+      0.5561964143366844,
+      0.5929573000121982,
+      0.7309423114982985
+    ],
+    "tris": 22563,
+    "mats": [
+      "Material.002",
+      "Material.004",
+      "Material.003",
+      "Material.009",
+      "Material.010",
+      "Material.011"
+    ]
+  },
+  {
+    "id": "laundry_washing_machine",
+    "ok": true,
+    "size": [
+      587.2347837672114,
+      851.8646453381656,
+      525.15245929087
+    ],
+    "tris": 11298,
+    "mats": [
+      "Washing_Machine"
+    ]
+  },
+  {
+    "id": "laundry_ironing_board",
+    "ok": true,
+    "size": [
+      54.49882888793945,
+      79.4981555938721,
+      137.10966873168945
+    ],
+    "tris": 976,
+    "mats": [
+      "attache",
+      "bleu",
+      "support",
+      "black",
+      "gris_acier"
+    ]
+  },
+  {
+    "id": "laundry_cordless_vacuum",
+    "ok": true,
+    "size": [
+      0.9265280796692582,
+      0.9164960116471446,
+      0.18574370882561703
+    ],
+    "tris": 20579,
+    "mats": [
+      "body01",
+      "Body03",
+      "body02",
+      "body04",
+      "material",
+      "blue"
+    ]
+  },
+  {
+    "id": "storage_suitcase",
+    "ok": true,
+    "size": [
+      3.422085165977478,
+      6.171445270474533,
+      1.3684043064498383
+    ],
+    "tris": 15010,
+    "mats": [
+      "BlackPlastic",
+      "BlackFelt",
+      "Handle",
+      "HandleMetal",
+      "material",
+      "Wheels"
+    ]
+  },
+  {
+    "id": "laundry_hamper",
+    "ok": true,
+    "size": [
+      2.006427764892578,
+      2.650890827178955,
+      2.006427764892578
+    ],
+    "tris": 5236,
+    "mats": [
+      "mat_basket_top",
+      "mat_grip"
+    ]
+  },
+  {
+    "id": "master_king_bed",
+    "ok": true,
+    "size": [
+      73.2147457767578,
+      30.65634627198119,
+      80.25216636997948
+    ],
+    "tris": 64951,
+    "mats": [
+      "Bed_material"
+    ]
+  },
+  {
+    "id": "guest_double_bed_berto",
+    "ok": true,
+    "size": [
+      1.97421395778656,
+      1.0543669149628845,
+      2.270879864692688
+    ],
+    "tris": 64993,
+    "mats": [
+      "Chelsea_C_190_001",
+      "Chelsea_C_190_002",
+      "Chelsea_C_190_004",
+      "Chelsea_C_190_005",
+      "Chelsea_C_190_006",
+      "Chelsea_C_190_007"
+    ]
+  },
+  {
+    "id": "bedroom_nightstand",
+    "ok": true,
+    "size": [
+      45.000264048576355,
+      53.999995401385156,
+      31.999200827948346
+    ],
+    "tris": 1484,
+    "mats": [
+      "framelegs",
+      "Drawer",
+      "back.001__0"
+    ]
+  },
+  {
+    "id": "bedroom_bedside_lamp",
+    "ok": true,
+    "size": [
+      0.405240473094981,
+      0.7571072697822907,
+      0.1727222206532461
+    ],
+    "tris": 65352,
+    "mats": [
+      "light",
+      "fabric.002",
+      "Pourslin.002",
+      "metal.002"
+    ]
+  },
+  {
+    "id": "bedroom_tv_console",
+    "ok": true,
+    "size": [
+      1.8080921173095703,
+      0.36826959252357483,
+      0.4630555361509323
+    ],
+    "tris": 5536,
+    "mats": [
+      "frame",
+      "Metal",
+      "legs"
+    ]
+  },
+  {
+    "id": "bedroom_reading_armchair",
+    "ok": true,
+    "size": [
+      3.179044008255005,
+      2.231355771422386,
+      2.9203896522521973
+    ],
+    "tris": 13424,
+    "mats": [
+      "armchair_elan"
+    ]
+  },
+  {
+    "id": "guest_modern_desk",
+    "ok": true,
+    "size": [
+      1.2000000476837158,
+      0.7585559862436891,
+      0.6011170312152927
+    ],
+    "tris": 4736,
+    "mats": [
+      "Scene_-_Root"
+    ]
+  },
+  {
+    "id": "guest_pro_display_xdr",
+    "ok": true,
+    "size": [
+      0.7199835425618986,
+      0.5915824757907728,
+      0.23554864356930594
+    ],
+    "tris": 22488,
+    "mats": [
+      "PCHVWnITFZwJroA",
+      "KDNlYFMSPLuuFmB",
+      "YZsKmgdmwlRdfBy",
+      "WMVfKEaOnnOqrKt",
+      "YHgwkvASVOaousL",
+      "sJborloitmuOJQw"
+    ]
+  },
+  {
+    "id": "bedroom_draped_curtains",
+    "ok": true,
+    "size": [
+      402.6534423828125,
+      404.5773801803589,
+      34.457048416137695
+    ],
+    "tris": 64998,
+    "mats": [
+      "Curtain_FRONT_8197",
+      "Shear_FRONT_4181"
+    ]
+  },
+  {
+    "id": "bedroom_wireless_charger",
+    "ok": true,
+    "size": [
+      10.774556159973145,
+      6.47486174106598,
+      5.289782047271728
+    ],
+    "tris": 24005,
+    "mats": [
+      "Alumnio_escovado",
+      "Black_Plastic_podlozka",
+      "CHARGING_PHONE",
+      "Copper",
+      "EARPHONES",
+      "Metal.001"
+    ]
+  },
+  {
+    "id": "closet_hanging_shirt",
+    "ok": true,
+    "size": [
+      53.066551208496094,
+      80.63018035888672,
+      14.222747802734373
+    ],
+    "tris": 23140,
+    "mats": [
+      "Material1513820",
+      "Material1513828",
+      "Material__165",
+      "Material__166"
+    ]
+  },
+  {
+    "id": "closet_hanging_jacket",
+    "ok": true,
+    "size": [
+      0.6500253081321716,
+      0.779740035533905,
+      0.28781870007514954
+    ],
+    "tris": 22498,
+    "mats": [
+      "main"
+    ]
+  },
+  {
+    "id": "closet_folded_clothes",
+    "ok": true,
+    "size": [
+      26.325733184814453,
+      12.243496417999266,
+      40.40693522244692
+    ],
+    "tris": 1797,
+    "mats": [
+      "blue",
+      "blue-trousers",
+      "green",
+      "red_chamise",
+      "red_chamise-dark",
+      "dark-red-button"
+    ]
+  },
+  {
+    "id": "closet_neutral_sneakers",
+    "ok": true,
+    "size": [
+      1.739824042358261,
+      1.155282505787909,
+      1.343435951399369
+    ],
+    "tris": 22493,
+    "mats": [
+      "shoeMAIN",
+      "BEIGE",
+      "metal",
+      "shoe_rubberBottom",
+      "black_BRIGHT",
+      "black"
+    ]
+  },
+  {
+    "id": "closet_chelsea_boots",
+    "ok": true,
+    "size": [
+      21.917295455932617,
+      17.935800811896627,
+      34.71571796396385
+    ],
+    "tris": 8624,
+    "mats": [
+      "BootLP"
+    ]
+  },
+  {
+    "id": "closet_luxury_handbag",
+    "ok": true,
+    "size": [
+      0.4477887271817025,
+      0.3663058536035262,
+      0.3348997381125898
+    ],
+    "tris": 22499,
+    "mats": [
+      "wire_204204204_1",
+      "wire_204204204_2"
+    ]
+  },
+  {
+    "id": "closet_modern_backpack",
+    "ok": true,
+    "size": [
+      0.725468123432961,
+      0.8041651083867893,
+      0.8060839577195631
+    ],
+    "tris": 22484,
+    "mats": [
+      "Material.002"
+    ]
+  },
+  {
+    "id": "closet_watch_box",
+    "ok": true,
+    "size": [
+      0.14944178962465093,
+      0.10200096669790963,
+      0.0600011049210778
+    ],
+    "tris": 22500,
+    "mats": [
+      "ring-box-012"
+    ]
+  },
+  {
+    "id": "spa_white_bathtub",
+    "ok": true,
+    "size": [
+      1.5983342230319977,
+      0.8305974006652832,
+      0.8800101783126593
+    ],
+    "tris": 66055,
+    "mats": [
+      "bathtub",
+      "Wood",
+      "Chrome",
+      "Black",
+      "Glass.002",
+      "Creme"
+    ]
+  },
+  {
+    "id": "spa_rain_shower",
+    "ok": true,
+    "size": [
+      0.8087852597236633,
+      0.6736689209938049,
+      1.8993382453918457
+    ],
+    "tris": 22500,
+    "mats": [
+      "model"
+    ]
+  },
+  {
+    "id": "spa_bathroom_vanity",
+    "ok": true,
+    "size": [
+      1.2416122546459718,
+      1.818181872367859,
+      0.7100745434403956
+    ],
+    "tris": 8032,
+    "mats": [
+      "Wood_and_Faucet",
+      "Mirror",
+      "Glass_and_cabinet",
+      "Drawer_and_handle",
+      "Sink"
+    ]
+  },
+  {
+    "id": "spa_hanging_towels_rail",
+    "ok": true,
+    "size": [
+      0.24195465292747356,
+      1.4606413002676157,
+      2.121466474459509
+    ],
+    "tris": 22550,
+    "mats": [
+      "Fabric_Towel",
+      "TowelRail_Bar.001"
+    ]
+  },
+  {
+    "id": "ext_bbq_grill",
+    "ok": true,
+    "size": [
+      1.6288584470748901,
+      1.1248697499434213,
+      0.6899636719064801
+    ],
+    "tris": 64971,
+    "mats": [
+      "Black_Metal",
+      "Stainless_Steel",
+      "black_plastic",
+      "Stainless_Steel_Decals",
+      "Chrome",
+      "Royal_Gourmet_logo"
+    ]
+  },
+  {
+    "id": "ext_sun_lounger",
+    "ok": true,
+    "size": [
+      60.514122009277344,
+      66.43614013953244,
+      133.7628991901465
+    ],
+    "tris": 20160,
+    "mats": [
+      "Mat_2",
+      "Mat_0",
+      "Mat_1",
+      "Mat_3",
+      "Mat_4"
+    ]
+  },
+  {
+    "id": "ext_outdoor_sofa",
+    "ok": true,
+    "size": [
+      5.446058653494314,
+      0.86912357424028,
+      5.532528273902296
+    ],
+    "tris": 65028,
+    "mats": [
+      "Coushins",
+      "plywood_4k",
+      "Stand"
+    ]
+  },
+  {
+    "id": "ext_fire_pit_table",
+    "ok": true,
+    "size": [
+      0.3359540101300027,
+      0.18338185377310534,
+      0.3230047153754967
+    ],
+    "tris": 13932,
+    "mats": [
+      "StingrayPBS1"
+    ]
+  },
+  {
+    "id": "ext_cantilever_parasol",
+    "ok": true,
+    "size": [
+      3.3125870339409147,
+      2.652456608856039,
+      3.8913968792193723
+    ],
+    "tris": 20007,
+    "mats": [
+      "Parasol_frame",
+      "Parasol_fabric",
+      "Parasol_stone",
+      "Parasol_metaal",
+      "Parasol_wheels"
+    ]
+  },
+  {
+    "id": "ext_outdoor_dining_table",
+    "ok": true,
+    "size": [
+      334.05780029296875,
+      72.868881225586,
+      334.05780029296875
+    ],
+    "tris": 15614,
+    "mats": [
+      "FLOOR",
+      "STEEL",
+      "WOOD"
+    ]
+  },
+  {
+    "id": "ext_agave_planter",
+    "ok": true,
+    "size": [
+      14.89011573669221,
+      17.219452576860544,
+      16.463928401464628
+    ],
+    "tris": 22944,
+    "mats": [
+      "rock_material_2",
+      "rock_material",
+      "mat_pot1",
+      "mat_dirt",
+      "leaves_ref"
+    ]
+  },
+  {
+    "id": "ext_outdoor_shower",
+    "ok": true,
+    "size": [
+      121.86175752137706,
+      244.0437774658203,
+      107.69594557508572
+    ],
+    "tris": 710,
+    "mats": [
+      "DefaultMaterial"
+    ]
+  },
+  {
+    "id": "ext_patio_heater",
+    "ok": true,
+    "size": [
+      0.40012668347292263,
+      0.790536563254028,
+      0.5993732729653861
+    ],
+    "tris": 22496,
+    "mats": [
+      "MetalStainlessSteelBrushedElongated005_2K",
+      "Legs",
+      "Bulb",
+      "Silver",
+      "Reflector",
+      "Heat_Tube"
+    ]
+  },
+  {
+    "id": "ext_outdoor_lantern",
+    "ok": true,
+    "size": [
+      0.7129663442157277,
+      0.35980856297575253,
+      0.7129663442157183
+    ],
+    "tris": 22499,
+    "mats": [
+      "lantern",
+      "trans",
+      "light",
+      "ground"
+    ]
+  },
+  {
+    "id": "ext_pool_ladder",
+    "ok": true,
+    "size": [
+      0.5895458874980264,
+      1.125999643260057,
+      0.43054445127872043
+    ],
+    "tris": 2088,
+    "mats": [
+      "Material_27"
+    ]
+  },
+  {
+    "id": "ext_pool_float",
+    "ok": true,
+    "size": [
+      408.9667797088623,
+      301.504871603954,
+      387.4744150421641
+    ],
+    "tris": 22497,
+    "mats": [
+      "plastic_skin"
+    ]
+  },
+  {
+    "id": "ext_smart_intercom",
+    "ok": true,
+    "size": [
+      0.028834253708582152,
+      0.07376447373178674,
+      0.01764261117410737
+    ],
+    "tris": 14868,
+    "mats": [
+      "RING_CAMERA",
+      "front",
+      "BAZA",
+      "SUPORT",
+      "frame",
+      "frame_2"
+    ]
+  },
+  {
+    "id": "ext_football_goal",
+    "ok": true,
+    "size": [
+      8.290142636966493,
+      2.5846107334358135,
+      2.630976198517317
+    ],
+    "tris": 13529,
+    "mats": [
+      "post",
+      "rope"
+    ]
+  },
+  {
+    "id": "ext_drying_rack",
+    "ok": true,
+    "size": [
+      13666.402340151628,
+      13641.81520766853,
+      13631.876326281552
+    ],
+    "tris": 6606,
+    "mats": [
+      "fdfre4fw3445g554344rf56",
+      "frdsgerttr56h6tr4345gh55gh5"
+    ]
+  },
+  {
+    "id": "stairs_saturno_chandelier",
+    "ok": true,
+    "size": [
+      800.0193589979722,
+      1298.305871899919,
+      735.7060546874949
+    ],
+    "tris": 30484,
+    "mats": [
+      "Metal_01",
+      "Plastic_prozr",
+      "Chrome",
+      "Light"
+    ]
+  },
+  {
+    "id": "roof_solar_panel_array",
+    "ok": true,
+    "size": [
+      39.05513000488281,
+      53.698468285461665,
+      59.236248800990865
+    ],
+    "tris": 3864,
+    "mats": [
+      "wire_154215229"
+    ]
+  },
+  {
+    "id": "roof_solar_inverter",
+    "ok": true,
+    "size": [
+      0.3528839819233718,
+      0.4329115836416574,
+      0.16146885693323448
+    ],
+    "tris": 22869,
+    "mats": [
+      "for_tex",
+      "front",
+      "Material_11",
+      "Material_6",
+      "Material_10",
+      "display"
+    ]
+  }
+]

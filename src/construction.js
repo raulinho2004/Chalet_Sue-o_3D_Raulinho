@@ -15,10 +15,6 @@ export function patio(e){
  for(const u of [24.24,26.24])e.box(g,u,-.287,z+.15,u+.031,-.23,south-.15,M.ledWarm,{ceilingOf:'f-1'})
  e.box(g,edge-.16,-.32,z,edge,-.04,south,M.stuccoWhite)
  e.box(g,23.53,-3,z+.14,28.92,-2.974,south-.14,M.extTile)
- e.box(g,24.08,-2.73,15.01,26.36,-2.59,15.64,M.woodDark)
- e.box(g,24.12,-2.59,15.035,26.31,-2.48,15.59,M.fabricLight)
- for(const u of [24.21,26.08])e.box(g,u,-3,15.05,u+.081,-2.73,15.54,M.blackMetal)
- for(let i=0;i<2;i++)m.box(m.place(g,24.54+.53*i,-2.32,15.445),.45,.42,.18,i?M.fabricCharc:M.fabricLight,0,0,0,-.17,.13)
  e.box(g,27.23,-3,11.36,28.87,-2.79,15.63,M.slateBlack)
  e.box(g,27.27,-2.79,11.42,28.83,-2.76,15.57,M.extTile)
  for(let i=0;i<120;i++){

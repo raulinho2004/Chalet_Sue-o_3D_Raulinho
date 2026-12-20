@@ -1,3 +1,23 @@
+# Villa Sitges Voladizo · Integración de la colección
+
+## Revisión en primera persona
+
+El paseo tiene 200 objetivos de interacción. La depuradora conserva la puerta superior y deja libre la escalera. Desde el recibidor se entra al garaje por una hoja que abre hacia el distribuidor. Desde la calle se entra por la rampa con el portón y la seccional abiertos.
+
+El salón, el porche y la terraza tienen zonas de paso entre los módulos de los sofás. La cubierta se mantiene visible desde la última planta. En invitados, la tecla E abre las dos hojas centrales del armario. El estudio de música incorpora un teclado rectificado y un panel para los instrumentos. En el estudio audiovisual, la cámara y los focos miran hacia el croma.
+
+[Revisión visual con 64 capturas](Revisión%20del%20modelo%203D.html) · [Prueba del paseo](tests/paseo-real.mjs) · [Prueba del sótano](tests/basement-check.mjs) · [Prueba de planta baja](tests/lower-check.mjs) · [Prueba de primera planta](tests/primera.mjs)
+
+## Colección instalada
+
+La edición local integra 206 modelos nuevos y conserva 70 de los anteriores. Son **276 GLB activos**, con 670 colocaciones y 54 anclajes móviles, y 13 familias PBR. Las 63 referencias sustituidas se conservan fuera de la web. Los 339 archivos de partida no se cargan simultáneamente.
+
+[Inventario de incorporaciones, medidas y créditos](docs/coleccion-206.md) · [Revisión de los 45 puntos](docs/revision-206.md) · [Resultados de las pruebas](docs/pruebas-locales.md)
+
+La aplicación se ejecuta en esta carpeta con `Abrir Villa Sitges.bat`. El servidor sirve solo `dist`. Las fuentes GLB permanecen en la carpeta hermana `Villa-339-fuentes` y la comparación toma como punto de partida el commit 3834bcc. El historial siguiente describe la edición previa.
+
+---
+
 # PROGRESO — Villa Sitges Voladizo | Siguiente Generación (Rama `nextgen-gemini`)
 
 > **Estado:** ✅ **13 / 13 FASES COMPLETADAS Y VERIFICADAS** (2026-12-16)

@@ -2,7 +2,7 @@ import {doors,planeAt,walls} from './site.js'
 const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(v,hi))
 const room=(x,y,z)=>planeAt(x,z,y<0?'f-1':y<3.85?'f0':y<7.1?'f1':'f2')
 const zones=[
- ['dj','dj',[3.83,-1.45,13.2],.96,6],
+ ['dj','dj',[3.98,-1.45,13.2],.96,6],
  ['music','music',[23.77,1.64,16],.57,5],
  ['music','music',[16.46,8.48,15.56],.55,4],
  ['fire','fire',[23.77,.82,16],.39,2.1],
@@ -168,7 +168,7 @@ export class Ambience{
    for(const o of e.keys)observe(o,e.roomLight(o.id),o.at,'switch',.48)
    observe('gate',s.gate,[6.1,1.3,33.8],'motor',.76,'door')
    observe('garage',s.garage,[6.1,2.2,26.6],'motor',.74,'latch')
-   for(const [k,x,y,z] of [['games',10.4,-1.65,15],['studio',10.7,5,14.4],['studio',5.38,5,23.1],['studio',7.9,5,12.4],['spa',22.4,.54,5.2],['fire',24,1,16],['fire',16.5,8,15.8],['pool',19,.74,4.1],['dj',3.76,-1.68,13.2],['music',23.8,1.65,16],['music',16.4,8.52,15.3]]){
+   for(const [k,x,y,z] of [['games',10.4,-1.65,15],['studio',10.7,5,14.4],['studio',5.38,5,23.1],['studio',7.9,5,12.4],['spa',22.4,.54,5.2],['fire',24,1,16],['fire',16.5,8,15.8],['pool',19,.74,4.1],['dj',3.98,-1.68,13.2],['music',23.8,1.65,16],['music',16.4,8.52,15.3]]){
      observe(k+x,s.power[k],[x,y,z],k==='games'&&s.power[k]?'arcade':k==='studio'?(s.power[k]?'wake':'sleep'):'switch',.27)
    }
    for(const [id,x,y,z] of [['p0_living',24,2,16],['p2_master',11.25,8.7,12.25],['p1_guest',25.7,5.5,14]]){

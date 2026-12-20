@@ -10,6 +10,7 @@ SITE = Path(__file__).resolve().parent / "dist"
 
 
 class VillaHandler(SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
     extensions_map = dict(SimpleHTTPRequestHandler.extensions_map,
                           **{".js": "text/javascript", ".css": "text/css",
                              ".hdr": "application/octet-stream", ".woff2": "font/woff2",
@@ -33,7 +34,8 @@ def main():
         raise FileNotFoundError("Falta dist/index.html. Compila el proyecto con pnpm run build.")
     handler = partial(VillaHandler, directory=str(SITE))
     # Mantener el enlace habitual y admitir una segunda visita local en otro puerto.
-    port = 0 if os.environ.get("VILLA_TEST") else 58466
+    port = 0 if os.environ.get("VILLA_TEST") else int(os.environ.get("VILLA_PORT", "58467"))
+    ThreadingHTTPServer.request_queue_size = 64
     try:
         local_server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     except OSError:
@@ -55,7 +57,7 @@ def main():
             worker.join(timeout=5)
             print("Servidor local verificado.")
             return
-        if os.environ.get("VILLA_TEST") != "1":
+        if os.environ.get("VILLA_TEST") != "1" and os.environ.get("VILLA_NO_BROWSER") != "1":
             print("Deja esta ventana abierta mientras recorres la villa. Ciérrala para salir.")
             webbrowser.open_new_tab(url)
         with contextlib.suppress(KeyboardInterrupt):

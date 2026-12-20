@@ -59,15 +59,12 @@ export function kitchen(e){
      }
    }
    const door=new T.Group();tower.add(door);door.position.set(0,y,.024)
-   const frame=iron
-   for(const i of [-1,1]){
-     B(door,.333*i,h/2,0,.076,h,.041,frame)
-     B(door,0,h/2+i*(h/2-.039),0,.596,.078,.041,frame)
-     B(door,.281*i,h-.052,.055,.022,.031,.083,steel)
-   }
-   B(door,0,h/2,0,.59,h-.151,.023,M.glassSmoke)
+   const bezel=door.children.length
+   for(const i of [-1,1])B(door,.333*i,h/2,0,.076,h,.041,iron)
+   B(door,0,h/2,0,.59,h-.02,.023,M.glassSmoke)
    B(door,0,h-.052,.088,.64,.027,.026,steel)
-   B(door,0,h-.052,.102,.573,.011,.003,iron)
+   m.reserve('kitchen_built_in_oven',...door.children.slice(bezel))
+   ;(e.ovenPivots??=[]).push({door,h})
    e.switches.push({label:h>.4?'Horno':'Horno compacto',at:[7.66,.35+top-.052,18.16],node:door,move:t=>door.rotation.x=t*PI*.486})
  }
  const k=m.place(f,0,.35,0)
@@ -106,27 +103,6 @@ export function kitchen(e){
    B(k,x,.998+h,z,.035,.092,.063,j?wood:linen)
    m.cyl(k,.013,.013,.037,black,x,1.02+h,z,0,0,PI/2)
  }
- for(const [i,z] of [16.75,16.906,17.045].entries()){
-   const h=i?.158:.19
-   C(k,7.19,.98+h/2,z,.045,h,i?X.bottleAmber:X.bottleGreen)
-   m.cyl(k,.016,.045,.045,X.bottleAmber,7.19,.998+h,z)
-   C(k,7.19,1.049+h,z,.016,.067,brass)
-   C(k,7.19,1.05,z,.046,.069,i?linen:white)
- }
- pot(k,7.18,.978,17.429,.115,.182,clay)
- B(k,7.19,.992,15.999,.525,.01,.77,steel)
- B(k,7.19,.999,15.999,.503,.008,.743,iron)
- C(k,7.19,1.004,16.125,.038,.004,steel)
- C(k,7.19,1.007,16.125,.029,.003,black)
- C(k,6.965,1.054,16.513,.044,.148,X.bottleAmber)
- C(k,6.965,1.143,16.513,.015,.04,steel)
- B(k,6.995,1.167,16.513,.074,.009,.008,steel)
- for(let i=0;i<8;i++)B(k,7.165,.988,15.245+i*.032,.355,.009,.006,steel)
- for(const z of [14.264,14.672]){
-   C(k,6.997,1.128,z,.089,.296,iron)
-   rim(k,6.997,1.267,z,.089,.006,brass)
-   C(k,6.997,1.286,z,.09,.019,wood)
- }
  // Rinconera del café, con dos surtidores, tazas y bandeja ranurada (reservada para la cafetera profesional GLB).
  const coffeeCorner=new T.Group();k.add(coffeeCorner);m.reserve('bespoke_espresso_machine',coffeeCorner)
  for(const x of [7.829,7.977]){
@@ -148,17 +124,5 @@ export function kitchen(e){
  }
  pot(k,8.448,1.556,19.331,.112,.192,sage)
  // Mantelería del comedor. Servilletas plegadas, anillos y copas con pie.
- B(k,14.85,.798,16,.47,.007,3.92,linen)
- for(let j=0;j<4;j++)for(const d of [-1,1]){
-   const x=14.85+.72*d,z=14.50+j
-   C(k,x,.822,z,.105,.011,white)
-   rim(k,x,.828,z,.102,.0023,brass)
-   B(k,x,.837,z,.176,.018,.074,sage)
-   B(k,x,.846,z,.029,.008,.079,brass)
-   const a=x-d*.26,b=z+.157*d
-   C(k,a,.802,b,.037,.006,steel)
-   C(k,a,.841,b,.004,.079,steel)
-   m.cyl(k,.047,.014,.091,M.glassClear,a,.918,b)
-   rim(k,a,.964,b,.046,.0016,steel)
- }
+ B(k,14.85,.799,16,.425,.006,3.7,linen)
 }

@@ -190,9 +190,9 @@ import { panel, outfit, makeAccess } from './interior.js'
       finishRooms(this)
       furnishing(this)
     }
-    openings(grp,axis,a,b,y,p,t,ops){
+    openings(grp,axis,a,b,y,p,t,ops,top){
       if(t<.12||grp.name==='ext')return ops
-      const wall={floor:grp.name,axis,a,b,y,p,t,ops}
+      const wall={floor:grp.name,axis,a,b,y,p,t,ops,top}
       walls.push(wall)
       return ops.map(o=>{
         if(o.glass&&o.y0>y+.03){
@@ -247,7 +247,7 @@ import { panel, outfit, makeAccess } from './interior.js'
     }
 
     wallX(grp, x0, x1, y0, y1, z, thick, mat, openings = []) {
-      openings=this.openings(grp,"x",x0,x1,y0,z,thick,openings);
+      openings=this.openings(grp,"x",x0,x1,y0,z,thick,openings,y1);
       const z0 = z - thick / 2, z1 = z + thick / 2;
       if (!openings.length) return this.box(grp, x0, y0, z0, x1, y1, z1, mat);
       const sorted = [...openings].sort((a, b) => a.a - b.a);
@@ -278,7 +278,7 @@ import { panel, outfit, makeAccess } from './interior.js'
     }
 
     wallZ(grp, z0, z1, y0, y1, x, thick, mat, openings = []) {
-      openings=this.openings(grp,"z",z0,z1,y0,x,thick,openings);
+      openings=this.openings(grp,"z",z0,z1,y0,x,thick,openings,y1);
       const x0 = x - thick / 2, x1 = x + thick / 2;
       if (!openings.length) return this.box(grp, x0, y0, z0, x1, y1, z1, mat);
       const sorted = [...openings].sort((a, b) => a.a - b.a);
@@ -356,7 +356,6 @@ import { panel, outfit, makeAccess } from './interior.js'
           this.box(g, bx - 0.08, 0.50, z - 0.08, bx + 0.08, 0.59, z + 0.08, M.ledWarm, { cast: false });
         });
       }
-      this.models.buildFootballGoal(g, 25.2, 0.02, 30.5);
       this.models.buildPlanterTree(g, 10.35, 0.0, 27.8, 0.95);
       this.models.buildPlanterTree(g, 14.45, 0.0, 27.8, 0.95);
       this.models.buildPlanterTree(g, 1.5, 0.0, 1.6, 1.15);
@@ -381,6 +380,7 @@ import { panel, outfit, makeAccess } from './interior.js'
       fenceSeg(13.6, 33.7, 30.0, 34.0, false);
       [0.2, 2.4, 9.8, 11.2, 13.6, 21.5, 29.8].forEach(px => this.box(g, px - 0.24, 0, 33.60, px + 0.24, 2.52, 34.12, M.stuccoWhite));
       this.models.buildGarageStreetGate(g);
+      this.models.buildGoalNet(g);
       this.box(g, 11.15, 1.32, 34.12, 11.30, 1.48, 34.17, M.chrome);
 
       // Solárium Oeste + PISCINA VOLCÁNICA NEGRA PROFUNDA CON ESCALONES Y LED ROJO/AZUL!
@@ -389,8 +389,6 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.box(g, 19.5, 0.0, 2.6, 25.0, 0.05, 7.4, M.extTile, { cast: false });
       this.poolMesh = this.models.buildLuxuryPool(g, this.scene);
       [3.3, 5.0, 6.7].forEach(tz => this.models.buildSunLounger(g, 4.3, 0.05, tz, 0));
-      this.cyl(g, 0.045, 0.055, 2.55, 6.8, 1.30, 5.0, M.blackMetal);
-      this.cyl(g, 0.12, 1.55, 0.34, 6.8, 2.58, 5.0, M.fabricDark);
 
       // PORCHE BBQ CUBIERTO (+0.35m) con listones 3D + 2 peldaños flotantes LED
       this.box(g, 6.8, 0.0, 8.2, 23.2, 0.35, 12.2, M.extTile);
@@ -425,7 +423,9 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.box(g, 13.2, Y - 0.25, 10.0, 23.4, Y, 17.0, M.gymRubber);
       this.box(g, 10,-4.55,3.2,18,-4.35,7.2,M.industrial);
       this.box(g,10,-2.05,3.2,18,-1.96,7.2,M.wallGym,{ceilingOf:'f-1'})
-      this.wallX(g,10,18,-4.35,-2.05,7.2,.2,M.wallGym,[{a:13.6,b:15.6,y0:-4.35,y1:-2.05}])
+      // Desembarco abierto. El único cierre de la escalera está en el gimnasio.
+      this.wallX(g,10,13.6,-4.35,-2.05,7.2,.2,M.wallGym)
+      this.wallX(g,15.6,18,-4.35,-2.05,7.2,.2,M.wallGym)
       for(let j=0;j<8;j++)this.box(g,13.7,-4.55,7.2+j*.35,15.5,-4.35+(j+1)*1.35/8,7.55+j*.35,M.industrial)
       this.box(g,2.4,Y+H,10.6,13.2,0,19.8,M.wallWhite,{ceilingOf:'f-1'})
       this.box(g,13.2,Y+H,10,23.4,0,19.8,M.wallWhite,{ceilingOf:'f-1'})
@@ -457,17 +457,12 @@ import { panel, outfit, makeAccess } from './interior.js'
       // Techo del paso por debajo del pavimento de jardín y banda sobre el dintel.
       this.box(g,13.49,-.70,7.4,15.71,-.54,10,M.wallGym,{ceilingOf:'f-1'})
       this.box(g,13.49,-2.05,7.41,15.71,-.70,7.50,M.wallGym)
-      this.box(g,13.49,-2.05,7.28,15.71,-1.96,7.45,M.wallGym)
+      this.box(g,13.49,-2.05,7.2,15.71,-1.96,7.45,M.wallGym)
       this.wallZ(g, 7.2, 10.0, -4.35, Y + 2.3, 13.6, 0.22, M.wallGym);
       this.wallZ(g, 7.2, 10.0, -4.35, Y + 2.3, 15.6, 0.22, M.wallGym);
       this.wallX(g, 10.0, 18.0, -4.35,-2.05, 3.2, 0.24, M.wallGym);
       this.wallZ(g, 3.2, 7.2,-4.35,-2.05, 10.0, 0.24, M.wallGym);
       this.wallZ(g, 3.2, 7.2,-4.35,-2.05, 18.0, 0.24, M.wallGym);
-      [11.4, 14.0, 16.6].forEach(px => {
-        const Y=-4.35;
-        this.cyl(g, 0.48, 0.48, 1.35, px, Y + 0.68, 5.2, M.blackMetal);
-        this.cyl(g, 0.08, 0.08, 0.60, px, Y + 1.50, 5.2, M.chrome);
-      });
 
       this.models.buildBasementClub(g, Y, H);
       this.models.buildClubExtras(g, Y);
@@ -542,7 +537,7 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.wallZ(g, 12.2, 19.8, Y, Y + H, 6.6, 0.20, M.wallWhite, [{ a: 12.8, b: 13.8, y0: Y, y1: Y + 2.2 }]);
       this.wallX(g, 2.4, 6.6, Y, Y + H, 16.0, 0.18, M.wallWhite);
       this.wallX(g, 2.4, 10.0, Y, Y + H, 19.8, 0.24, M.wallWhite, [{ a: 5.4, b: 6.35, y0: Y, y1: Y + 2.2 }]);
-      this.wallZ(g, 19.8, 26.6, Y, Y + H, 10.0, 0.24, M.wallWhite, [{ a: 22.4, b: 23.4, y0: Y, y1: Y + 2.2 }]);
+      this.wallZ(g, 19.8, 26.6, Y, Y + H, 10.0, 0.24, M.wallWhite, [{ a: 22.4, b: 23.5, y0: Y, y1: Y + 2.2, reverse:true }]);
 
       // Todo el mobiliario hiperdetallado de Planta 0 (Baño completo, Lavandería/Trastero, Recibidor, Cocina, Salón, 2 Superdeportivos!)
       this.models.buildP0Bathroom(g, Y, H);
@@ -553,8 +548,6 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.models.buildLivingNiches(g, 23.1, Y, 19.55); // Hornacinas iluminadas Salón Sur!
       this.models.buildSupercar(g, 4.5, Y, 23.2, 0, M.carRed);
       this.models.buildSupercar(g, 7.8, Y, 23.2, 0, M.carWhite);
-      this.models.buildWallboxEV(g, 4.5, Y, 20.02, 0);
-      this.models.buildWallboxEV(g, 7.8, Y, 20.02, 0);
       this.models.buildToolBench(g, 2.85, Y, 23.2, Math.PI / 2);
       // Tiras LED lineales techo Garaje 4000K!
       [4.5, 7.8].forEach(gx => this.box(g, gx - 0.08, Y + H - 0.04, 20.8, gx + 0.08, Y + H - 0.01, 25.6, M.ledWhite, { cast: false }));
@@ -638,17 +631,17 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.box(g, 10.60, Y, 19.95, 10.68, Y + H - 0.05, 26.45, M.wallDarkAv);
       this.box(g, 2.55, Y + H - 0.08, 19.95, 10.65, Y + H, 26.45, M.wallDarkAv, { ceilingOf: 'f1' });
       this.box(g, 2.56, Y + 0.35, 20.3, 2.66, Y + H - 0.15, 26.1, M.chromaGreen);
-      this.box(g, 2.60, Y + 0.01, 20.3, 3.85, Y + 0.04, 26.1, M.chromaGreen);
-      this.cyl(g, 0.35, 0.35, 5.8, 2.95, Y + 0.35, 23.2, M.chromaGreen, Math.PI / 2, 0);
+      this.box(g,2.97,Y+.01,20.3,3.85,Y+.04,26.1,M.chromaGreen)
+      for(let j=0;j<20;j++){
+        const a=(j+.5)*Math.PI/40
+        this.models.box(this.models.place(g,2.97-.31*Math.cos(a),Y+.35-.31*Math.sin(a),23.2),.016,.025,5.8,M.chromaGreen,0,0,0,0,0,a,false)
+      }
       this.models.buildCinemaCamera(g, 5.4, Y, 23.1, -Math.PI / 2);
       this.models.buildSoftbox(g, 4.7, Y, 21.3, -Math.PI / 2 + 0.48);
       this.models.buildSoftbox(g, 4.7, Y, 24.9, -Math.PI / 2 - 0.48);
-      this.models.buildBoomMic(g, 5.2, Y, 21.8, -Math.PI / 2 + 0.35);
       this.models.buildOverheadTruss(g, 3.2, 7.6, Y + H - 0.24, 21.0, 25.4);
-      this.models.buildDirectorChair(g, 6.4, Y, 23.8, -Math.PI / 2 + 0.25);
       this.models.buildEditingDesk(g, 9.85, Y, 22.8, -Math.PI / 2);
       this.models.buildGearCabinet(g, 6.2, Y, 20.32, 0);
-      this.models.buildFlightCases(g, 7.6, Y, 20.6);
       this.models.reserve('bk_sofa_wade',
         this.box(g, 5.0, Y, 25.35, 7.6, Y + 0.42, 26.25, M.fabricCharc),
         this.box(g, 5.0, Y + 0.42, 26.05, 7.6, Y + 0.84, 26.30, M.fabricCharc));
@@ -659,11 +652,7 @@ import { panel, outfit, makeAccess } from './interior.js'
       this.wallZ(g,11.55,14.3,Y,Y+2.65,5.63,.12,M.glassClear,[{a:13.05,b:14.15,y0:Y,y1:Y+2.4,glass:'clear'}])
       this.box(g, 2.6, Y, 14.3, 5.66, Y + 2.65, 14.36, M.glassClear, { cast: false });
       this.models.buildDrumKit(g, 4.2, Y, 12.85, Math.PI / 4);
-      this.models.buildStudioMicStand(g, 3.3, Y, 13.7, Math.PI / 4);
       this.models.buildMusicDesk(g, 7.9, Y, 12.45, 0);
-      this.models.buildElectricGuitar(g, 9.84, Y + 1.55, 14.6, -Math.PI / 2, M.porcelainW);
-      this.models.buildElectricGuitar(g, 9.84, Y + 1.55, 15.5, -Math.PI / 2, M.carRed);
-      this.models.buildGuitarAmp(g, 9.48, Y, 15.05, -Math.PI / 2);
       this.models.buildVinylConsole(g, 9.52, Y, 16.4, -Math.PI / 2); // Tocadiscos + caja vinilos!
       // 3 Discos de Oro/Platino enmarcados en pared Sur de Música + alfombra + sofá jam + mesita!
       this.models.buildGoldRecord(g, 4.6, Y + 1.72, 19.6605, Math.PI, true);
@@ -692,15 +681,24 @@ import { panel, outfit, makeAccess } from './interior.js'
         this.box(g, 19.3, Y, 12.8, 21.7, Y + 0.44, 15.2, M.fabricCharc),
         this.box(g, 19.35, Y + 0.44, 12.9, 21.65, Y + 0.64, 15.1, M.porcelainW),
         this.box(g, 20.85, Y + 0.60, 12.95, 21.62, Y + 0.68, 15.05, M.fabricDark));
-      this.box(g, 19.2, Y, 12.6, 19.38, Y + 1.38, 15.4, M.fabricCharc);
-      [12.3, 15.39].forEach(nz => {
-        this.box(g, 19.25, Y + 0.34, nz - 0.16, 19.75, Y + 0.54, nz + 0.12, M.blackMetal);
-        this.cyl(g, 0.08, 0.10, 0.22, 19.48, Y + 0.66, nz, M.ledWarm);
-      });
+      // Armario de invitados. Dos correderas centrales, sin invadir el paso a la cama.
+      this.box(g,25.485,Y+.01,17.54,26.045,Y+.10,19.51,M.blackMetal);
+      this.box(g,26.01,Y+.10,17.51,26.05,Y+2.72,19.54,M.woodDark);
+      for(const z of [17.51,19.515])this.box(g,25.38,Y+.10,z,26.01,Y+2.72,z+.025,M.woodDark);
+      for(const h of [.10,.49,2.25,2.69])this.box(g,25.455,Y+h,17.535,26.01,Y+h+.03,19.515,M.woodDark);
+      this.box(g,25.49,Y+2.235,17.535,25.507,Y+2.25,19.515,M.ledWarm);
+      this.box(g,25.722,Y+2.017,17.535,25.744,Y+2.039,19.515,M.brass);
+      const sliding=this.models.place(g,25.4,Y,18.525)
+      const fronts=[-1,1].map(side=>{
+        const z=18.525+side*.743
+        this.box(g,25.425,Y+.125,z-.244,25.455,Y+2.687,z+.244,M.wallWhite)
+        const panel=this.models.box(sliding,.034,2.562,.49,M.wallWhite,0,1.406,side*.248)
+        this.models.box(panel,.028,1.09,.018,M.brass,-.031,-.34,-side*.202)
+        return panel
+      })
+      this.switches.push({label:'Armario de invitados',at:[25.38,Y+1.29,18.525],node:sliding,
+        move:v=>fronts.forEach((panel,i)=>panel.position.z=(i?1:-1)*(.248+.494*v))})
       this.models.oled(g,26.06,Y+1.55,14,2.08,-Math.PI/2,'p1_guest')
-      this.box(g, 25.25, Y, 15.6, 26.0, Y + 2.78, 19.4, M.wallWhite);
-      [16.55, 17.50, 18.45].forEach(az => this.box(g, 25.23, Y + 0.05, az, 25.26, Y + 2.72, az + 0.02, M.fabricCharc));
-      this.models.buildEditingDesk(g, 22.3, Y, 18.95, Math.PI);
       this.models.buildFramedArt(g, 19.1315, Y + 2.02, 14.0, 1.42, 0.73, Math.PI / 2, 'geo');
       this.models.addCeilingCoveAndDownlights(g, 19.2, 26.0, Y + H, 11.6, 19.6, M.ledWarm, [[22.0, 14.0], [22.5, 17.6]]);
 
@@ -726,7 +724,7 @@ import { panel, outfit, makeAccess } from './interior.js'
 
       // Norte P+2: Sólida tras OLED + Ventanita alta ducha Spa (4.4..6.4)
       this.wallX(g, 3.6, 15.0, Y, Y + H, 11.8, 0.28, M.stuccoWhite, [{ a: 4.4, b: 6.4, y0: Y + 2.22, y1: Y + 2.76, glass: 'clear' }]);
-      this.box(g, 3.5, Y, 11.62, 4.3, Y + H, 11.95, M.slateBlack);
+      this.box(g, 3.5, Y, 11.62, 4.3, Y + H, 11.929, M.slateBlack);
       this.box(g, 4.3, Y, 11.65, 7.6, Y + 2.20, 11.78, M.woodDark);
 
       // Oeste P+2: Ventana vertical Spa junto a Bañera con lamas privacidad + 2 rasgaduras Vestidor
@@ -809,17 +807,14 @@ import { panel, outfit, makeAccess } from './interior.js'
       const g = this.groups.roof, M = this.M;
       const Y = 10.10;
       this.box(g, 3.1, Y, 11.2, 20.8, Y + 0.35, 19.9, M.stuccoWhite);
-      this.box(g, 3.1, Y, 19.4, 19.4, Y + 0.35, 25.5, M.stuccoWhite);
-      this.box(g, 14.6, Y, 19.4, 19.4, Y + 0.35, 27.0, M.stuccoWhite);
+      this.box(g, 3.1, Y, 19.9, 19.4, Y + 0.35, 25.5, M.stuccoWhite);
+      this.box(g, 14.6, Y, 25.5, 19.4, Y + 0.35, 27.0, M.stuccoWhite);
       this.box(g, 3.2, Y + 0.35, 11.3, 20.7, Y + 0.68, 11.55, M.stuccoWhite);
       this.box(g, 3.2, Y + 0.35, 11.3, 3.45, Y + 0.68, 25.4, M.stuccoWhite);
       this.box(g, 22.35, Y + 0.08, 11.4, 22.60, Y + 0.38, 19.7, M.stuccoWhite);
       this.box(g, 20.8, Y + 0.08, 11.4, 22.60, Y + 0.38, 11.65, M.stuccoWhite);
       this.box(g, 20.8, Y + 0.08, 19.45, 22.60, Y + 0.38, 19.7, M.stuccoWhite);
       for (let z = 12.1; z <= 19.0; z += 0.72) this.box(g, 20.8, Y + 0.18, z, 22.35, Y + 0.32, z + 0.14, M.stuccoWhite);
-      [13.0, 16.2].forEach(sz => {
-        for (let sx = 5.0; sx <= 16.5; sx += 1.9) this.box(g, sx, Y + 0.42, sz, sx + 1.65, Y + 0.54, sz + 2.0, M.solar);
-      });
     }
 
   }

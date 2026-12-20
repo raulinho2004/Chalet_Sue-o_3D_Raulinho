@@ -3,6 +3,7 @@ import './render-prompts.js'
 export const data = window.VILLA_REAL_DATA
 export const floors = ['f-1','f0','f1','f2']
 export const court={x:23.4,edge:26.75,end:29.05,z:11.2,south:15.8}
+export const ramp={x:6.15,width:6.4,top:26.58,toe:28.32,high:.35,low:.03}
 export const flight={start:21.10,turn:24.50,finish:26.28,treads:10,west:14.94,east:18.80,left:16.31,right:17.47}
 export const elevations = [-3,.35,3.85,7.10]
 export const base = f => elevations[floors.indexOf(f)] ?? 0

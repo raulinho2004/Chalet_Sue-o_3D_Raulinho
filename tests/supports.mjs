@@ -11,6 +11,11 @@ await p.goto('http://127.0.0.1:5203/censo.html')
 const list=await p.evaluate(async()=>{
  const {Architecture}=await import('/src/villa-3d.js')
  const e=new Architecture()
+ e.channels=new Map();e.solids=[]
+ const {collect}=await import('/src/furniture.js')
+ const place=await collect(e)
+ place()
+ if(e.catalog.failures.length)throw Error(e.catalog.failures.join(','))
  const seen=[],nodes=[],bins=new Map()
  const names=new Map(Object.entries({...e.M,...e.models.X}).map(([name,value])=>[value,name]))
  e.scene.updateMatrixWorld(true)
@@ -46,11 +51,25 @@ const list=await p.evaluate(async()=>{
    const s=sets.get(j);s.b.union(v.b);s.mats.add(v.name);s.n++
  }
  const round=n=>+n.toFixed(3)
- return Array.from(sets.values()).map(({b,n,mats,floor})=>{
+ return Array.from(sets.entries()).map(([group,{b,n,mats,floor}])=>{
    const {min:a,max:c}=b
    const size=[c.x-a.x,c.y-a.y,c.z-a.z].map(round)
-   return {floor,n,mats:[...mats].slice(0,7).join(','),center:[(a.x+c.x)/2,(a.y+c.y)/2,(a.z+c.z)/2].map(round),size}
- }).filter(q=>q.center[0]>0&&q.center[0]<30&&q.center[2]>0&&q.center[2]<34&&q.center[1]>-4&&q.n<3500).sort((a,b)=>Math.max(...b.size)-Math.max(...a.size))
+   return {group,floor,n,mats:[...mats].slice(0,7).join(','),center:[(a.x+c.x)/2,(a.y+c.y)/2,(a.z+c.z)/2].map(round),size}
+ }).filter(q=>q.center[0]>0&&q.center[0]<30&&q.center[2]>0&&q.center[2]<34&&q.center[1]>-4.4&&q.n<3500).sort((a,b)=>Math.max(...b.size)-Math.max(...a.size)).map(({group,...v})=>{
+ const box=sets.get(group).b
+ const near={}
+ for(let i=0;i<seen.length;i++){
+  if(root(i)===group)continue
+  const p=seen[i],b=p.b
+  for(const a of ['x','y','z']){
+   let d=Math.max(b.min[a]-box.max[a],box.min[a]-b.max[a])
+   if(d<.01||d>1.3||'xyz'.split('').some(k=>k!==a&&(b.min[k]>box.max[k]||b.max[k]<box.min[k])))continue
+   const dir=a+(b.min[a]>box.max[a]?'+':'-')
+   if(!near[dir]||near[dir][0]>d)near[dir]=[round(d),p.name]
+  }
+ }
+ return {...v,near}
+})
 })
 await writeFile('tests/'+(process.argv[2]||'actual')+'-sueltos.json',JSON.stringify(list))
 console.log('Piezas sin apoyo aparente',list.length)

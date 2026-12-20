@@ -118,10 +118,10 @@ export async function capture(e,kind,n,progress,cancel,opts={}){
     }
     if(o.isPointLight||o.isDirectionalLight)snapshot.add(o.clone())
    })
-   // Ajusta dinámicamente el atlas 2DArray al presupuesto seguro de WebGL2/ANGLE (<=384 MB) para 133 GLBs + 13 PBR
+   // Ajusta dinámicamente el atlas 2DArray al presupuesto seguro de WebGL2/ANGLE (<=384 MB) para la colección + 13 PBR
    const maxBudget=384*1024*1024
    const rawDim=Math.floor(Math.sqrt(maxBudget/(4*Math.max(1,texSet.size))))
-   const texDim=Math.max(256,Math.min(1024,Math.floor(rawDim/128)*128))
+   const texDim=Math.max(1,Math.min(1024,Math.floor(rawDim/32)*32||rawDim))
    tracer.tiles.set(5,3);tracer.textureSize.set(texDim,texDim)
    tracer.minSamples=1;tracer.fadeDuration=0;tracer.renderDelay=0
    tracer.rasterizeScene=false;tracer.bounces=6;tracer.transmissiveBounces=8;tracer.filterGlossyFactor=.45

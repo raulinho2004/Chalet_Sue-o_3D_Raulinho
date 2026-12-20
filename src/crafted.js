@@ -18,15 +18,9 @@ export function finishRooms(e){
  B(bm,19.30,-1.60,10.135,7.64,2.64,.045,BM)
  B(bm,2.548,-1.37,18,.061,2.05,2.38,WM)
  B(bm,2.535,-1.51,13.05,.043,2.59,2.65,M.wallDarkAv)
+ B(bm,4.30,-1.055,19.66,2.35,1.23,.04,M.wallDarkAv)
  for(let j=0;j<20;j++)B(bm,2.581,-1.37,16.91+.114*j,.016,2.05,.024,BM)
- for(const x of [6.30,7.40]){
-   C(bm,x,-.454,12.3,.005,.61,BM)
-   C(bm,x,-.166,12.3,.044,.035,BR)
- }
- for(const z of [14,16])C(bm,12.2,-2.962,z,.239,.083,BM)
  m.reserve('bk_sofa_vip_led',B(bm,9.31,-2.952,18.96,4.57,.063,.87,BM))
- B(bm,14.444,-.85,13.50,.096,.06,.085,BM)
- C(bm,14.47,-.799,13.5,.015,.085,M.chrome)
  for(const z of [11.342,11.958])for(const x of [20.62,22.17])m.reserve('bespoke_gym_treadmill',C(bm,x,-2.984,z,.052,.044,X.rubberTire))
  const bike=m.place(g[bm],21.2,-3,13.75,-pi/2)
  m.reserve('bespoke_gym_bike',bike)
@@ -43,27 +37,20 @@ export function finishRooms(e){
  // Planta baja. Zócalos retranqueados, kit de carga y soportes del tendedero.
  m.reserve('bespoke_minotti_sofa_l',B('f0',18.80,.395,16.1,1.05,.056,4.09,BM))
  m.reserve('bk_sofa_cotton',B('ext',20,.36,9.8,3.2,.048,.8,WM),B('ext',21.2,.36,10.86,.8,.048,1.12,WM))
- e.cyl(g.f0,.49,.49,.095,10.146,1.97,24.6,BM,0,pi/2)
- for(const x of [4.5,7.8])B('f0',x,1.57,19.971,.24,.31,.113,BM)
- for(const z of [14.7,16.1]){
-   B('f0',1.45,1.2,z,.575,.025,.025,M.chrome)
-   B('f0',1.45,.052,z,.6,.078,.115,BM)
- }
- for(const z of [29,32])B('ext',25.2,.018,z,.21,.045,.15,M.porcelainW)
  // Planta primera. Trampas acústicas, cables de suspensión y colgadores de guitarras.
  B('f1',4.164,5.20,11.657,3.02,2.65,.079,M.wallDarkAv)
  B('f1',2.564,5.2,12.715,.061,2.64,2.14,M.wallDarkAv)
  for(const z of [12,13.29])B('f1',7.887,6.52,z,2.51,.049,.054,BM)
  for(const x of [6.83,8.94])for(const z of [12,13.29])C('f1',x,6.633,z,.007,.244,M.chrome)
- for(const z of [14.6,15.5]){
-   B('f1',9.878,6.02,z,.078,.122,.16,WM)
-   B('f1',9.816,6.02,z,.11,.027,.118,BM)
+ // Placa de montaje detrás del panel, enrasada con el revestimiento.
+ B('f1',10.197,5.60,14.385,.034,.08,.82,M.wallDarkAv)
+ B('f1',9.876,5.395,15.05,.048,1.66,3.54,WM)
+ for(const z of [13.70,14.60,15.50,16.40]){
+   const y=z===16.40?5.59:5.76
+   for(const side of [-1,1])B('f1',9.802,y,z+side*.038,.10,.018,.012,BM)
  }
- B('f1',10.244,5.64,14.385,.12,.454,1.21,M.wallDarkAv)
- for(const z of [12.3,15.39]){
-   B('f1',19.185,4.282,z,.172,.12,.19,BM)
-   C('f1',19.48,4.4,z,.081,.034,BR)
- }
+ // Suspensión del micrófono de cañón por encima del encuadre del croma.
+ C('f1',3.61,6.667,23.1,.014,.194,BM)
  B('f2',11.368,7.762,22.10,.134,.184,1.28,WM)
  B('f2',11.511,7.77,22.10,.379,.135,1.266,BM)
  B('f2',11.703,7.77,22.10,.014,.009,1.213,BR)
@@ -73,11 +60,6 @@ export function finishRooms(e){
      m.reserve(tid,
        B('f1',x+.51*sign,4.042,z,.128,.302,.47*r,WM),
        B('f1',x+.51*sign,3.874,z,.132,.047,.475*r,BR))
-   }
-   for(let j=0;j<3;j++){
-     const book=m.place(g.f1,x-.274,4.267+j*.033,z,.06-.103*j)
-     m.box(book,.369,.033,.257,[M.wallDarkAv,X.clothBurgundy,WM][j],0,0,0)
-     m.box(book,.364,.023,.255,M.porcelainW,.006,0,-.004)
    }
    const cup=m.place(g.f1,x+.30,4.25,z)
    m.reserve('bk_coffee_set',cup)
@@ -102,18 +84,9 @@ export function finishRooms(e){
 
 function roofAndTerraces(e,B,C){
  const {models:m,groups:g,M}=e,metal=M.blackMetal
- const line=new T.MeshStandardMaterial({color:0x546476,metalness:.61,roughness:.48})
- line.name='solarJoints'
- // Cada módulo descansa en dos guías, con marco exterior de aluminio.
- for(const z of [14,17.2])for(let x=5.825;x<17.5;x+=1.9){
-  for(const s of [-1,1]){
-   B('roof',x+s*.563,10.485,z,.069,.083,1.79,metal)
-   B('roof',x+s*.824,10.581,z,.028,.137,2.037,metal)
-   B('roof',x,10.581,z+s,1.65,.137,.028,metal)
-  }
-  for(let i=-2;i<=2;i++)B('roof',x+i*.275,10.642,z,.005,.004,1.975,line)
-  for(let i=-4;i<=4;i++)B('roof',x,10.642,z+i*.2,1.62,.004,.005,line)
- }
+ const line=new T.MeshStandardMaterial({color:0x546476,metalness:.6,roughness:.36})
+ for(const z of [14,17.2])for(let x=5.825;x<17.5;x+=1.9)
+   for(const s of [-1,1])B('roof',x+s*.563,10.496,z,.069,.092,1.79,metal)
  for(const [x,z,w] of [[19.72,9.62,-.42],[21.98,9.62,.42]]){
    const p=m.place(g.f1,x,3.85,z,w+Math.PI)
    m.reserve('bk_armchair_soave_arms',p)

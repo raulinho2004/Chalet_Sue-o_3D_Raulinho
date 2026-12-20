@@ -1,5 +1,6 @@
 import {walls,doors,rooms,square,court,flight} from './site.js'
 import {axes} from './south.js'
+import {goal} from './collection-layout.js'
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   function el(tag, attrs = {}, parent = null) {
@@ -94,14 +95,16 @@ import {axes} from './south.js'
       [3.3, 4.9, 6.5].forEach(z => rect(3.2, z, 2.1, 0.85, '#475569', '#94a3b8', 2));
       circ(6.4, 5.0, 1.2, 'rgba(148,163,184,0.18)', '#94a3b8');
       // Porche BBQ: cocina exterior izq + mesa 8p centro + sofá chill-out der
-      rect(8.0, 10.7, 3.4, 0.9, '#1e293b', '#94a3b8', 1);
+      rect(7.8, 9.65, 3.6, .9, '#1e293b', '#94a3b8', 1);
+      rect(8.6,9.82,.65,.56,glass,ink,2)
+      rect(24.69,4.285,1.05,1.16,linen,ink,2)
       rect(13.2, 9.5, 3.0, 1.4, '#64748b', '#cbd5e1', 2);
       rect(18.2, 9.3, 3.6, 2.2, '#475569', '#cbd5e1', 2);
       // 2 peldaños flotantes zócalo +35cm
       line(7.0, 8.2, 23.0, 8.2, '#fbbf24', 1.5, '4,3');
       line(7.0, 7.8, 23.0, 7.8, '#94a3b8', 1);
       // Portería zona deportiva delantera derecha
-      rect(24.8, 29.0, 1.4, 3.0, 'rgba(248,250,252,0.15)', '#f8fafc', 1);
+      rect(goal.x-goal.d/2,goal.z-goal.w/2,goal.d,goal.w,'rgba(248,250,252,0.15)','#f8fafc',1)
       // Calzada + camino balizas
       rect(2.5, 26.8, 7.2, 6.8, 'rgba(148,163,184,0.12)', '#475569', 1);
       rect(11.3, 26.8, 2.4, 6.8, 'rgba(226,232,240,0.14)', '#64748b', 1);
@@ -116,10 +119,10 @@ import {axes} from './south.js'
       // Mesa Comedor 8-10p
       rect(13.8, 14.1, 2.2, 3.8, '#334155', '#cbd5e1', 2);
       // Mega Sofá L + Mesa centro + Pared Cine Este 98" OLED + Chimenea
-      couch(18.1,14.04,1.66,4.14,false)
-      rect(19.76,14.04,1.61,1.19,linen)
-      for(const z of [14.5,15.5,16.5,17.5])for(const x of [13.43,16.32])seat(x,z)
-      for(const z of [14.9,16,17.1])circ(12.14,z,.244,linen)
+      couch(18.39,14.01,1.18,4.14,false)
+      rect(19.57,14.01,1.34,1.49,linen)
+      for(const z of [14.5,15.5,16.5,17.5])for(const x of [13.45,16.25])seat(x,z)
+      for(const z of [14.7,15.55,16.45,17.3])circ(12.12,z,.244,linen)
       for(const x of [13.55,14.3,15.05,15.8])for(const z of [9.18,11.23])seat(x,z)
       for(const x of [3.3,6.8]){
        rect(x+.17,21.82,1.86,2.52,'#434849',ink,6)
@@ -133,7 +136,7 @@ import {axes} from './south.js'
       rect(20.74,4.04,2.72,2.12,'#27536a',paper)
       for(let i=0;i<15;i++)circ(21+.48*(i%5),4.4+.66*Math.floor(i/5),.05,'#b1c6c7')
       wc(19.48,22.8,true);basin(21.95,20.23)
-      circ(21.2,16.5,.58,ink);circ(21.75,15.75,.42,glass)
+      rect(21.235,16.075,1.09,1.09,ink);circ(21.98,15.46,.39,glass)
       for(const z of [14.5,15.5,16.5,17.5])for(const x of [14.22,15.54])circ(x,z,.183,paper)
       for(const x of [10.81,11.38])for(const z of [15.76,16.24])circ(x,z,.178,ink)
       for(let j=0;j<12;j++)line(11.45,27.94+j*.48,13.37,27.94+j*.48,paper)
@@ -165,8 +168,11 @@ import {axes} from './south.js'
       rect(6.2, 14.4, 1.8, 1.1, '#166534', '#86efac', 2);
       rect(9.4, 14.3, 0.8, 1.4, '#831843', '#f472b6', 1);
       rect(10.5, 14.3, 0.8, 1.4, '#4c1d95', '#a78bfa', 1);
-      rect(2.8, 12.0, 1.4, 2.8, '#3b0764', '#c084fc', 2);
-      rect(2.8, 16.2, 3.2, 2.8, '#1e293b', '#cbd5e1', 2);
+      rect(3.59,12.28,.78,1.84,'#3b0764','#c084fc',2)
+      for(const z of [12.065,14.335])rect(3.78,z-.205,.4,.41,ink)
+      rect(6.10,18.89,.8,.70,ink)
+      rect(2.85,16.15,3,.86,'#1e293b','#cbd5e1',2)
+      rect(4.97,17.01,.86,2.035,'#1e293b','#cbd5e1',2)
       rect(6.99,16.91,4.76,2.52,'#e9e1d6')
       couch(7.03,18.43,4.53,1.11)
       rect(7.04,17.32,.93,1.35,linen,ink,3)
@@ -175,8 +181,9 @@ import {axes} from './south.js'
       for(const x of [5.53,6.8,8.07])for(const z of [11.53,12.87])circ(x,z,.09,ink)
       rect(11.79,14.59,.82,.82,paper);seat(12.2,14.04);seat(12.2,16)
       for(let t=0;t<3;t++){line(11.99+t*.205,14.59,11.99+t*.205,15.41,ink,.5);line(11.79,14.8+t*.205,12.61,14.8+t*.205,ink,.5)}
-      for(const z of [12.7,13.6])circ(3.47,z,.29,ink)
-      for(const z of [16.58,17.38,18.18])circ(6.39,z,.246,linen)
+      for(const z of [12.75,13.65])circ(3.98,z,.22,ink)
+      for(const x of [3.5,4.35,5.2])circ(x,15.82,.245,linen)
+      circ(6.22,17.9,.245,linen)
       line(10.4,11.4,10.4,13.04,paper,2)
       line(9,12.2,11.8,12.2,paper,.75)
       for(let i=0;i<6;i++)line(6.42+.27*i,14.24,6.42+.27*i,15.66,ink,1.2)
@@ -222,14 +229,16 @@ import {axes} from './south.js'
       // Gaming Teal & Orange: Escritorio 3 monitores Oeste + PARED KALLAX TEAL/ORANGE Este!
       rect(10.3, 12.4, 1.2, 3.6, '#0f172a', '#38bdf8', 2);
       rect(14.9, 12.2, 0.7, 4.0, '#0d9488', '#fb923c', 1); // Kallax Teal + borde LED Orange!
-      // Invitados Ampliada: Cama + TV + Armario empotrado Este Sur (3.8m) + Escritorio bajo VENTANA PANORÁMICA SUR!
+      // Dormitorio de invitados con dos piezas independientes en el frente este.
       rect(19.6, 12.6, 2.4, 2.4, '#475569', '#e2e8f0', 2);
       rect(25.7, 12.8, 0.3, 2.0, '#1d4ed8', '#38bdf8', 1);
-      rect(25.2, 15.6, 0.8, 3.8, '#64748b', '#e2e8f0', 1); // Armario empotrado Este (deja libre pared Sur!)
-      rect(20.6, 18.6, 3.0, 0.9, '#334155', '#94a3b8', 2); // Escritorio mirando a ventana Sur
+      rect(25.35,15.75,.585,1.66,linen,ink,1)
+      rect(25.38,17.51,.67,2.03,'#64748b','#e2e8f0',1)
+      for(let j=1;j<=3;j++)line(25.4,17.535+.495*j,26,17.535+.495*j,paper,.9)
+      rect(21.102,18.56,2.416,.78,'#334155','#94a3b8',2)
       rect(19.31,12.88,2.93,2.29,paper)
       rect(20.1,12.91,2.13,2.23,linen)
-      for(const z of [12.4,15.64])rect(19.37,z-.26,.5,.5,paper)
+      for(const z of [12.3,15.39])rect(19.265,z-.265,.47,.53,paper)
       for(let j=0;j<5;j++)line(14.98,12.97+j*.73,15.55,12.97+j*.73,ink,.9)
       for(const z of [13.05,13.92])rect(19.45,z,.45,.78,linen,ink,3)
       for(const z of [12.94,14.16,15.38])rect(10.48,z-.55,.16,1.1,glass)

@@ -6,35 +6,9 @@ export function wardrobe(m,g,w,h,palette){
  const {M}=m, rail=h-.62
  const high=h>2
  if(!high){
-   for(let j=0;j<Math.floor(w/.5);j++)for(let i=0;i<4;i++){
-    const x=-w/2+.28+j*.5
-    m.box(g,.382,.078,.42,palette[(j+i)%palette.length],x,.86+.083*i,0)
-    m.box(g,.215,.009,.009,M.brass,x,.86+.083*i,-.211)
-   }
    return
  }
  m.cyl(g,.015,.015,w-.015,M.brass,0,rail,0,0,0,pi/2)
- const bays=Math.ceil(w/1.1),n=Math.floor(w/bays/.145)
- for(let b=0;b<bays;b++)for(let i=0;i<n;i++){
-   const x=-w/2+w/bays*(b+(i+.5)/n),p=b*n+i
-   const mat=palette[Math.floor((p+2)/3)%palette.length],length=.78+.12*(p%4)
-   const coat=new T.CylinderGeometry(1,1,1,18,8,false)
-   const a=coat.attributes.position
-   for(let k=0;k<a.count;k++){
-     const v=.5-a.getY(k),u=a.getZ(k),x=a.getX(k)
-     const waves=.011*Math.sin(u*11+v+p*.11)+.004*Math.sin(24*u-2*v)
-     const shoulder=Math.sin(pi*Math.min(v/.19,1)/2)
-     a.setXYZ(k,x*(.043+.013*v+waves)*(.56+.44*shoulder),-v*length+.009*Math.sin(u*6)*v,u*(.065+.159*shoulder))
-   }
-   coat.computeVertexNormals()
-   m.mesh(g,coat,mat,x,rail-.085,0)
-   m.mesh(g,new T.TorusGeometry(.026,.004,5,12,pi*1.65),M.brass,x,rail,0,.2,pi/2)
-   m.cyl(g,.003,.004,.064,M.brass,x,rail-.055,0,0,0,0,6)
-   for(const s of [-1,1]){
-    m.box(g,.017,.021,.194,M.woodDark,x,rail-.132,s*.098,.36*s)
-    m.box(g,.034,.119,.047,mat,x+.04,rail-.156,s*.053,.44*s)
-   }
- }
 }
 // Pequeñas esculturas cerámicas en las vitrinas.
 export function figure(m,g,z,y,i,mat){
@@ -84,18 +58,6 @@ export function chess(m,g){
 export function clubTable(e,m,p,i){
  const {M}=m
  const face=new T.Group();p.add(face);face.rotation.x=.08;face.position.y=1.044
- m.box(face,.548,.008,1.145,M.slateBlack)
- for(const s of [-1,1]){
-   m.box(face,.022,.067,1.15,M.chrome,.286*s,.012,0)
-   m.box(face,.194,.028,.034,M.porcelainW,.124*s,.035,.43,0,-s*.44)
-   m.box(face,.15,.038,.023,M.brass,.21*s,.028,.24,0,-s*.73)
-   m.cyl(p,.034,.036,.034,m.X.caliperRed,.331*s,.9,.42,0,0,pi/2)
-   for(let j=0;j<6;j++)m.cyl(face,.014,.014,.013,i?M.ledBlue:M.pinLight,s*.235,.018,-.22+.076*j,0,0,0,8)
- }
- for(const [x,z] of [[-.135,-.22],[0,-.116],[.14,-.201],[-.098,.089],[.128,.087]]){
-   m.cyl(face,.051,.056,.042,M.chrome,x,.027,z)
-   m.cyl(face,.041,.045,.009,i?M.ledBlue:M.pinLight,x,.054,z)
- }
  const ball=m.sph(face,.022,M.chrome,0,.029,.33)
  ball.userData.moving=true
  ;(e.pinballs??=[]).push(ball)
@@ -103,11 +65,6 @@ export function clubTable(e,m,p,i){
 export function musicWalls(m,parent,y){
  const g=m.place(parent,0,0,0)
  const {M}=m
- for(let j=0;j<4;j++){
-   const z=11.97+j*.64
-   m.box(g,.092,1.64,.57,j%2?M.fabricCharc:M.fabricDark,2.63,y+1.52,z)
-   for(let i=0;i<6;i++)m.box(g,.028,1.62,.042,M.woodDark,2.686,y+1.52,z-.229+i*.092)
- }
  for(let j=0;j<3;j++){
    m.box(g,.061,2.65,.057,M.blackMetal,2.64+j*1.49,y+1.335,14.32)
    m.box(g,3.04,.05,.065,j===2?M.ledWarm:M.blackMetal,4.14,y+[.05,2.62,2.55][j],14.32)

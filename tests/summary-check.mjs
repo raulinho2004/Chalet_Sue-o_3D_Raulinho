@@ -8,7 +8,8 @@ try {
  p.on('pageerror',m=>errors.push(String(m)))
  await p.goto(pathToFileURL('Revisión del modelo 3D.html').href)
  await p.evaluate(()=>Promise.all(Array.from(document.images,m=>m.decode())))
- assert.equal(await p.locator('img').count(),43)
+ assert.equal(await p.locator('img').count(),64)
+ assert.equal(await p.locator('.view').count(),12)
  await p.screenshot({path:'tests/revision-desk.jpg'})
  for(const view of await p.locator('.view').all()){
    for(const btn of await view.locator('button').all()){
@@ -19,5 +20,5 @@ try {
  await p.setViewportSize({width:390,height:830})
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.deepEqual(errors,[])
- console.log('43 capturas, 8 comparadores y móvil verificados')
+ console.log('64 capturas, 12 comparadores y móvil verificados')
 }finally{await b.close()}

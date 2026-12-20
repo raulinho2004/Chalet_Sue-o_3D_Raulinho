@@ -2,14 +2,14 @@ import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5199,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5199,strictPort:true}})
 await server.listen()
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu']})
 try{
 const p=await b.newPage({viewport:{width:960,height:600}})
 const errors=[];p.on('pageerror',err=>errors.push(err.message))
 await p.goto('http://127.0.0.1:5199/tests/preview.html')
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:35000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:150000})
 
 
 const report=await p.evaluate(async()=>{

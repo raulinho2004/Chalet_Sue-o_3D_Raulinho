@@ -34,7 +34,7 @@ export function southFloor(e,id){
  e.box(g,9.82,y,z+.168,10.33,top,z+.395,M.slateBlack)
  e.box(g,left-.58,top-.08,z-.22,one?10.32:14.81,top+.35,end,M.stuccoWhite)
  e.box(g,left-.55,top-.097,end-.14,one?10.29:14.77,top-.072,end-.086,M.ledWarm)
- if(!one)m.addPleatedCurtains(g,12.4,y,24.75,2.5,2.88,'X')
+ if(!one)m.addPleatedCurtains(g,12.77,y,24.75,2.04,2.88,'X')
 }
 export const n2=x=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})
 export function elevation(guides=true){

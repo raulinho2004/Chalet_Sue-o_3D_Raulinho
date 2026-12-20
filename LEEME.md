@@ -4,7 +4,7 @@
 
 Haz doble clic en **Abrir Villa Sitges.bat**. Si utilizas el ZIP, descomprímelo entero antes. Deja abierta la ventana del servidor durante la visita. Al cerrarla se detiene el servicio. El lanzador utiliza Python 3 instalado en Windows y abre el navegador predeterminado. También puedes copiar la dirección local de esa ventana a Chrome o Edge.
 
-El enlace habitual es [Abrir Villa Sitges](http://127.0.0.1:58466/). Funciona mientras el servidor esté activo en este PC. Si el puerto está ocupado, el lanzador elige otro y abre la dirección correcta automáticamente.
+El enlace habitual es [Abrir Villa Sitges](http://127.0.0.1:58467/). Funciona mientras el servidor esté activo en este PC. Si el puerto está ocupado, el lanzador elige otro y abre la dirección correcta automáticamente.
 
 La primera entrada al visor prepara la geometría, los materiales y las luces. Activa la aceleración gráfica del navegador. La experiencia está pensada para un ordenador con ratón, teclado y WebGL 2. La visita funciona sin Internet. El servidor escucha sólo en la interfaz local de tu equipo.
 
@@ -41,7 +41,9 @@ La domótica controla luces, persianas, cortinas, puertas, pantallas y efectos v
 
 En **Explorar 3D**, pulsa **B** o el botón de la butaca. Elige una de las 18 vistas de detalle o pulsa **Comparar antes y ahora**. Arrastra la línea central para ver ambas versiones desde el mismo punto. **Ver en 3D** abre ese encuadre en el modelo y permite girar la cámara.
 
-Las **279 piezas colocadas** utilizan **133 modelos 3D contemporáneos locales** (BlenderKit CC0, Poly Haven CC0, Khronos glTF y 24 piezas escultóricas a medida, con decodificador Draco local y cero dependencias externas), sustituyendo los 12 modelos vintage de la primera versión. Las **13 familias de texturas PBR 2K** incluyen travertino exterior, hormigón visto, revoco blanco mineral, pizarra negra, mármol Nero Marquina, Calacatta, nogal oscuro, roble ahumado, bouclé, lino carbón, metal negro cepillado, césped y caucho de gimnasio. Desde **Controles (`?`) → Perfil gráfico** puedes elegir entre **5 perfiles** (*Rendimiento* para PCs modestos, *Alto*, *Ultra* a >60 FPS en 1440p con RTX 3090, *Cinemático* y *Fotografía 4K* con trazado de rayos de 6 rebotes y reductor de ruido). Los cambios se ven en el recorrido, las 39 vistas del modelo y el dosier. Las 24 imágenes artísticas de la galería se conservan intactas.
+La edición local integra 206 modelos nuevos y conserva 70 de los anteriores. Son **276 GLB activos**, con 670 colocaciones y 54 anclajes móviles, y 13 familias PBR. Las 63 referencias sustituidas se conservan fuera de la web. Los 339 archivos de partida no se cargan simultáneamente.
+
+[Inventario de incorporaciones, medidas y créditos](docs/coleccion-206.md) · [Revisión de los 45 puntos](docs/revision-206.md) · [Resultados de las pruebas](docs/pruebas-locales.md)
 
 ## Qué probar en el modelo revisado
 

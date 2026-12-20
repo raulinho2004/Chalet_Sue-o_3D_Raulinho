@@ -1,6 +1,6 @@
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5199,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5199,strictPort:true}})
 await server.listen()
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu']})
 try{
@@ -17,6 +17,7 @@ const report=await p.evaluate(async()=>{
  const windowAt=(floor,p,a,b,axis='x')=>walls.some(w=>w.axis===axis&&w.floor===floor&&near(w.p,p)&&w.ops.some(o=>near(o.a,a)&&near(o.b,b)))
  const items=(f,mat)=>s.solids.filter(a=>a.floor===f&&a.name===mat)
  const rig=m.garageRig
+ const placed=(id,floor)=>s.catalog.placed.filter(o=>o.id===id&&o.floor===floor).length
  const has=(...keys)=>keys.every(k=>counts['build'+k]>0)
  verify('01 Parcela y entorno',rooms.length===34&&g.coast.children.length>8&&items('ext','slateBlack').some(a=>a.x2>29.9)&&items('ext','slateBlack').some(a=>a.z2>33.9))
  verify('02 Voladizos y forjados',floors.slice(1,3).every(f=>s.roofCeilingMeshes[f].length&&items(f,'stuccoWhite').length>5)&&!!g.roof)
@@ -26,7 +27,7 @@ const report=await p.evaluate(async()=>{
  verify('06 Ventanas de oeste',windowAt('f0',2.4,14.6,15.7,'z')&&windowAt('f0',2.4,16.8,19,'z')&&windowAt('f1',2.4,15,18.4,'z')&&windowAt('f2',3.6,16,18.4,'z'))
  const shades=m.animatedShades
  verify('07 Persianas y cortinas',shades.some(a=>a.kind==='curtain'&&near(a.width,16.6))&&shades.some(a=>a.kind==='blind'&&a.width>16)&&shades.every(a=>r(a.room)))
- verify('08 Césped y portería',has('FootballGoal','PlanterTree')&&M.grass.map&&M.hedge.map)
+ verify('08 Césped y portería',has('PlanterTree')&&placed('ext_football_goal','ext')===1&&M.grass.map&&M.hedge.map)
  verify('09 Piscina y jacuzzi',near(s.poolMesh.geometry.parameters.width,10.94)&&m.poolLights.length===3&&s.bubbles&&[9,10,11,12].every(x=>walk.height(x,5,0)<0))
  verify('10 Escalera en U y alineación de los cuatro niveles',s.stairs.length===3&&floors.every(f=>rooms.some(a=>a.floor===f&&a.id.includes('stairs')&&a.x===14.8&&a.z===19.8&&a.w===4.2&&a.d===6.6)))
  verify('11 Eje de la planta baja',r('p0_living').w===18&&r('p0_living').d===7.6&&has('KitchenAndDining','CinemaLounge','DiningChair')&&counts.buildDiningChair>=8)
@@ -35,7 +36,7 @@ const report=await p.evaluate(async()=>{
  verify('13 Estudios e invitados',has('DrumKit','GamingSetup','CinemaCamera','KallaxTealOrangeWall')&&r('p1_gaming').x<r('p1_gbath').x&&r('p1_gbath').x<r('p1_guest').x&&windowAt('f1',11.4,10.6,14.8)&&windowAt('f1',11.4,20,25))
  verify('14 Suite, spa, vestidor y terraza',has('MasterBedroom','UDressingRoom','SpaBathroom','FirePitAndTerraceLounge')&&windowAt('f2',19.4,8,9.1)&&windowAt('f2',19.4,13.45,14.55)&&windowAt('f2',15,12.2,19,'z')&&walls.filter(w=>w.floor==='f2'&&w.axis==='x'&&near(w.p,11.8)).every(w=>w.ops.every(o=>o.b<=7.8)))
  verify('15 Equipamiento de los cinco baños',counts.buildWC===5&&counts.buildVanityUnit===5&&counts.buildTowelWarmer===5&&counts.buildShowerFixtures===4)
- verify('16 Solar, baterías y recarga',counts.buildWallboxEV===2&&g.roof.children.some(o=>o.material===M.solar&&o.geometry.attributes.position.count===14*36)&&items('f-1','porcelainW').some(a=>a.hi<-3&&a.z1<4))
+ verify('16 Solar, baterías y recarga',placed('garage_ev_wallbox','f0')===2&&placed('roof_solar_panel_array','roof')===14&&placed('roof_hvac_aircon_unit','roof')===2&&placed('roof_solar_inverter','roof')===1&&placed('tech_tesla_powerwall','f-1')===4)
  verify('Referencias de cámaras y fichas',shots.length===24&&shots.every(q=>getCam(q.camId)&&r(q.roomId)&&window.VILLA_RENDER_PROMPTS[q.id]&&window.VILLA_IMG2IMG_PROMPTS[q.id])&&rooms.every(q=>getCam(q.camId)))
  const boxes=rooms.filter(a=>!a.isExt).flatMap(a=>[a,a.extraRect].filter(Boolean).map(b=>({...b,floor:a.floor})))
  verify('Superficies sin solapes',boxes.every((a,i)=>boxes.slice(i+1).every(b=>a.floor!==b.floor||a.x+a.w<=b.x+.001||b.x+b.w<=a.x+.001||a.z+a.d<=b.z+.001||b.z+b.d<=a.z+.001)))

@@ -238,7 +238,7 @@ export function batch(e){
        const pos=bounds.getCenter(new T.Vector3()).addScaledVector(normal,(side?b.x-a.x:b.z-a.z)/2+.002)
        e.specular.push({room,floor,pos,normal,w:side?b.z-a.z:b.x-a.x,h:b.y-a.y,round:o.geometry.type==='CylinderGeometry'})
      }
-     if(!moving&&!stairs&&floor!=='coast'&&!o.userData.leaves&&!skip.has(o)&&mat!==m.X.darkPoolWater&&mat!==e.M.fireGlow&&mat!==m.poolLedMat){
+     if(!moving&&!stairs&&!o.userData.walkSurface&&floor!=='coast'&&!o.userData.leaves&&!skip.has(o)&&mat!==m.X.darkPoolWater&&mat!==e.M.fireGlow&&mat!==m.poolLedMat){
        if(b.y-a.y>.012 && (b.z-a.z>.07||b.x-a.x>.07)&&!(b.x-a.x>8&&b.z-a.z>6&&b.y-a.y<.51)){
          e.solids.push({floor,x1:a.x+15,x2:b.x+15,z1:a.z+17,z2:b.z+17,lo:a.y,hi:b.y,name:mat.name})
        }

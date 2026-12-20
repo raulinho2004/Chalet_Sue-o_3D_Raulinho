@@ -12,7 +12,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 import {Reflector} from 'three/addons/objects/Reflector.js'
 import {Architecture} from './villa-3d.js'
 import {surface,environment,batch,bake} from './materials.js'
-import {base,getCam,planeAt,floors,doors,rooms,getRoom} from './site.js'
+import {base,getCam,planeAt,floors,doors,walls,rooms,getRoom} from './site.js'
 const V=T.Vector3,lerp=T.MathUtils.lerp
 export const world=([x,y,z])=>new V(x-15,y,z-17)
 
@@ -75,6 +75,39 @@ const lamps=[
  [11.4,9.7,15.8],[5.6,9.65,15.5,0xfff7e9],[7.3,9.75,22.2],[12.7,9.7,22.2],[18,9.6,15.6],[6.1,2.13,27.8],[11.21,3.26,27.63],[13.55,3.26,27.63],[11.15,2.54,34.31],[13.62,2.54,34.31],[20,3.18,10.45],[9,3.18,10.45],[22.7,2.1,25.24],[4.7,2.9,17.4],[17.2,2.8,20.33],[17.2,9.8,20.3]
 ]
 
+// Comprueba los cerramientos interpuestos entre el ojo y la pieza.
+// Los huecos acristalados y los de paso siempre se consideran abiertos.
+function throughWall(x,y,z,tx,ty,tz){
+ // Forjados opacos. Se deja margen en vuelos y huecos para no ocultar la escalera.
+ for(const h of [3.76,7.02,10.32]){
+   if((y-h)*(ty-h)>=0)continue
+   const k=(h-y)/(ty-y),u=x+(tx-x)*k,v=z+(tz-z)*k
+   if(u>14.2&&u<19.5&&v>19.1)continue
+   if(u>3.9&&u<(h>9?14.7:24.3)&&v>12.45&&v<(u>19?19.45:25.1))return true
+ }
+ for(const w of walls){
+   const along=w.axis==='x',d=along?tz-z:tx-x
+   if(Math.abs(d)<.001)continue
+   const t=(w.p-(along?z:x))/d
+   if(t<.003||t>.989)continue
+   const u=along?x+(tx-x)*t:z+(tz-z)*t
+   const h=y+(ty-y)*t
+   if(u<w.a||u>w.b||h<w.y||h>w.top)continue
+   if(w.ops.some(o=>u>o.a-.09&&u<o.b+.09&&h>=o.y0-.08&&h<=o.y1+.08))continue
+   return true
+ }
+ return false
+}
+function blocked(x,y,z,p){
+ const {min:a,max:b}=p.bounds
+ const tx=p.pos.x+15,tz=p.pos.z+17,ty=(a.y+b.y)*.5
+ if(!throughWall(x,y,z,tx,ty,tz))return false
+ for(const X of [a.x+15,b.x+15])for(const Z of [a.z+17,b.z+17]){
+   if(!throughWall(x,y,z,X,b.y,Z)||!throughWall(x,y,z,X,a.y,Z))return false
+ }
+ return true
+}
+
 export class Stage extends Architecture{
  constructor(canvas){
   super()
@@ -107,9 +140,30 @@ export class Stage extends Architecture{
   let nested=false
   const guarded=o=>{
     const render=o.onBeforeRender
+    let mirrorView=null
     o.onBeforeRender=function(gl,s,c,...args){
       if(nested||s.overrideMaterial)return
+      // El agua proyecta el último reflejo desde su propia matriz. Las ondas se
+      // animan a cada fotograma aunque la cámara apenas haya cambiado de sitio.
+      if(o===thisKit.reflection&&thisKit.walking&&thisKit.profile!=='photo'){
+        const now=performance.now(),cache=thisKit.pondView
+        if(cache&&now-cache.at<100&&cache.p.distanceToSquared(c.position)<.0225&&
+           cache.q.angleTo(c.quaternion)<.075&&!gl.shadowMap.needsUpdate)return
+        thisKit.pondView={at:now,p:c.position.clone(),q:c.quaternion.clone()}
+      }else if(o===thisKit.reflection)thisKit.pondView=null
+      // Reutilizar la proyección del espejo durante giros pequeños. Se renueva
+      // al moverse, abrir una hoja o cambiar de luz, y en cada fotografía.
+      if(o!==thisKit.reflection&&thisKit.walking&&thisKit.profile!=='photo'){
+        const now=performance.now()
+        if(mirrorView&&now-mirrorView.at<48&&!gl.shadowMap.needsUpdate&&
+           mirrorView.p.distanceToSquared(c.position)<.0049&&mirrorView.q.angleTo(c.quaternion)<.035)return
+        mirrorView={at:now,p:c.position.clone(),q:c.quaternion.clone()}
+      }else mirrorView=null
       const hidden=[...thisKit.mirrors,thisKit.reflection].filter(j=>j!==o&&j.visible)
+      // Desde el agua, el forjado oculta el sótano y el detalle interior diminuto.
+      if(o===thisKit.reflection&&thisKit.walking&&thisKit.profile!=='photo'){
+        for(const p of thisKit.propGroups||[])if(p.g.visible&&(p.floor==='f-1'||p.tier==='prop'&&p.floor!=='ext'))hidden.push(p.g)
+      }
       nested=true
       for(const j of hidden)j.visible=false
       try{render.call(o,gl,s,c,...args);o.userData.frame=c.id}
@@ -167,6 +221,7 @@ export class Stage extends Architecture{
   }
   const w=Math.max(1,this.canvas.clientWidth||1280),h=Math.max(1,this.canvas.clientHeight||720)
   const rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:prof.msaa})
+  if(prof.aoScale)rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   const cp=this.fx=new EffectComposer(renderer,rt)
   cp.addPass(new RenderPass(scene,camera))
   const ao=this.ao=new GTAOPass(scene,camera,Math.max(256,w*(prof.aoScale||.5)|0),Math.max(144,h*(prof.aoScale||.5)|0))
@@ -174,6 +229,14 @@ export class Stage extends Architecture{
   ao.updatePdMaterial({radius:4,rings:2,samples:Math.max(4,prof.aoSamples||8)})
   ao.blendIntensity=.94
   ao.enabled=prof.aoScale>0
+  // Reutiliza la profundidad resuelta del RenderPass para evitar el segundo dibujo de toda la escena.
+  if(ao.enabled){
+    const render=ao.render.bind(ao)
+    ao.render=(renderer,out,input,...args)=>{
+      if(ao.depthTexture!==input.depthTexture)ao.setGBuffer(input.depthTexture)
+      render(renderer,out,input,...args)
+    }
+  }
   cp.addPass(ao)
   this.bloom=new UnrealBloomPass(new T.Vector2(w*.68|0,h*.68|0),.17,.28,1.12)
   this.bloom.enabled=!!prof.bloom
@@ -257,8 +320,12 @@ export class Stage extends Architecture{
   this.renderer.setSize(w,h,false)
   if(this.fx){
     this.fx.setPixelRatio(pr);this.fx.setSize(w,h)
-    if(this.ao&&prof.aoScale>0)this.ao.setSize(Math.max(256,w*prof.aoScale|0),Math.max(144,h*prof.aoScale|0))
-    if(this.bloom)this.bloom.setSize(Math.max(256,w*.68|0),Math.max(144,h*.68|0))
+    // Conservar resolución y MSAA en la escena. Solo el halo y el sombreado
+    // difuso admiten una trama más ligera durante el paseo.
+    const moving=this.walking&&['ultra','high'].includes(this.profile)
+    const aoScale=moving?prof.aoScale*.8:prof.aoScale,bloomScale=moving?.45:.68
+    if(this.ao&&prof.aoScale>0)this.ao.setSize(Math.max(256,w*aoScale|0),Math.max(144,h*aoScale|0))
+    if(this.bloom)this.bloom.setSize(Math.max(256,w*bloomScale|0),Math.max(144,h*bloomScale|0))
   }
  }
  cameraTo(cam){
@@ -365,15 +432,15 @@ export class Stage extends Architecture{
     a.mat.color.copy(tone.shade||a.color).multiplyScalar(on?Math.min(1,tone.k):.018)
   }
   this.fires.forEach((f,i)=>{f.visible=s.power.fire;f.scale.y=1+.38*Math.sin(t*8+i*2.71)+.14*Math.sin(t*17+i)})
-  if(s.power.games)for(const [i,ball] of this.pinballs.entries()){
+  if(s.power.games)for(const [i,ball] of (this.pinballs||[]).entries()){
    const u=(t*.82+i*.47)%1
    ball.position.x=.207*Math.sin(10*Math.PI*u)*Math.sin(Math.PI*u)
    ball.position.z=.355-.665*(1-Math.abs(2*u-1))
   }
   if(m.ball&&s.power.dj)m.ball.rotation.y=t*.66
-  for(const [i,o] of this.meters.entries()){
+  for(const [i,o] of (this.meters||[]).entries()){
     o.visible=s.power.dj;o.scale.y=.35+Math.abs(Math.sin(t*5+i*.62)*Math.cos(i*.84+t*8))*2.2
-    o.position.y=1.135+.0365*o.scale.y
+    o.position.y=1.207+.0365*o.scale.y
   }
   const position=c.position
   for(const {mesh,mat,room} of this.softLights){
@@ -423,11 +490,36 @@ export class Stage extends Architecture{
     const dProp2=prof.propDist*prof.propDist,dMid2=(prof.midDist||40)**2
     const garageClosed=!s.garage&&this.zone==='all'&&(z>26.8||y>3.7||x>14.5)&&x>2.2
     const hideOtherFloor=this.zone==='all'&&this.interior
-    for(const p of this.propGroups){
-      if(p.room==='p0_garage'&&garageClosed){p.g.visible=false;continue}
-      if(hideOtherFloor&&p.floor!=='ext'&&p.floor!==f&&Math.abs(p.pos.y-y)>3.35){p.g.visible=false;continue}
-      if(p.tier==='prop'){p.g.visible=position.distanceToSquared(p.pos)<=dProp2;continue}
-      if(p.tier==='mid'){p.g.visible=position.distanceToSquared(p.pos)<=dMid2;continue}
+    const walking=this.walking&&this.zone==='all'&&!this.renderer.shadowMap.needsUpdate
+    const refresh=walking&&(!this.lastEye||this.lastEye.distanceToSquared(position)>.0225)
+    // Los reflejos necesitan también las piezas situadas a espaldas del visitante.
+    const direct=walking&&!this.mirrors.some(o=>o.visible)&&!this.reflection.visible
+    if(direct){
+      c.updateMatrixWorld()
+      this.cullView??=new T.Frustum()
+      this.cullMatrix??=new T.Matrix4()
+      this.cullView.setFromProjectionMatrix(this.cullMatrix.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse))
+    }
+    if(refresh)this.lastEye=position.clone()
+    if(!walking)this.lastEye=null
+    for(const [idx,p] of this.propGroups.entries()){
+      const dist2=position.distanceToSquared(p.pos)
+      if((walking&&p.floor==='roof'&&this.interior&&y<10.1)||
+         (p.room==='p0_garage'&&garageClosed)||
+         (hideOtherFloor&&p.floor!=='ext'&&p.floor!==f&&Math.abs(p.pos.y-y)>3.35)||
+         (p.tier==='prop'&&(dist2>dProp2||walking&&p.floor!=='ext'&&p.floor!==f&&dist2>64))||
+         (p.tier==='mid'&&dist2>dMid2)){
+        p.g.visible=false;p.checkEye=true;continue
+      }
+      if(direct&&!this.cullView.intersectsBox(this.catalog.placed[idx].bounds)){
+        p.g.visible=false;p.checkEye=true;continue
+      }
+      if(refresh||walking&&p.checkEye){
+        p.checkEye=false
+        p.bounds=this.catalog.placed[idx].bounds
+        p.blocked=dist2>6.25&&blocked(x,y,z,p)
+      }
+      if(walking&&p.blocked){p.g.visible=false;continue}
       p.g.visible=true
     }
   }
@@ -440,7 +532,11 @@ export class Stage extends Architecture{
     // El sótano queda oculto bajo forjado desde la calle o plantas altas (salvo junto al patio inglés o hueco de escalera)
     if(y>3.7||(y>0.2&&(z>27.2||z<7.2)&&!nearPatio&&!nearStairs))culled.push(this.groups['f-1'])
     else if(y<-0.4&&this.interior)culled.push(this.groups.f1,this.groups.f2,this.groups.roof)
-    if(this.walking&&y>4.0&&this.interior&&!nearStairs)culled.push(this.groups['f-1'])
+    if(this.walking&&this.interior&&!nearStairs&&!nearPatio){
+      // El intradós de la cubierta es el techo de toda la planta superior.
+      for(const f of ['f-1','f0','f1','f2','roof'])if(f!==this.activeFloor&&!(f==='roof'&&this.activeFloor==='f2'))culled.push(this.groups[f])
+      if(y<0&&x<13.2)culled.push(this.groups.ext,this.groups.coast)
+    }
   }
   for(const g of culled)g.visible=false
   try{

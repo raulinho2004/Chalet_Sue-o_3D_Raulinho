@@ -132,7 +132,7 @@ export function makeAccess(e){
     m.box(pivot,span-.016,H,.047,material,span/2,H/2+.012,0,0,0,0,!d.glass)
     for(const boundary of [.019,span-.019])m.box(pivot,.036,H,.068,M.blackMetal,boundary,H/2,0)
     for(const h of [.035,H-.02])m.box(pivot,span,.043,.068,M.blackMetal,span/2,h,0)
-    if(!d.glass||j===n-1)for(const side of [-1,1]){
+    if(d.sliding&&(!d.glass||j===n-1))for(const side of [-1,1]){
       const h=front||d.glass?1.32:.24
       m.box(pivot,.026,h,.032,M.chrome,span-.115,1.08,side*.061)
       for(const end of [-1,1])m.box(pivot,.022,.024,.056,M.chrome,span-.115,1.08+end*(h*.5-.026),side*.032)
@@ -168,9 +168,12 @@ export function outfit(e){
    if(i===2)B(f,15.53,y+.53,21.1,1.55,1.04,.037,M.glassSmoke)
  }
  B('f1',14.8,5.3,24.85,.18,2.9,3.5,M.wallWhite)
- B('f2',14.87,8.6,23.1,.2,3,3.8,M.wallWhite)
+ B('f2',14.87,8.6,23.05,.2,3,3.9,M.wallWhite)
 
- B('f2',16.904,8.6,19.515,4.032,3,.23,M.wallWhite)
+ B('f2',16.969,8.6,19.515,4.162,3,.23,M.wallWhite)
+ // Retorno del núcleo hasta la fachada y continuidad del forjado bajo el rellano.
+ B('f2',18.95,8.6,19.765,.2,3,.27,M.slateBlack)
+ B('f2',16.925,7.02,19.60,4.25,.16,.40,M.stuccoWhite)
  B('f2',14.9,7.09,15.65,.21,.03,7.6,M.parquetGray)
  B('ext',12.4,.09,27.17,2.5,.18,.55,M.extTile)
  B('ext',12.4,.175,26.8,2.5,.35,.37,M.extTile)
@@ -181,39 +184,8 @@ export function outfit(e){
  B('f-1',13.2,-1.58,10.38,.22,2.84,.76,M.wallGym)
  B('f-1',19.03,-1.54,24.83,.23,2.92,3.24,M.wallWhite)
  B('f-1',19.12,-1.57,19.83,.21,2.84,.25,M.wallWhite)
- for(let i=0;i<5;i++){
-  const p=10.6+i*1.52
-  B('f-1',p,-3.62,3.58,.85,1.22,.42,i===0?M.wallGym:M.porcelainW)
-  B('f-1',p,-3.4,3.8,.36,.065,.022,X.ledGreen)
- }
- const plant=g['f-1']
- for(const x of [11.4,14,16.6]){
-   const u=x-15
-   tube(m,plant,[[u,-2.62,-11.8],[u,-2.38,-11.91],[u,-2.38,-12.32],[u,-2.38,-13.72]],.051,M.chrome)
-   for(const y of [-4.26,-3.91,-3.16,-3.03])m.cyl(plant,.491,.491,.032,M.chrome,u,y,-11.8)
-   m.cyl(plant,.218,.221,.111,M.blackMetal,u,-2.982,-11.8)
-   for(const y of [-2.895,-2.733])m.cyl(plant,.103,.103,.042,M.brass,u,y,-11.8)
-   m.cyl(plant,.028,.028,.28,M.chrome,u,-2.799,-11.693,Math.PI/2)
-   m.cyl(plant,.093,.093,.044,M.chrome,u,-2.799,-11.531,Math.PI/2)
-   m.cyl(plant,.079,.079,.015,M.porcelainW,u,-2.799,-11.502,Math.PI/2)
-   m.box(plant,.008,.062,.007,X.caliperRed,u+.012,-2.776,-11.491,0,0,-.415)
-   B('f-1',x,-3.586,5.689,.278,.175,.017,M.industrial)
-   for(let j=0;j<3;j++)B('f-1',x,-3.533-.04*j,5.701,.215-j*.029,.009,.006,M.blackMetal)
- }
- for(let i=0;i<5;i++){
-   const x=10.6+i*1.52
-   B('f-1',x,-3.045,3.641,.793,.048,.29,M.blackMetal)
-   for(let j=0;j<7;j++)B('f-1',x,-3.76-.041*j,3.797,.638,.015,.017,M.wallGym)
-   B('f-1',x,-2.71,3.49,.082,.595,.08,M.industrial)
- }
- B('f-1',14,-2.416,3.452,7.12,.129,.15,M.industrial)
- for(const x of [11.55,16.73])B('f-1',x,-2.065,5.22,2.33,.028,.090,M.ledWhite)
  musicWalls(m,g.f1,3.85)
  // Armarios, textiles y objetos
- for(let j=0;j<4;j++){
-  const x=18.83,z=14.5+j*1.06
-  tube(m,g.f0,[[x-15-.43,.785,z-17-.415],[x-15,.798,z-17-.43],[x-15+.535,.795,z-17-.415],[x-15+.55,.79,z-17+.38]],.006,M.fabricCharc)
- }
  for(const [f,x,y,z] of [['f1',19.9,4.60,13.47],['f1',19.9,4.60,14.48]]){
   const gp=B(f,x,y,z,.48,.21,.84,M.fabricLight);gp.rotation.z=.22
   m.reserve('bespoke_guest_bed',gp)
@@ -231,19 +203,11 @@ export function outfit(e){
   const fabric=M.fabricLight.clone();fabric.side=T.DoubleSide
   m.reserve(f==='f2'?'bespoke_master_bed':'bespoke_guest_bed',m.mesh(g[f],fold,fabric,x-15,y,z-17))
  }
- for(const [f,x,y,z,rot] of [['f0',21.95,.35,19.95,0],['f-1',22.65,-3,19.28,-pi/2],['f1',14.65,3.85,24.7,-pi/2],['f1',15.96,3.85,15.1,pi/2],['f2',7.66,7.1,17.2,-pi/2]]){
+ for(const [f,x,y,z,rot] of [['f0',21.95,.35,19.95,0],['f-1',22.65,-3,19.28,-pi/2],['f1',14.65,3.85,24.7,-pi/2],['f1',15.96,3.85,15.1,pi/2],['f2',7.66,7.1,17.64,-pi/2]]){
   const p=m.place(g[f],x,y,z,rot)
-  for(let i=0;i<3;i++){
-    const xx=.4+.079*i
-    m.cyl(p,.028,.034,.14+i*.018,i===0?X.bottleAmber:i===1?M.blackMetal:M.porcelainW,xx,.969,.25)
-    m.cyl(p,.013,.014,.035,M.brass,xx,1.05+i*.009,.25)
-    m.cyl(p,.054,.053,.31,M.fabricLight,-.46,.937,.15+i*.109,0,0,pi/2)
-  }
-  for(const s of [-1,1])m.box(p,.022,1.36,.018,M.ledWarm,s*.561,1.64,.075)
-  m.box(p,1.12,.025,.02,M.ledWarm,0,2.31,.075)
-  const drawer=m.box(p,1.17,.23,.46,M.blackMetal,0,.62,.319)
-  m.box(drawer,1.15,.011,.022,M.brass,0,.07,.238)
-  e.switches.push({label:'Cajón',at:[x+Math.sin(rot)*.6,y+.69,z+Math.cos(rot)*.6],node:drawer,move:v=>drawer.position.z=.319+.32*v})
+  const drawer=m.box(p,1.17,.19,.39,M.blackMetal,0,.62,.409)
+  m.box(drawer,1.15,.011,.022,M.brass,0,.07,.203)
+  e.switches.push({label:'Cajón',at:[x+Math.sin(rot)*.6,y+.69,z+Math.cos(rot)*.6],node:drawer,move:v=>drawer.position.z=.409+.32*v})
  }
  for(const c of m.closets)e.switches.push({label:'Armario',at:[c.x,8.42,c.z],node:c.pane,move:v=>{c.pane.scale.x=1-v*.93;c.pane.position.x=-v*c.w*.465}})
  for(let i=0;i<6;i++){
@@ -253,16 +217,6 @@ export function outfit(e){
   m.box(p,.43,.042,.53,M.blackMetal,-.215,-.355,0)
   for(let j=0;j<4;j++)m.cyl(p,.105,.093,.025,M.porcelainW,-.18,-.31+.025*j,.07)
  }
- for(let i=0;i<8;i++){
-  const x=14.85+(i%2?.72:-.72),z=14.5+Math.floor(i/2)
-  for(const dir of [-1,1])B('f0',x,1.168,z+dir*.158,.212,.008,.016,M.chrome)
- }
- for(let j=0;j<3;j++){
-   const k=m.place(g.f0,7.33,1.33,14.55+j*.14)
-   m.cyl(k,.048,.042,.103,M.porcelainW,0,.052,0)
-   m.mesh(k,new T.TorusGeometry(.032,.009,6,16),M.porcelainW,.052,.054,0)
- }
- for(const [f,x,y,z] of [['f1',10.48,4.59,14.4],['f1',7.6,4.58,12.12],['f1',9.87,4.6,22.9]])tube(m,g[f],[[x-15,y,z-17],[x-14.91,y-.29,z-16.88],[x-14.95,y-.67,z-16.58],[x-14.71,y-.43,z-16.34]],.01,M.blackMetal)
  for(let i=0;i<3;i++)B('f-1',2.56,-1.5,12.05+i, .045,2.46,.018,M.ledPurple)
  for(let i=0;i<16;i++)B('f1',2.73+i*.19,5.2,11.72,.051,2.65,.074,M.blackMetal)
  // Objetos domésticos, libros, luminarias y detalles de mesa.
@@ -282,17 +236,6 @@ export function outfit(e){
   }
   return k
  }
- for(const a of [['f0',11.19,1.31,14.74],['f0',14.85,1.156,15.03,.82],['f0',21.72,.826,15.69,.55],['f1',21.256,4.615,19,.58],['f2',12.834,7.669,18.75,.71]]){
-  const v=vase(...a)
-  if(a[1]===21.72)m.reserve('bk_sculpture_couple_book',v)
- }
- for(let j=0;j<4;j++){
-  const leg=m.place(g.f0,10.96+j*.093,1.31,17.13)
-  m.cyl(leg,.035,.038,.157,j%2?X.bottleAmber:M.blackMetal,0,.078,0)
-  m.cyl(leg,.028,.028,.025,M.brass,0,.166,0)
-  m.cyl(leg,.039,.039,.063,M.porcelainW,0,.067,0)
- }
- for(const [x,z] of [[11.18,14.74],[11.03,17.17]])B('f0',x,1.316,z,.53,.013,.37,M.woodDark)
  for(let i=0;i<4;i++){
    const k=m.place(g.f0,21.14,.818+i*.024,16.48,i*.063)
    m.reserve('bk_open_book',k)
@@ -318,16 +261,14 @@ export function outfit(e){
  for(const [f,x,y,z,w,h,ang] of [['f1',11,5.46,17.5215,1.3,1.1,0],['f1',14.68,5.46,17.5215,1.3,1.1,0],['f-1',17.95,-1.47,17.1315,1.4,.91,0]]){
    m.buildFramedArt(g[f],x,y,z,w,h,ang,x<13?'teal':'mono')
  }
- const dj=m.place(g['f-1'],3.55,-3,13.2,pi/2)
- m.box(dj,.42,.175,.028,M.blackMetal,0,1.187,-.019)
- m.box(dj,1.64,.053,.13,M.blackMetal,0,1.077,.134)
+ B('f0',10.133,1.97,24.60,.044,.55,.55,M.blackMetal)
+ const dj=m.place(g['f-1'],3.98,-3,13.2,-pi/2)
+ m.box(dj,.058,.176,.045,M.blackMetal,0,1.123,-.348)
+ m.box(dj,.42,.202,.028,M.blackMetal,0,1.304,-.35)
  e.meters=[]
  for(let i=0;i<16;i++){
-   const a=m.box(dj,.013,.073,.014,i%3?M.ledBlue:M.ledPurple,-.172+.023*i,1.195,0)
+   const a=m.box(dj,.013,.073,.014,i%3?M.ledBlue:M.ledPurple,-.172+.023*i,1.224,-.329)
    a.userData.moving=true;e.meters.push(a)
- }
- for(const dir of [-1,1])for(let i=0;i<5;i++){
-   m.cyl(dj,.017,.016,.028,i%3?M.chrome:M.ledOrange,dir*(.354+i*.086),1.12,.131)
  }
  buildOpenings(e)
  kitchen(e)
@@ -338,19 +279,20 @@ export function outfit(e){
   if(d.glass||!d.t||d.b+.34>d.ops.reduce((end,op)=>op.a>d.b?Math.min(end,op.a):end,Infinity))continue
   for(const sign of [-1,1]){
     const u=d.hingeEnd?d.a-.22:d.b+.221
-    let v=d.p+sign*(d.t*.5+.022)
-    if(d.floor==='f1'&&d.axis==='x'&&d.p===17.4&&sign<0)v=17.195
-    if(d.floor==='f1'&&d.axis==='x'&&d.p===19.8&&sign>0)v=20.041
-    const x=d.axis==='x'?u:v,z=d.axis==='x'?v:u,y=d.y0+1.23,r=planeAt(x,z,d.floor)
+    let v=d.p+sign*(d.t*.5+.010)
+    if(d.floor==='f1'&&d.axis==='x'&&d.p===17.4&&sign<0)v=17.207
+    if(d.floor==='f1'&&d.axis==='x'&&d.p===19.8&&sign>0)v=20.029
+    const x=d.axis==='x'?u:v,z=d.axis==='x'?v:u,y=d.y0+1.05,r=planeAt(x,z,d.floor)
     if(!r||r.isExt)continue
     const p=m.place(g[d.floor],x,y,z,(d.axis==='x'?0:pi/2)+(sign>0?0:pi))
-    m.box(p,.117,.164,.04,M.blackMetal,0,0,-.023)
-    m.box(p,.132,.181,.019,M.blackMetal,0,0,0)
-    m.box(p,.107,.136,.011,M.wallDarkAv,0,0,.012)
-    for(const dy of [-.04,0,.04])m.box(p,.065,.005,.009,M.ledWhite,0,dy,.021)
-    e.keys.push({at:[x,y,z],id:r.id,name:r.short})
+    m.reserve('arch_light_switch',m.box(p,.132,.16,.019,M.blackMetal,0,0,0))
+    e.keys.push({at:[x,y,z],id:r.id,name:r.short,floor:d.floor,angle:p.rotation.y,anchor:p})
   }
  }
+ // Interruptor de la depuradora al pie de la escalera, sin hoja inferior.
+ const techKey=m.place(g['f-1'],15.821,-3.30,7.09,pi)
+ m.reserve('arch_light_switch',m.box(techKey,.132,.16,.019,M.blackMetal,0,0,0))
+ e.keys.push({at:[15.821,-3.30,7.09],id:'bm_tech',name:rooms.find(r=>r.id==='bm_tech').short,floor:'f-1',angle:pi,anchor:techKey})
  // Acera sur, parcelas contiguas y horizonte.
  const n='coast'
  // Jardines, terrazas y bocacalle de la urbanización.
@@ -452,7 +394,6 @@ export function outfit(e){
  for(let i=0;i<2;i++){
   const p=m.place(g['f-1'],9.85+i*1.2,-3,15)
   clubTable(e,m,p,i)
-  m.box(p,.59,.56,.035,i?X.screenGaming:X.artTeal,0,1.44,-.389)
  }
  for(let j=0;j<12;j++){
   const x=j*8-35

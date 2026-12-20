@@ -105,8 +105,8 @@ async function navigate(next,arg){
    await ensure()
    if(mode!==next)return
    if(next==='plans'){renderPlan();return}
-   stage.resize()
    stage.walking=next==='walk'
+   stage.resize()
    stage.controls.enabled=next==='explore'
    stage.section(100,100);stage.floor('all')
    if(mode==='explore'){

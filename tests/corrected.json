@@ -1,0 +1,60 @@
+[
+  {
+    "id": "kitchen_built_in_oven",
+    "ok": true,
+    "size": [
+      0.049647597529485665,
+      0.47532487669195317,
+      0.5950322329539913
+    ],
+    "tris": 1886,
+    "mats": [
+      "Material.002",
+      "vidro_preto_TRANSP",
+      "preto",
+      "metal",
+      "ELETROLUX"
+    ]
+  },
+  {
+    "id": "spa_rain_shower",
+    "ok": true,
+    "size": [
+      0.8087852597236633,
+      0.6736689209938049,
+      1.8993382453918457
+    ],
+    "tris": 22500,
+    "mats": [
+      "model"
+    ]
+  },
+  {
+    "id": "ext_outdoor_sofa",
+    "ok": true,
+    "size": [
+      5.446058653494314,
+      0.86912357424028,
+      5.532528273902296
+    ],
+    "tris": 65028,
+    "mats": [
+      "Coushins",
+      "plywood_4k",
+      "Stand"
+    ]
+  },
+  {
+    "id": "roof_solar_panel_array",
+    "ok": true,
+    "size": [
+      39.05513000488281,
+      53.698468285461665,
+      59.236248800990865
+    ],
+    "tris": 3864,
+    "mats": [
+      "wire_154215229"
+    ]
+  }
+]

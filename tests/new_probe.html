@@ -1,0 +1,77 @@
+<!doctype html><html><body style="margin:0;background:#1a1c22">
+<canvas id="c" width="240" height="180"></canvas>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const canvas = document.getElementById('c');
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(240, 180, false);
+renderer.outputColorSpace = T.SRGBColorSpace;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+const scene = new T.Scene();
+scene.background = new T.Color(0x232730);
+scene.add(new T.AmbientLight(0xffffff, 1.35));
+const dl = new T.DirectionalLight(0xfff5e4, 2.2);
+dl.position.set(2.5, 4.5, 4.0);
+scene.add(dl);
+const dl2 = new T.DirectionalLight(0xc7d9ff, 0.85);
+dl2.position.set(-3, 2, -2);
+scene.add(dl2);
+// Red arrow along +X, Blue arrow along +Z (pointing straight toward front camera!)
+const cam = new T.PerspectiveCamera(36, 240 / 180, 0.01, 200);
+
+const draco = new DRACOLoader();
+draco.setDecoderPath('/draco/');
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+
+window.probeGLB = async (id, snap) => {
+  try {
+    const gltf = await loader.loadAsync('/tests/previews/' + id + '.glb');
+    const root=new T.Group(); root.add(gltf.scene);
+    root.updateMatrixWorld(true);
+    const box = new T.Box3().setFromObject(root, true);
+    const sz = box.getSize(new T.Vector3());
+    const c = box.getCenter(new T.Vector3());
+    let tris = 0;
+    const mats = new Set();
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      const g = o.geometry;
+      tris += g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0);
+      if (o.material?.name) mats.add(o.material.name);
+    });
+    let img = null;
+    if (snap) {
+      root.scale.setScalar(1/sz.length()); root.position.set(-c.x,-box.min.y,-c.z).multiplyScalar(1/sz.length());sz.divideScalar(sz.length());
+      scene.add(root);
+      const maxD = Math.max(sz.x, sz.y, sz.z, 0.05);
+      // Camera at slightly right-elevated +Z looking at center -> +Z faces camera!
+      cam.position.set(maxD * 0.55, sz.y * 0.65 + maxD * 0.55, maxD * 1.75);
+      cam.lookAt(0, sz.y * 0.45, 0);
+      renderer.render(scene, cam);
+      img = canvas.toDataURL('image/jpeg', 0.82);
+      scene.remove(root);
+    }
+    root.traverse(o => {
+      if (o.isMesh) {
+        o.geometry?.dispose();
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        for (const mt of ms) mt?.dispose?.();
+      }
+    });
+    return {
+      id, ok: true,
+      size: box.getSize(new T.Vector3()).toArray(),
+      tris: Math.round(tris),
+      mats: [...mats].slice(0, 6),
+      img
+    };
+  } catch (err) {
+    return { id, ok: false, err: String(err) };
+  }
+};
+window.probeReady = true;
+</script></body></html>

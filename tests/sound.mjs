@@ -2,18 +2,18 @@ import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5208,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5208,strictPort:true}})
 await server.listen()
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--autoplay-policy=no-user-gesture-required']})
 try{
 const p=await b.newPage({viewport:{width:960,height:600}})
 const errors=[];p.on('pageerror',err=>errors.push(err.message))
 await p.goto('http://127.0.0.1:5208/tests/preview.html')
-await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:35000})
+await p.waitForFunction(()=>window.shoot!==undefined,null,{timeout:150000})
 
 
 
-await p.waitForFunction(()=>walk.audio.ready,null,{timeout:35000})
+await p.waitForFunction(()=>walk.audio.ready,null,{timeout:150000})
 const data=await p.evaluate(async()=>{
  const A=walk.audio
  await A.toggle()

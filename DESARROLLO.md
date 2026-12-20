@@ -1,6 +1,11 @@
 # Villa Sitges Voladizo · Desarrollo local
 
-La distribución lista para visitar está en `dist`. El BAT y `villa.py` sirven esa carpeta con la biblioteca estándar de Python. El sitio funciona en una dirección de bucle local con preferencia por el puerto 58466 y selección automática de otro si está ocupado. La carpeta `original` es un archivo independiente del proyecto anterior.
+La edición local integra 206 modelos nuevos y conserva 70 de los anteriores. Son **276 GLB activos**, con 670 colocaciones y 54 anclajes móviles, y 13 familias PBR. Las 63 referencias sustituidas se conservan fuera de la web. Los 339 archivos de partida no se cargan simultáneamente.
+
+[Inventario de incorporaciones, medidas y créditos](docs/coleccion-206.md) · [Revisión de los 45 puntos](docs/revision-206.md) · [Resultados de las pruebas](docs/pruebas-locales.md)
+
+
+La distribución lista para visitar está en `dist`. El BAT y `villa.py` sirven esa carpeta con la biblioteca estándar de Python. El sitio funciona en una dirección de bucle local con preferencia por el puerto 58467 y selección automática de otro si está ocupado. La carpeta `original` es un archivo independiente del proyecto anterior.
 
 ## Volver a compilar
 
@@ -57,4 +62,4 @@ La luz precalculada es una aproximación de primer rebote sobre suelo difuso. Pa
 
 Los 20 GLB, los cinco juegos de mapas y sus créditos están en `public/collection`. La compilación solo necesita los archivos locales. El script opcional `tests/polyhaven.py` empaqueta los recursos de Poly Haven a partir de los catálogos y comprueba las descargas. Los dos GLB de Khronos se conservan por separado y sus enlaces de origen figuran en `CREDITOS.txt`.
 
-`src/furniture.js` carga los recursos y ajusta cada pieza al modelo. Las reservas conservan la geometría anterior si un recurso falla. Las vistas de comparación están en `src/site.js`. Para actualizar las capturas se ejecutan `node tests/collection.mjs base` y `node tests/collection.mjs full` antes de compilar. El parámetro `?basic` sirve para comprobar el modelo sin la colección. `node tests/local.mjs` prueba el panel, el deslizador y el retorno al visor en Chrome y Edge contra la versión compilada en el puerto 58466.
+`src/furniture.js` carga los recursos y ajusta cada pieza al modelo. Las reservas conservan la geometría anterior si un recurso falla. Las vistas de comparación están en `src/site.js`. Para actualizar las capturas se ejecutan `node tests/collection.mjs base` y `node tests/collection.mjs full` antes de compilar. El parámetro `?basic` sirve para comprobar el modelo sin la colección. `node tests/local.mjs` prueba el panel, el deslizador y el retorno al visor en Chrome y Edge contra la versión compilada en el puerto 58467.

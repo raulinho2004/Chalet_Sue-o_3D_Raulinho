@@ -1,6 +1,6 @@
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5197,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5197,strictPort:true}})
 await server.listen()
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu']})
 try{

@@ -1,4 +1,6 @@
 import {displayArt} from './collection.js'
+import {ramp} from './site.js'
+import {goal} from './collection-layout.js'
 import {wardrobe,chess,figure,instruments} from './joinery.js'
 import * as THREE from 'three'
 import {panel,tree,car} from './interior.js'
@@ -283,18 +285,22 @@ import {panel,tree,car} from './interior.js'
 
     // ==================== PORTÓN DOBLE BATIENTE CALLE + PUERTA SECCIONAL GARAJE (ANIMADOS!) ====================
     buildGarageStreetGate(parent) {
-      // Portal 7.2m (X=2.5..9.7, Z=33.86): DOBLE HOJA BATIENTE MOTORIZADA (abre 92° hacia dentro, 100% dentro de parcela!)
+      // Caras interiores de las pilastras en X=2.64 y 9.56. Cada pivote deja 8 cm para el giro.
       const base = this.place(parent, 6.1, 0, 33.86);
-      this.box(base, 7.20, 0.03, 0.16, this.M.chrome, 0, 0.015, 0); // Umbral metálico entrada vehículos
+      this.box(base, 6.90, 0.01, 0.16, this.M.chrome, 0, 0.035, 0);
       this.cyl(base, 0.06, 0.07, 0.18, this.M.ledOrange, -3.72, 2.58, 0.02, 0, 0, 0, 14, false); // Baliza LED ámbar
-      this.box(base, 0.12, 1.35, 0.12, this.M.blackMetal, 3.72, 0.68, 0.38); // Poste teclado acceso
-      this.box(base, 0.10, 0.18, 0.04, this.M.ledBlue, 3.72, 1.20, 0.45, 0, 0, 0, false);
+      this.box(base, 0.12, 0.21, 0.05, this.M.blackMetal, 3.72, 1.20, 0.285);
+      this.box(base, 0.10, 0.18, 0.01, this.M.ledBlue, 3.72, 1.20, 0.315, 0, 0, 0, false);
 
       const buildLeaf = (pivotX, dirSign) => {
         const piv = new THREE.Group();
         piv.position.set(pivotX, 0.05, 0);
         base.add(piv);
-        const w = 3.52;
+        const w = 3.365;
+        for(const y of [.31,1.88]){
+          this.box(base,.08,.05,.05,this.M.blackMetal,pivotX-dirSign*.04,y,0);
+          this.cyl(base,.035,.035,.17,this.M.blackMetal,pivotX,y,0);
+        }
         const cx = dirSign * (w / 2);
         // Marco aluminio cepillado + 11 lamas horizontales grafito satinado + brazo hidráulico
         this.box(piv, w, 0.085, 0.08, this.M.chrome, cx, 0.045, 0);
@@ -306,8 +312,8 @@ import {panel,tree,car} from './interior.js'
         }
         return piv;
       };
-      this.garageRig.leftLeaf = buildLeaf(-3.55, 1);
-      this.garageRig.rightLeaf = buildLeaf(3.55, -1);
+      this.garageRig.leftLeaf = buildLeaf(-3.38, 1);
+      this.garageRig.rightLeaf = buildLeaf(3.38, -1);
       return base;
     }
 
@@ -318,8 +324,12 @@ import {panel,tree,car} from './interior.js'
       this.box(g, 0.65, 3.16, 0.34, this.M.slateBlack, -3.38, 1.58, 0.06);
       this.box(g, 0.65, 3.16, 0.34, this.M.slateBlack, 3.38, 1.58, 0.06);
       this.box(g, 7.42, 0.22, 0.36, this.M.slateBlack, 0, 3.10, 0.06);
-      // Rampa de entrada suave hormigón (0.00m -> +0.35m)
-      this.box(g, 6.40, 0.12, 1.60, this.M.paveRoad, 0, -0.22, 0.90, 0.20, 0, 0, false);
+      // La cara superior sigue la misma pendiente que la cota del paseo.
+      const run=ramp.toe-ramp.top,rise=ramp.high-ramp.low,angle=Math.atan2(rise,run)
+      const slab=this.box(g,ramp.width,.12,Math.hypot(run,rise),this.M.paveRoad,
+        ramp.x-6.15,ramp.low+rise/2-Y-.06*Math.cos(angle),
+        ramp.top+run/2-26.55-.06*Math.sin(angle),angle,0,0,false)
+      slab.userData.walkSurface=true
       // Jambas interiores negras + viga intermedia (Y+2.52..Y+2.64) + franja horizontal traslúcida superior (Y+2.64..Y+3.02)!
       this.box(g, 0.14, 3.02, 0.32, this.M.blackMetal, -3.05, 1.51, -0.02);
       this.box(g, 0.14, 3.02, 0.32, this.M.blackMetal, 3.05, 1.51, -0.02);
@@ -430,11 +440,8 @@ import {panel,tree,car} from './interior.js'
       bx(20.74, 0.42, 4.04, 23.46, 0.53, 6.16, this.X.darkPoolWater, false);
       bx(20.75, 0.36, 4.05, 23.45, 0.42, 4.11, PL, false);
       bx(20.75, 0.36, 6.09, 23.45, 0.42, 6.15, PL, false);
-      // Ducha exterior negra sobre tarima de listones de teca + toallero piscina
-      bx(24.0, 0.05, 4.5, 25.0, 0.10, 5.7, this.M.woodDark);
-      this.cyl(g, 0.035, 0.04, 2.38, this.M.blackMetal, 24.55, 1.22, 5.1);
-      bx(24.18, 2.36, 4.94, 24.58, 2.40, 5.26, this.M.blackMetal);
-      bx(24.30, 1.15, 5.05, 24.55, 1.22, 5.15, this.M.chrome);
+      // El modelo de ducha ya trae tarima y rociador. Prolongar sólo el pavimento.
+      bx(25, 0, 4.20, 25.84, .05, 6.52, this.M.extTile);
 
       // 3 Luces subacuáticas reales proyectando brillo ROJO (o AZUL) sobre el fondo volcánico y el agua!
       this.poolLights = [];
@@ -478,8 +485,7 @@ import {panel,tree,car} from './interior.js'
       geoL.translate(halfW / 2, 0, 0);
       const geoR = this.makeWavyCurtainGeo(halfW, height - 0.05, Math.max(5, Math.round(halfW * 3)));
       geoR.translate(-halfW / 2, 0, 0);
-      this.mesh(leftPivot, geoL, this.X.curtainDark, 0, 0, 0, 0, 0, 0, false);
-      this.mesh(rightPivot, geoR, this.X.curtainDark, 0, 0, 0, 0, 0, 0, false);
+      this.reserve('bedroom_draped_curtains',this.mesh(leftPivot, geoL, this.X.curtainDark, 0,0,0,0,0,0,false),this.mesh(rightPivot, geoR, this.X.curtainDark, 0,0,0,0,0,0,false))
       const sheerGeo = this.makeWavyCurtainGeo(width, height - 0.06, Math.max(8, Math.round(width * 2.5)));
       const sheerMesh = this.mesh(g, sheerGeo, this.X.curtainSheer, 0, height / 2, -0.06, 0, 0, 0, false);
       const openScale = 0.088; sheerMesh.visible=false;
@@ -559,25 +565,7 @@ import {panel,tree,car} from './interior.js'
       this.box(g,w+.01,2.38,.074,this.M.calacatta,0,1.25,-.035)
       for(const s of [-1,1])this.box(g,.009,2.38,.012,this.M.brass,s*w*.5,1.25,.006)
       // Mueble suspendido negro mate con cajones ranurados + encimera Calacatta
-      this.box(g, w, 0.48, 0.56, BM, 0, 0.60, 0.28);
-      this.box(g, w - 0.04, 0.015, 0.58, this.M.fabricCharc, 0, 0.60, 0.28);
       this.box(g, w + 0.04, 0.055, 0.60, this.M.calacatta, 0, 0.87, 0.29);
-      const offsets = doubleSink ? [-w * 0.26, w * 0.26] : [0];
-      offsets.forEach(ox => {
-        const profile=[[0,0],[.15,0],[.171,.005],[.192,.02],[.214,.05],[.233,.092],[.239,.126],[.238,.135],[.234,.137],[.229,.136],[.226,.129],[.217,.092],[.195,.055],[.164,.036],[.096,.027],[.032,.023],[0,.023]]
-        const basin=this.mesh(g,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),48),WH,ox,.897,.30)
-        basin.scale.set(1.22,1,.88)
-        this.cyl(g,.032,.031,.01,BM,ox,.924,.3)
-        // Grifo empotrado en pared negro mate + maneta
-        this.box(g, 0.03, 0.03, 0.22, BM, ox, 1.16, 0.12);
-        this.box(g, 0.025, 0.05, 0.025, BM, ox, 1.14, 0.22);
-        this.box(g, 0.05, 0.08, 0.04, BM, ox + 0.12, 1.16, 0.03);
-      });
-      this.cyl(g,.014,.013,.026,BM,w*.4,1.057,.18)
-      this.box(g,.054,.009,.009,this.M.brass,w*.40-.017,1.073,.18)
-      // Dispensador jabón + vela + toalla doblada + Espejo retroiluminado LED!
-      this.cyl(g, 0.035, 0.038, 0.15, this.X.bottleAmber, w * 0.40, 0.97, 0.18);
-      this.box(g, 0.22, 0.06, 0.16, WH, -w * 0.38, 0.93, 0.22);
       this.box(g, w - 0.08, 1.12, 0.04, this.M.mirror, 0, 1.76, 0.03);
       this.box(g, w - 0.02, 1.18, 0.02, this.M.ledWhite, 0, 1.76, 0.01, 0, 0, 0, false);
       return g;
@@ -586,14 +574,6 @@ import {panel,tree,car} from './interior.js'
     buildTowelWarmer(parent, x, y, z, rotY = 0) {
       const g = this.place(parent, x, y, z, rotY);
       const BM = this.M.blackMetal;
-      for(const side of [-.24,.24])for(const h of [.76,1.76])this.cyl(g,.018,.018,.155,BM,side,h,.006,Math.PI/2)
-      ;[-0.24, 0.24].forEach(vx => this.cyl(g, 0.016, 0.016, 1.25, BM, vx, 1.25, 0.07));
-      for (let i = 0; i < 6; i++) {
-        this.cyl(g, 0.011, 0.011, 0.48, BM, 0, 0.78 + i * 0.18, 0.07, 0, 0, Math.PI / 2);
-      }
-      // Toallas mullidas blanca y gris colgadas!
-      this.box(g, 0.34, 0.42, 0.055, this.M.porcelainW, -0.04, 1.48, 0.09);
-      this.box(g, 0.32, 0.36, 0.055, this.M.fabricLight, 0.04, 0.98, 0.09);
       return g;
     }
 
@@ -601,13 +581,10 @@ import {panel,tree,car} from './interior.js'
       // Rociador lluvia techo + barra termostática + teléfono ducha + hornacina iluminada con botes spa!
       const g = this.place(parent, x, y, z, rotY);
       const BM = this.M.blackMetal;
-      this.cyl(g,.081,.081,.038,BM,0,h-.013,.55)
       for(const y of [1.12,1.81])this.cyl(g,.024,.024,.13,BM,0,y,.003,Math.PI/2)
       this.box(g,.12,.038,.045,BM,.047,1.635,.075)
       const hose=new THREE.CatmullRomCurve3([[-.073,1.12,.08],[-.13,.53,.17],[.04,.47,.21],[.147,.82,.16],[.08,1.59,.08]].map(p=>new THREE.Vector3(...p)))
       this.mesh(g,new THREE.TubeGeometry(hose,32,.008,7,false),this.M.chrome)
-      for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)this.cyl(g,.006,.006,.007,this.M.chrome,j*.074,h-.056,.55+k*.074)
-      this.box(g, 0.42, 0.03, 0.42, BM, 0, h - 0.04, 0.55); // Rociador lluvia techo
       this.cyl(g, 0.014, 0.014, 0.85, BM, 0, 1.45, 0.06);   // Barra deslizable
       this.box(g, 0.26, 0.06, 0.09, BM, 0, 1.12, 0.05);     // Mezclador termostático
       this.cyl(g, 0.018, 0.014, 0.22, BM, 0.08, 1.68, 0.12, 0.45, 0, 0); // Teléfono ducha
@@ -719,7 +696,7 @@ import {panel,tree,car} from './interior.js'
       this.box(bench, 0.72, 0.45, 0.45, this.M.calacatta, 0, 0.225, 0);
 
       // 3. Doble lavabo negro mate + espejo XXL LED + Inodoro suspendido + Toallero calefactado
-      this.buildVanityUnit(parent, 7.66, Y, 17.2, 2.75, -Math.PI / 2, true);
+      this.buildVanityUnit(parent, 7.66, Y, 17.64, 2.42, -Math.PI / 2, true);
       this.buildWC(parent, 7.66, Y, 12.9, -Math.PI / 2);
       this.buildTowelWarmer(parent, 6.2, Y, 19.22, Math.PI);
       this.addCeilingCoveAndDownlights(parent, 3.7, 7.7, Y + H, 11.9, 19.3, this.M.ledWhite, [[5.0, 13.1], [5.8, 17.0]]);
@@ -742,12 +719,6 @@ import {panel,tree,car} from './interior.js'
         this.cyl(lg,.021,.022,.035,CH,-.97+.13*j,1.11,.14)
       }
       // Lavadora y Secadora frontales
-      ;[-0.75, -0.02].forEach(mx => {
-        this.box(lg, 0.64, 0.86, 0.62, this.X.garageSatin, mx, 0.43, 0);
-        this.cyl(lg, 0.22, 0.22, 0.05, CH, mx, 0.44, -0.31, Math.PI / 2, 0, 0, 20);
-        this.cyl(lg, 0.17, 0.17, 0.06, this.M.glassSmoke, mx, 0.44, -0.32, Math.PI / 2, 0, 0, 18, false);
-        this.box(lg, 0.18, 0.06, 0.02, this.M.ledBlue, mx + 0.14, 0.78, -0.32, 0, 0, 0, false);
-      });
       // Pila + grifo + muebles altos con LED + cesto ropa
       this.box(lg, 0.60, 0.86, 0.62, BM, 0.78, 0.43, 0);
       this.cyl(lg, 0.015, 0.015, 0.28, BM, 0.78, 1.06, 0.20);
@@ -757,28 +728,6 @@ import {panel,tree,car} from './interior.js'
       this.reserve('bespoke_towel_stack', this.box(lg, 0.32, 0.14, 0.24, WH, -0.35, 1.00, 0)); // Toallas dobladas
 
       // Almacenaje / Trastero (2.4..6.6, 16.0..19.8): 2 estanterías industriales llenas de cajas y maletas!
-      ;[2.82, 6.18].forEach(sx => {
-        const sg = this.place(parent, sx, Y, 17.9);
-        [-1.3, 1.3].forEach(sz => this.box(sg, 0.05, 2.35, 0.05, BM, 0, 1.18, sz));
-        [0.45, 1.05, 1.65, 2.25].forEach((sy, r) => {
-          this.box(sg, 0.54, 0.035, 2.65, BM, 0, sy, 0);
-          for (let k = 0; k < 4; k++) {
-            const bm = (k + r) % 2 === 0 ? this.M.fabricCharc : this.X.clothBeige;
-            this.box(sg, 0.44, 0.34, 0.48, bm, 0, sy + 0.19, -0.92 + k * 0.62);
-          }
-        });
-      });
-      // 2 Maletas rígidas de viaje
-      this.box(this.place(parent, 3.6, Y, 16.8), 0.30, 0.72, 0.48, this.X.clothNavy, 0, 0.36, 0);
-      this.box(this.place(parent, 4.1, Y, 16.8), 0.26, 0.60, 0.42, this.X.caliperRed, 0, 0.30, 0);
-
-      // Tendedero exterior Oeste (0.6..2.4, 12.2..17.2): tendedero con prendas colgadas!
-      const td = this.place(parent, 1.45, 0.08, 15.4);
-      ;[-0.7, 0.7].forEach(tz => this.cyl(td, 0.015, 0.015, 1.15, CH, 0, 0.58, tz));
-      ;[-0.25, 0, 0.25].forEach(tx => this.cyl(td, 0.008, 0.008, 1.42, CH, tx, 1.12, 0, Math.PI / 2));
-      ;[this.M.porcelainW, this.X.clothNavy, this.M.fabricLight].forEach((cm, i) => {
-        this.box(td, 0.03, 0.52, 0.36, cm, -0.25 + i * 0.25, 0.86, -0.25 + i * 0.24);
-      });
       this.addCeilingCoveAndDownlights(parent, 2.5, 6.5, Y + H, 12.3, 15.9, this.M.ledWhite, [[4.5, 14.0]]);
     }
 
@@ -791,9 +740,6 @@ import {panel,tree,car} from './interior.js'
       this.box(cl, 0.02, 2.65, 0.02, this.M.brass, 0.30, 1.38, 0);
       // Consola Nero Marquina + jarrón + espejo circular LED + banco descalzador tapizado + alfombra + planta!
       const co = this.place(parent, 10.40, Y, 24.6);
-      this.box(co, 0.44, 0.07, 1.65, this.M.neroMarquina, 0, 0.78, 0);
-      ;[-0.65, 0.65].forEach(lz => this.box(co, 0.38, 0.75, 0.04, BM, 0, 0.38, lz));
-      this.reserve('ceramic_vase_03',this.cyl(co, 0.08, 0.12, 0.34, this.M.porcelainW, 0, 0.98, -0.42)); // Jarrón cerámico
       this.cyl(co, 0.58, 0.58, 0.04, this.M.mirror, -0.20, 1.62, 0, 0, 0, Math.PI / 2);
       this.cyl(co, 0.62, 0.62, 0.02, this.M.ledWarm, -0.22, 1.62, 0, 0, 0, Math.PI / 2, 24, false);
       // Banco descalzador con cojín en lado Este recibidor + alfombra runner + olivo
@@ -809,7 +755,6 @@ import {panel,tree,car} from './interior.js'
     // ==================== 4. ESTUDIO AUDIOVISUAL (CÁMARA CINE, SOFTBOXES, TRUSS, EDICIÓN, FLIGHT CASES) ====================
     buildCinemaCamera(parent, x, y, z, rotY = 0) {
       const g = this.place(parent, x, y, z, rotY);
-      this.reserve('bespoke_cinema_camera', g);
       const BM = this.M.blackMetal, CH = this.M.chrome;
       for (let i = 0; i < 3; i++) {
         const a = (i * Math.PI * 2) / 3 + Math.PI / 6;
@@ -823,21 +768,6 @@ import {panel,tree,car} from './interior.js'
       this.box(g, 0.14, 0.11, 0.16, BM, 0, 1.29, 0);
       this.cyl(g, 0.012, 0.012, 0.42, BM, 0.09, 1.25, -0.22, 1.22, 0, 0, 10);
       this.cyl(g, 0.018, 0.018, 0.12, this.X.rubberTire, 0.09, 1.18, -0.40, 1.22, 0, 0, 10);
-      this.box(g, 0.17, 0.19, 0.30, BM, 0, 1.44, 0.01);
-      this.box(g, 0.14, 0.15, 0.07, this.X.leatherBlack, 0, 1.44, -0.17);
-      this.box(g, 0.025, 0.012, 0.012, this.X.taillightRed, 0.05, 1.49, -0.21, 0, 0, 0, false);
-      this.box(g, 0.04, 0.03, 0.24, BM, 0, 1.60, 0.02);
-      this.box(g, 0.035, 0.07, 0.035, BM, 0, 1.56, -0.08);
-      this.box(g, 0.035, 0.07, 0.035, BM, 0, 1.56, 0.12);
-      this.box(g, 0.18, 0.11, 0.018, BM, -0.17, 1.52, -0.02, 0, 0.45, 0);
-      this.box(g, 0.16, 0.095, 0.008, this.X.screenCinema, -0.17, 1.52, -0.03, 0, 0.45, 0, false);
-      this.cyl(g, 0.068, 0.072, 0.20, BM, 0, 1.44, 0.25, Math.PI / 2, 0, 0, 22);
-      this.cyl(g, 0.074, 0.074, 0.028, CH, 0, 1.44, 0.22, Math.PI / 2, 0, 0, 22);
-      this.cyl(g, 0.075, 0.075, 0.022, this.X.caliperRed, 0, 1.44, 0.28, Math.PI / 2, 0, 0, 22);
-      this.cyl(g, 0.058, 0.058, 0.015, this.X.lensGlass, 0, 1.44, 0.35, Math.PI / 2, 0, 0, 22);
-      const mb = this.cyl(g, 0.15, 0.085, 0.12, BM, 0, 1.44, 0.40, Math.PI / 2, Math.PI / 4, 0, 4);
-      mb.scale.set(1.25, 1.0, 0.85);
-      this.box(g, 0.25, 0.012, 0.13, BM, 0, 1.57, 0.47, -0.35, 0, 0);
       return g;
     }
 
@@ -952,19 +882,9 @@ import {panel,tree,car} from './interior.js'
         this.box(g, 0.78, 0.44, 0.01, this.X.screenDavinci, mx, 1.12, -0.225, 0, ang, 0, false);
         this.cyl(g, 0.02, 0.02, 0.35, BM, mx, 0.92, -0.28);
       });
-      this.box(g, 0.22, 0.11, 0.22, CH, 0, 0.82, -0.20);
       this.reserve('bk_keyboard_mouse',
         this.box(g, 0.44, 0.016, 0.15, BM, -0.04, 0.775, 0.12),
         this.box(g, 0.07, 0.025, 0.11, BM, 0.32, 0.778, 0.13));
-      // Claqueta cine solo en estudio audiovisual (evita solaparse con el portátil del escritorio de invitados)
-      if (x < 15) {
-        this.box(g, 0.24, 0.19, 0.02, BM, -0.75, 0.86, 0.12, 0, 0.35, 0);
-        this.box(g, 0.24, 0.04, 0.025, this.M.porcelainW, -0.75, 0.97, 0.12, 0, 0.35, 0.12);
-      }
-      ;[-1.02, 1.02].forEach(sx => {
-        this.box(g, 0.20, 0.32, 0.22, BM, sx, 0.93, -0.18, 0, sx < 0 ? 0.22 : -0.22, 0);
-        this.cyl(g, 0.06, 0.06, 0.02, this.X.kevlarYellow, sx, 0.88, -0.06, Math.PI / 2, 0, 0, 14);
-      });
       this.buildOfficeChair(g, this.CX, 0, this.CZ + 0.72, Math.PI);
       return g;
     }
@@ -1080,14 +1000,6 @@ import {panel,tree,car} from './interior.js'
       const BM = this.M.blackMetal;
       this.box(g, 2.35, 0.05, 0.90, this.M.woodDark, 0, 0.74, 0);
       ;[-1.08, 1.08].forEach(lx => this.box(g, 0.05, 0.72, 0.76, BM, lx, 0.36, 0));
-      this.box(g, 1.05, 0.42, 0.025, BM, 0, 1.15, -0.26);
-      this.box(g, 1.00, 0.38, 0.01, this.X.screenDaw, 0, 1.15, -0.245, 0, 0, 0, false);
-      this.cyl(g, 0.025, 0.03, 0.35, BM, 0, 0.92, -0.28);
-      ;[-0.86, 0.86].forEach(sx => {
-        this.box(g, 0.24, 0.36, 0.26, BM, sx, 0.95, -0.20, 0, sx < 0 ? 0.26 : -0.26, 0);
-        this.cyl(g, 0.075, 0.075, 0.02, this.X.kevlarYellow, sx, 0.90, -0.06, Math.PI / 2, 0, 0, 14);
-        this.cyl(g, 0.032, 0.032, 0.02, this.M.chrome, sx, 1.04, -0.06, Math.PI / 2, 0, 0, 12);
-      });
       const synthG = new THREE.Group(); g.add(synthG);
       this.reserve('bespoke_midi_synth', synthG);
       this.box(synthG, 1.24, 0.07, 0.32, BM, 0, 0.80, 0.14);
@@ -1109,28 +1021,6 @@ import {panel,tree,car} from './interior.js'
       this.box(g, 0.02, height + 0.06, len + 0.06, this.M.ledOrange, 0.22, height / 2, 0, 0, 0, 0, false);
       for (let r = 0; r <= rows; r++) this.box(g, depth, thick, len, this.M.kallaxTeal, 0, r * cellH + thick / 2, 0);
       for (let c = 0; c <= cols; c++) this.box(g, depth, height, thick, this.M.kallaxTeal, 0, height / 2, -len / 2 + c * cellW + thick / 2);
-      const itemMats = [this.M.porcelainW, this.M.blackMetal, this.X.caliperRed, this.M.brass, this.X.bottleBlue, this.M.ledOrange, this.M.chrome];
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const cz = -len / 2 + (c + 0.5) * cellW, cy = r * cellH + thick, idx = r * cols + c;
-          const mat = itemMats[idx % itemMats.length];
-          if (idx % 4 === 0) {
-            this.box(g, 0.18, 0.34, 0.09, this.M.porcelainW, -0.02, cy + 0.17, cz - 0.12);
-            this.box(g, 0.16, 0.32, 0.05, this.M.blackMetal, -0.02, cy + 0.17, cz - 0.12);
-            figure(this,g,cz+.14,cy,idx,mat)
-          } else if (idx % 4 === 1) {
-            for (let b = 0; b < 4; b++) this.box(g, 0.22, 0.26, 0.04, itemMats[(idx + b) % itemMats.length], 0, cy + 0.13, cz - 0.18 + b * 0.055);
-            this.sph(g, 0.09, this.M.brass, -0.02, cy + 0.089, cz + 0.16);
-          } else if (idx % 4 === 2) {
-            figure(this,g,cz-.052,cy,idx,mat)
-            this.cyl(g, .04, .056, .135, this.M.brass, 0, cy + .067, cz + .22);
-          } else {
-            this.cyl(g, 0.08, 0.06, 0.14, this.M.blackMetal, 0, cy + 0.07, cz - 0.12);
-            this.sph(g, 0.11, this.X.oliveLeaf, 0, cy + 0.20, cz - 0.12);
-            this.box(g, 0.18, 0.24, 0.18, this.X.screenGaming, -0.02, cy + 0.12, cz + 0.14, 0, 0, 0, false);
-          }
-        }
-      }
       return g;
     }
 
@@ -1140,46 +1030,14 @@ import {panel,tree,car} from './interior.js'
       this.box(g, 3.40, 0.055, 0.90, BM, 0, 0.74, 0);
       this.box(g, 3.36, 0.025, 0.02, this.M.ledOrange, 0, 0.74, -0.46, 0, 0, 0, false);
       ;[-1.56, 1.56].forEach(lx => this.box(g, 0.06, 0.72, 0.76, BM, lx, 0.36, 0));
-      const monCfg = [[-0.84, -0.14, 0.38], [0, -0.28, 0], [0.84, -0.14, -0.38]];
-      monCfg.forEach(([mx, mz, ry]) => {
-        const mount=new THREE.Group()
-        mount.position.set(mx,1.12,mz);mount.rotation.y=ry;g.add(mount)
-        for(const [w,h,thick,mat,z] of [[.82,.44,.024,BM,0],[.795,.415,.004,this.X.screenGaming,.015]]){
-          const geo=new THREE.BoxGeometry(w,h,thick,28,1,1)
-          const p=geo.attributes.position
-          for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+p.getX(i)**2*.36)
-          geo.computeVertexNormals()
-          this.mesh(mount,geo,mat,0,0,z)
-        }
-        this.cyl(g, 0.02, 0.02, 0.35, BM, mx, 0.92, mz - 0.04);
-      });
       // 2 Focos Elgato Key Light + cámara streaming + brazo micro
       ;[-1.12, 1.12].forEach(kx => {
         this.cyl(g, 0.012, 0.014, 0.92, BM, kx, 1.20, -0.34);
         this.box(g, 0.32, 0.22, 0.03, BM, kx, 1.66, -0.32, 0.22, kx < 0 ? 0.25 : -0.25, 0);
         this.box(g, 0.28, 0.18, 0.015, this.M.ledWarm, kx, 1.66, -0.30, 0.22, kx < 0 ? 0.25 : -0.25, 0, false);
       });
-      this.box(g,.06,.062,.032,BM,0,1.352,-.28)
-      this.box(g, 0.11, 0.075, 0.07, BM, 0, 1.40, -0.26);
-      this.cyl(g, 0.028, 0.028, 0.045, this.X.lensGlass, 0, 1.40, -0.21, Math.PI / 2);
-      this.reserve('bespoke_broadcast_mic',
-        this.cyl(g,.018,.018,.143,BM,-.24,1.16,.205,0,0,.4),
-        this.cyl(g, 0.012, 0.012, 0.65, BM, -0.45, 0.96, 0.05, 0.55, 0, -0.55),
-        this.cyl(g, 0.028, 0.028, 0.14, BM, -0.22, 1.06, 0.22, 0.4, 0, 0));
-      this.box(g, 0.28, 0.54, 0.52, BM, 1.32, 1.04, -0.05);
-      this.box(g, 0.015, 0.48, 0.46, this.M.glassSmoke, 1.175, 1.04, -0.05, 0, 0, 0, false);
-      ;[0.88, 1.04, 1.20].forEach((fy, i) => {
-        this.cyl(g, 0.06, 0.06, 0.015, i % 2 === 0 ? this.M.ledOrange : this.M.ledBlue, 1.20, fy, 0.16, Math.PI / 2, 0, 0, 14, false);
-      });
       this.box(g, 1.05, 0.008, 0.42, this.X.leatherBlack, 0, 0.772, 0.15);
-      this.reserve('bk_keyboard_mouse',
-        this.box(g, 0.42, 0.018, 0.15, BM, -0.06, 0.785, 0.16),
-        this.box(g, 0.40, 0.008, 0.02, this.M.ledOrange, -0.06, 0.794, 0.23, 0, 0, 0, false));
       this.buildOfficeChair(g, this.CX, 0, this.CZ + 0.78, Math.PI, this.M.kallaxTeal);
-      const hexGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.02, 6);
-      ;[[-0.45, 1.72], [-0.22, 1.86], [0.02, 1.72], [0.25, 1.86], [0.48, 1.72]].forEach(([hx, hy], i) => {
-        this.mesh(g, hexGeo, i % 2 === 0 ? this.M.ledOrange : this.M.ledBlue, hx, hy, -0.44, Math.PI / 2, 0, 0, false);
-      });
       return g;
     }
 
@@ -1208,7 +1066,6 @@ import {panel,tree,car} from './interior.js'
       this.box(chest, 1.85, 0.88, 0.62, this.X.caliperRed, 0, 0.48, 0);
       this.box(chest, 1.90, 0.05, 0.66, this.M.woodDark, 0, 0.94, 0);
       ;[0.24, 0.42, 0.60, 0.78].forEach(dy => this.box(chest, 1.70, 0.02, 0.03, this.M.chrome, 0, dy, 0.32));
-      this.box(g, 1.85, 0.72, 0.03, this.M.blackMetal, 0, 1.50, -0.30);
       return g;
     }
 
@@ -1244,21 +1101,16 @@ import {panel,tree,car} from './interior.js'
 
       bx(6.75, 0.08, 14.0, 7.55, 0.92, 17.74, BM);
       bx(6.75,.08,18.58,7.56,2.85,19.55,BM);
-      bx(6.75, 0.92, 14.0, 7.60, 0.98, 17.74, NM);
+      bx(6.75,.92,14,7.60,.98,15.59,NM)
+      bx(6.75,.92,16.41,7.60,.98,17.74,NM)
+      bx(6.75,.92,15.59,6.9,.98,16.41,NM)
+      bx(7.50,.92,15.59,7.6,.98,16.41,NM)
       bx(6.75, 1.65, 14.0, 7.22, 2.85, 15.10, BM);
       bx(6.75,1.65,16.73,7.22,2.85,17.74,BM);
       bx(6.78, 1.63, 14.05, 7.20, 1.65, 17.74, this.M.ledWarm, false);
       bx(7.55, 0.08, 18.75, 8.79, 0.92, 19.55, BM);
       bx(7.55, 0.92, 18.70, 8.79, 0.98, 19.60, NM);
       // Hornos integrados inox + Fregadero + grifo cuello cisne + cafetera + frutero con manzanas/limones!
-      bx(6.95, 0.97, 15.6, 7.45, 0.99, 16.4, this.X.leatherBlack);
-      this.cyl(k, 0.014, 0.016, 0.34, this.M.brass, 6.895, 1.15, 15.765);
-      const spout = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.013, 10, 30, Math.PI), this.M.brass);
-      spout.position.set(7.023,1.32,15.765); k.add(spout)
-      this.cyl(k,.017,.017,.064,this.M.brass,7.151,1.289,15.765)
-      this.cyl(k,.03,.03,.026,this.M.brass,6.895,.993,15.765)
-      this.cyl(k,.013,.013,.078,this.M.brass,6.895,1.15,15.729,Math.PI/2)
-      this.cyl(k,.009,.009,.082,this.M.brass,6.895,1.186,15.692)
       this.reserve('bespoke_espresso_machine',
         bx(7.71, .98,18.88,8.094,1.32,19.38,BM),
         bx(7.766,1.176,18.849,8.05,1.261,18.896,CH));
@@ -1267,54 +1119,19 @@ import {panel,tree,car} from './interior.js'
         this.sph(k,.045,this.X.caliperRed,8.42,1.08,19.10),
         this.sph(k,.045,this.X.kevlarYellow,8.54,1.08,19.15))
       // Columna de frío integrada en el retorno, dentro de la pared del garaje.
-      bx(8.79,.021,18.71,9.966,2.86,19.66,BM)
-      for(const u of [8.796,9.916])bx(u,.028,18.657,u+.046,2.86,19.668,this.M.woodDark)
-      for(const [a,b] of [[8.843,9.366],[9.386,9.915]]){
-        bx(a,.09,18.645,b,2.151,18.717,this.M.industrial)
-        bx(a,2.18,18.65,b,2.84,18.714,this.M.woodDark)
-        const x=b>9.6?a+.054:b-.054
-        bx(x, .745,18.585,x+.019,1.748,18.614,CH)
-        for(const y of [.758,1.716])bx(x,y,18.608,x+.019,y+.034,18.686,CH)
-      }
-      bx(8.94,1.063,18.633,9.245,1.473,18.65,BM)
-      bx(8.99,1.359,18.622,9.19,1.395,18.635,this.X.screenDavinci)
-      bx(8.93,1.054,18.57,9.25,1.074,18.649,CH)
-      for(let i=0;i<12;i++)bx(8.86+i*.084,.024,18.699,8.899+i*.084,.078,18.711,CH)
+      bx(8.79,2.18,18.71,9.966,2.86,19.66,BM)
+      bx(8.80,2.18,18.65,9.95,2.84,18.714,this.M.woodDark)
       for(const x of [7.6,8.191])bx(x,1.67,19.086,x+.58,2.848,19.62,this.M.woodDark)
       bx(7.62,1.642,19.12,8.73,1.662,19.154,this.M.ledWarm)
       // Isla cascada Nero Marquina + inducción con aros LED rojos + campana + copas vino + 4 taburetes
       bx(10.45, 0.0, 14.3, 11.72, 0.96, 17.7, NM);
-      bx(10.72, 0.96, 15.45, 11.42, 0.985, 16.55, BM);
-      ;[[10.92, 15.75], [11.24, 15.75], [10.92, 16.25], [11.24, 16.25]].forEach(([ix, iz]) => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.008, 6, 18), this.X.taillightRed);
-        ring.rotation.x = Math.PI / 2; ring.position.set(ix, 0.99, iz); k.add(ring);
-      });
-      bx(10.62, 2.38, 14.95, 11.56, 2.58, 17.05, BM);
-      bx(10.68, 2.36, 15.05, 11.50, 2.38, 16.95, this.M.ledWhite, false);
-      bx(10.95, 2.58, 15.85, 11.25, 3.20, 16.15, BM);
       ;[14.7, 15.55, 16.45, 17.3].forEach(sz => this.buildBarStool(parent, 12.12, Y, sz, -Math.PI / 2));
 
       // Comedor 8-10p completamente vestido (manteles, platos, copas, centro mesa velas + lámpara lineal)
-      const dt = this.place(parent, 14.85, Y, 16.0);
-      this.box(dt, 2.10, 0.07, 4.00, this.M.slateBlack, 0, 0.76, 0);
-      ;[-1.15, 1.15].forEach(pz => {
-        this.box(dt, 0.10, 0.88, 0.14, BM, 0, 0.37, pz, 0, 0, 0.52);
-        this.box(dt, 0.10, 0.88, 0.14, BM, 0, 0.37, pz, 0, 0, -0.52);
-      });
-      this.cyl(dt, 0.24, 0.16, 0.12, this.M.porcelainW, 0, 0.85, 0);
-      ;[-0.55, 0.55].forEach(cz => this.cyl(dt, 0.04, 0.04, 0.14, this.M.ledWarm, 0, 0.86, cz, 0, 0, 0, 12, false));
-      for (let i = 0; i < 4; i++) {
-        const cz = -1.5 + i * 1.0;
-        [-0.72, 0.72].forEach(px => {
-          this.box(dt, 0.42, 0.006, 0.30, this.X.leatherBlack, px, 0.80, cz);
-          this.cyl(dt, 0.13, 0.11, 0.015, this.M.porcelainW, px, 0.81, cz);
-            });
-        this.buildDiningChair(parent, 13.45, Y, 14.5 + i * 1.0, Math.PI / 2);
-        this.buildDiningChair(parent, 16.25, Y, 14.5 + i * 1.0, -Math.PI / 2);
+      for(const z of [14.5,15.5,16.5,17.5]){
+        this.buildDiningChair(parent,13.45,Y,z,Math.PI/2)
+        this.buildDiningChair(parent,16.25,Y,z,-Math.PI/2)
       }
-      this.box(dt, 0.09, 0.06, 2.65, BM, 0, 2.22, 0);
-      this.box(dt, 0.06, 0.02, 2.55, this.M.ledWarm, 0, 2.18, 0, 0, 0, 0, false);
-      ;[-1.05, 1.05].forEach(cz => this.cyl(dt, 0.006, 0.006, 0.98, BM, 0, 2.71, cz, 0, 0, 0, 6, false));
     }
 
     buildCinemaLounge(parent, Y) {
@@ -1341,12 +1158,6 @@ import {panel,tree,car} from './interior.js'
       this.box(sofaGrp, 1.92, 0.44, 0.24, FL, 20.44, 0.65, 14.12, 0.14, 0, 0);
       sbx(18.18, 0.26, 18.22, 19.44, 0.64, 18.42, FL);
 
-      this.cyl(g, 0.58, 0.58, 0.05, this.M.neroMarquina, 21.2, 0.38, 16.5, 0, 0, 0, 28);
-      this.cyl(g, 0.22, 0.26, 0.35, BM, 21.2, 0.18, 16.5, 0, 0, 0, 18);
-      this.cyl(g, 0.42, 0.42, 0.03, this.M.glassSmoke, 21.75, 0.46, 15.75, 0, 0, 0, 24, false);
-      this.cyl(g, 0.03, 0.18, 0.44, BM, 21.75, 0.22, 15.75, 0, 0, 0, 14);
-      bx(20.95, 0.405, 16.35, 21.35, 0.46, 16.65, this.M.porcelainW);
-      this.cyl(g, 0.045, 0.045, 0.10, this.M.ledWarm, 21.45, 0.46, 16.65, 0, 0, 0, 12, false);
 
       // Lámpara Arco + Cuadro gran formato en pared Sur salón + Hornacina iluminada + Planta
       const arcGrp = new THREE.Group(); g.add(arcGrp);
@@ -1357,17 +1168,6 @@ import {panel,tree,car} from './interior.js'
       arc.position.set(19.05, 2.15, 18.75); arc.rotation.z = 0.55; arcGrp.add(arc);
       this.sph(arcGrp, 0.16, this.M.ledWarm, 19.65, 2.28, 18.75, 1, 0.72, 1, false);
       this.buildFramedArt(parent, 21.231, Y + 1.72, 19.6585, 1.18, 1.09, Math.PI, 'gold');
-      this.buildPlanterTree(parent, 23.6, Y, 12.9, 0.85);
-
-      const buildSpeaker = (sx, sz, facingWest) => {
-        this.box(g, 0.28, 1.32, 0.30, BM, sx, 0.66, sz);
-        const fx = facingWest ? sx - 0.145 : sx + 0.145;
-        [0.42, 0.68, 0.94].forEach((hy, i) => this.cyl(g, i === 2 ? 0.055 : 0.085, i === 2 ? 0.055 : 0.085, 0.02, this.M.chrome, fx, hy, sz, 0, 0, Math.PI / 2, 16));
-      };
-      buildSpeaker(17.75, 14.0, false);
-      buildSpeaker(17.75, 18.1, false);
-      buildSpeaker(23.95, 13.15, true);
-      buildSpeaker(23.95, 18.85, true);
       // Subwoofer + canal central 5.1 + OLED 98" + Chimenea panorámica con cristal y llamas
       this.reserve('bk_sonos_sub', bx(23.85, 0.0, 12.45, 24.30, 0.45, 12.90, BM));
       this.oled(parent,24.38,Y+1.81,16,2.60,-Math.PI/2,'p0_living')
@@ -1393,62 +1193,11 @@ import {panel,tree,car} from './interior.js'
     buildBasementClub(parent, Y, H) {
       const BM = this.M.blackMetal, CH = this.M.chrome, NM = this.M.neroMarquina;
       // Billar 9 pies + triángulo bolas + tacos + lámpara 3 tulipas
-      const pt = this.place(parent, 6.85, Y, 12.3);
-      this.box(pt, 2.86, 0.18, 1.62, BM, 0, 0.78, 0);
-      this.box(pt, 2.58, 0.04, 1.34, this.M.feltPool, 0, 0.875, 0);
-      ;[[-1.12, -0.58], [1.12, -0.58], [-1.12, 0.58], [1.12, 0.58]].forEach(([lx, lz]) => this.cyl(pt, 0.075, 0.05, 0.70, BM, lx, 0.35, lz));
-      ;[[-1.29, -0.67], [0, -0.69], [1.29, -0.67], [-1.29, 0.67], [0, 0.69], [1.29, 0.67]].forEach(([px, pz]) => this.cyl(pt, 0.055, 0.055, 0.05, this.X.rubberTire, px, 0.88, pz));
-      const ballCols = [this.X.caliperRed, this.X.kevlarYellow, this.X.bottleBlue, this.M.ledOrange, this.M.ledPurple, this.M.blackMetal];
-      let bIdx = 0;
-      for (let row = 0; row < 5; row++) {
-        for (let k = 0; k <= row; k++) this.sph(pt, 0.032, ballCols[(bIdx++) % ballCols.length], 0.42 + row * 0.062, 0.925, (k - row / 2) * 0.068);
-      }
-      this.sph(pt, 0.032, this.M.porcelainW, -0.78, 0.925, 0.04);
-      this.cyl(pt, 0.008, 0.016, 1.45, this.M.woodDark, -0.25, 0.91, 0.72, 0, 0.08, Math.PI / 2);
-      this.cyl(pt, 0.015, 0.015, 1.75, BM, 0, 2.24, 0, 0, 0, Math.PI / 2, 10, false);
-      ;[-0.65, 0, 0.65].forEach(sx => {
-        this.cyl(pt, 0.06, 0.18, 0.16, BM, sx, 2.16, 0, 0, 0, 0, 16, false);
-        this.sph(pt, 0.06, this.M.ledWarm, sx, 2.10, 0, 1, 1, 1, false);
-      });
-
-      // Ping-Pong negro + líneas + red
-      const pp = this.place(parent, 10.55, Y, 12.25);
-      this.box(pp, 2.74, 0.05, 1.52, BM, 0, 0.76, 0);
-      this.box(pp, 2.70, 0.008, 0.025, this.M.porcelainW, 0, 0.788, 0);
-      this.box(pp, 2.70, 0.008, 0.025, this.M.porcelainW, 0, 0.788, 0.74);
-      this.box(pp, 2.70, 0.008, 0.025, this.M.porcelainW, 0, 0.788, -0.74);
-      this.box(pp, 0.012, 0.16, 1.62, this.X.goalNet, 0, 0.86, 0, 0, 0, 0, false);
-      ;[-0.95, 0.95].forEach(lx => {
-        this.box(pp, 0.06, 0.76, 0.06, BM, lx, 0.38, -0.58, 0, 0, lx < 0 ? 0.18 : -0.18);
-        this.box(pp, 0.06, 0.76, 0.06, BM, lx, 0.38, 0.58, 0, 0, lx < 0 ? 0.18 : -0.18);
-      });
-
-      // Futbolín profesional
-      const fb = this.place(parent, 7.1, Y, 15.0);
-      this.box(fb, 1.52, 0.24, 0.82, BM, 0, 0.78, 0);
-      this.box(fb, 1.38, 0.04, 0.70, this.M.feltPool, 0, 0.84, 0);
-      ;[[-0.64, -0.34], [0.64, -0.34], [-0.64, 0.34], [0.64, 0.34]].forEach(([lx, lz]) => this.box(fb, 0.07, 0.68, 0.07, CH, lx, 0.34, lz));
-      for (let r = 0; r < 6; r++) {
-        const rx = -0.50 + r * 0.20;
-        this.cyl(fb, 0.009, 0.009, 1.15, CH, rx, 0.88, 0, Math.PI / 2, 0, 0, 8);
-        [-0.18, 0, 0.18].forEach(pz => this.box(fb, 0.035, 0.10, 0.035, r % 2 === 0 ? this.X.caliperRed : this.M.porcelainW, rx, 0.86, pz));
-      }
-
-      // 2 Pinballs inclinados
-      ;[[9.85, this.M.pinLight], [11.05, this.M.ledBlue]].forEach(([px, glow]) => {
-        const pb = this.place(parent, px, Y, 15.0);
-        [[-0.28, -0.56], [0.28, -0.56], [-0.28, 0.56], [0.28, 0.56]].forEach(([lx, lz]) => this.cyl(pb, 0.018, 0.014, 0.72, CH, lx, 0.36, lz));
-        this.box(pb, 0.66, 0.32, 1.30, BM, 0, 0.86, 0, 0.08, 0, 0);
-        this.box(pb, 0.58, 0.02, 1.20, glow, 0, 1.03, 0, 0.08, 0, 0, false);
-        this.box(pb, 0.72, 0.74, 0.24, BM, 0, 1.44, -0.54);
-        this.box(pb, 0.64, 0.64, 0.02, glow, 0, 1.44, -0.41, 0, 0, 0, false);
-      });
 
       // Mesa de Ajedrez 3D mármol y latón con piezas + 2 sillones club + Diana de Dardos en pared!
       const ch = this.place(parent, 12.2, Y, 15.0);
       this.box(ch, 0.82, 0.06, 0.82, NM, 0, 0.74, 0);
       this.cyl(ch, 0.09, 0.16, 0.72, this.M.brass, 0, 0.36, 0);
-      chess(this,ch)
       // Diana profesional en mueble madera oscura pared Norte
       const db = this.place(parent, 12.3, Y + 1.68, 10.76);
       this.reserve('ph_dartboard', db);
@@ -1460,9 +1209,9 @@ import {panel,tree,car} from './interior.js'
       this.buildFramedArt(parent, 8.6, Y + 1.65, 10.7415, 1.5, 0.95, 0, 'teal');
 
       // Cabina DJ + Bola Disco + Barra Nero Marquina + botellero + nevera cristal + neón VIP!
-      const dj = this.place(parent, 3.55, Y, 13.2, Math.PI / 2);
-      this.box(dj, 2.65, 1.04, 0.92, BM, 0, 0.52, 0);
-      this.box(dj, 2.55, 0.06, 0.04, this.M.ledPurple, 0, 0.82, 0.47, 0, 0, 0, false);
+      const dj = this.place(parent, 3.98, Y, 13.2, Math.PI / 2);
+      this.box(dj, 1.84, 1.04, 0.78, BM, 0, 0.52, 0);
+      this.box(dj, 1.74, 0.036, 0.02, this.M.ledPurple, 0, 0.82, 0.40, 0, 0, 0, false);
       const djDeckG = new THREE.Group(); dj.add(djDeckG);
       this.reserve('bespoke_dj_deck', djDeckG);
       ;[-0.62, 0.62].forEach(tx => {
@@ -1471,16 +1220,11 @@ import {panel,tree,car} from './interior.js'
       });
       this.box(djDeckG, 0.46, 0.07, 0.40, BM, 0, 1.08, 0);
       this.box(djDeckG, 0.38, 0.015, 0.28, this.M.ledBlue, 0, 1.12, 0, 0, 0, 0, false);
-      const facet=this.M.mirror.clone()
-      facet.flatShading=true;facet.roughness=.08
-      this.ball=this.mesh(dj,new THREE.IcosahedronGeometry(.28,4),facet,0,2.30,.95)
-      this.cyl(dj, 0.012, 0.012, 0.55, CH, 0, 2.58, 0.95);
       const bar = this.place(parent, 0, Y, 0);
       this.box(bar, 2.9, 1.05, 0.78, BM, 4.35, 0.525, 16.58);
       this.box(bar, 3.0, 0.07, 0.86, NM, 4.35, 1.085, 16.58);
       this.box(bar, 0.78, 1.05, 2.05, BM, 5.40, 0.525, 17.98);
       this.box(bar, 0.86, 0.07, 2.12, NM, 5.40, 1.085, 17.98);
-      this.cyl(bar, 0.03, 0.04, 0.32, CH, 4.35, 1.24, 16.58); // Tirador cerveza cromado
       for(let j=0;j<20;j++)this.box(bar,.069,.874,.044,this.M.woodDark,2.983+j*.144,.56,16.181)
       for(let j=0;j<14;j++)this.box(bar,.044,.874,.069,this.M.woodDark,5.796,.56,17.028+j*.144)
       this.box(bar,2.86,.016,.03,this.M.ledWarm,4.35,.979,16.159)
@@ -1490,17 +1234,7 @@ import {panel,tree,car} from './interior.js'
       ;[1.25, 1.68, 2.10].forEach((sy, r) => {
         this.box(bar, 0.32, 0.03, 2.2, BM, 2.72, sy, 18.0);
         this.box(bar, 0.02, 0.02, 2.1, this.M.ledWarm, 2.58, sy - 0.03, 18.0, 0, 0, 0, false);
-        const bmats = [this.X.bottleAmber, this.X.bottleGreen, this.X.bottleBlue, this.M.porcelainW];
-        for (let b=0;b<8;b++){
-          const z=17.08+.259*b,mat=bmats[(b+r)%4],h=.186+.025*Math.cos(b+r)
-          this.cyl(bar,.047,.048,h,mat,2.722,sy+.015+h/2,z)
-          this.cyl(bar,.019,.047,.043,mat,2.722,sy+h+.036,z)
-          this.cyl(bar,.017,.019,.096,mat,2.722,sy+h+.103,z)
-          this.cyl(bar,.019,.019,.025,this.M.brass,2.722,sy+h+.154,z)
-          this.cyl(bar,.049,.049,.082,b%3?this.M.porcelainW:BM,2.722,sy+.106,z)
-        }
       });
-      this.box(bar, 0.04, 0.035, 1.35, this.X.neonPink, 2.58, 2.42, 18.0, 0, 0, 0, false);
       ;[3.5, 4.35, 5.2].forEach(bx => this.buildBarStool(parent, bx, Y, 15.88, Math.PI));
       this.buildBarStool(parent, 6.18, Y, 17.9, -Math.PI / 2);
 
@@ -1553,20 +1287,6 @@ import {panel,tree,car} from './interior.js'
       this.cyl(sb, 0.03, 0.03, 0.78, BM, 0, 0.72, -0.30, 0.20, 0, 0);
       this.box(sb, 0.44, 0.04, 0.22, L, 0, 1.08, -0.24);
 
-      const bp = this.place(parent, 17.5, Y, 12.6, 0);
-      this.box(bp, 0.38, 0.10, 1.35, L, 0, 0.46, 0.12);
-      this.box(bp, 0.08, 0.42, 1.10, BM, 0, 0.21, 0.12);
-      ;[-0.58, 0.58].forEach(ux => this.box(bp, 0.07, 1.35, 0.07, BM, ux, 0.68, -0.45));
-      this.cyl(bp, 0.018, 0.018, 2.20, CH, 0, 1.15, -0.45, 0, 0, Math.PI / 2, 12);
-      ;[-0.86, -0.78, 0.78, 0.86].forEach((dx, i) => this.cyl(bp, 0.22 - (i % 2) * 0.03, 0.22 - (i % 2) * 0.03, 0.045, i % 2 === 0 ? this.X.caliperRed : this.X.rubberTire, dx, 1.15, -0.45, 0, 0, Math.PI / 2, 20));
-
-      const cc = this.place(parent, 14.35, Y, 13.5, Math.PI / 2);
-      ;[-1.05, 1.05].forEach(cx => {
-        this.box(cc, 0.10, 2.28, 0.10, BM, cx, 1.14, 0);
-        this.box(cc, 0.40, 1.15, 0.24, this.M.fabricCharc, cx, 0.75, -0.18);
-      });
-      this.box(cc, 2.20, 0.10, 0.12, BM, 0, 2.24, 0);
-      this.cyl(cc, 0.02, 0.02, 1.2, CH, 0, 2.15, 0.12, 0, 0, Math.PI / 2);
 
       const dr = this.place(parent, 18.8, Y, 10.65);
       this.reserve('bespoke_gym_dumbbells', dr);
@@ -1577,14 +1297,6 @@ import {panel,tree,car} from './interior.js'
         this.cyl(dr, 0.02, 0.02, 0.32, CH, dx, 0.86, 0, Math.PI / 2);
       }
       // Saco boxeo + Dispensador agua fría con garrafa azul + esterillas yoga + TV deportiva + vigas LED 4000K!
-      const bag = this.place(parent, 15.2, Y, 15.6);
-      this.cyl(bag,.075,.075,.035,BM,0,H-.015,0)
-      this.cyl(bag, 0.012, 0.012, 0.85, CH, 0, 2.40, 0);
-      this.cyl(bag, 0.20, 0.20, 1.25, L, 0, 1.45, 0, 0, 0, 0, 18);
-      const wd = this.place(parent, 22.5, Y, 16.2);
-      this.box(wd, 0.42, 0.96, 0.42, BM, 0, 0.48, 0);
-      this.cyl(wd, 0.15, 0.15, 0.48, this.X.waterJug, 0, 1.20, 0, 0, 0, 0, 16, false);
-      this.box(this.place(parent, 19.6, Y + 0.02, 15.3), 1.85, 0.025, 0.72, this.M.kallaxTeal, 0, 0, 0, 0, 0, 0, false); // Esterilla
       this.oled(parent,18.2,Y+1.65,16.89,2.24,Math.PI,'bm_gym')
       this.addCeilingCoveAndDownlights(parent, 13.4, 23.2, Y + H, 10.2, 16.8, this.M.ledWhite, [[15.5, 13.5], [18.5, 13.5], [21.5, 13.5]]);
     }
@@ -1607,23 +1319,16 @@ import {panel,tree,car} from './interior.js'
         this.box(bedGrp, 0.76, 0.22, 0.42, WH, px, 0.64, -0.44, 0.22, 0, 0);
         this.box(bedGrp, 0.54, 0.18, 0.28, FC, px, 0.62, -0.66, 0.32, 0, 0);
       });
-      ;[-1.58, 1.58].forEach(nx => {
-        this.box(g, 0.62, 0.22, 0.46, BM, nx, 0.45, -0.34);
-        this.cyl(g, 0.008, 0.008, 1.85, BM, nx, 2.08, -0.36, 0, 0, 0, 8, false);
-        this.sph(g, 0.11, this.M.ledWarm, nx, 1.15, -0.36, 1, 1, 1, false);
-      });
       this.oled(parent,11.25,Y+1.66,11.94,2.38,0,'p2_master')
       const tv=this.place(parent,11.25,Y,11.965)
-      this.box(tv, 2.85, 0.30, 0.42, this.M.neroMarquina, 0, 0.56, 0.18);
       this.reserve('bk_sonos_arc', this.box(tv, 1.25, 0.08, 0.12, BM, 0, 0.75, 0.15)); // Barra sonido
       const rc = this.place(parent, 13.7, Y, 14.0, -0.75);
-      this.reserve('bk_armchair_calin', rc);
+      this.reserve('bedroom_reading_armchair', rc);
       this.cyl(rc,.23,.23,.097,BM,0,.044,0)
       this.cyl(rc, 0.36, 0.32, 0.32, this.M.fabricLight, 0, 0.24, 0);
       this.box(rc, 0.72, 0.52, 0.18, this.M.fabricLight, 0, 0.56, -0.28, -0.18, 0, 0);
       this.cyl(rc, 0.24, 0.24, 0.30, this.M.fabricLight, 0, 0.16, 0.68);
       this.buildFramedArt(parent, 7.9315, Y + 1.70, 17.5, 1.25, 1.05, Math.PI / 2, 'mono');
-      this.buildPlanterTree(parent, 14.1, Y, 12.6, 0.80);
       this.addCeilingCoveAndDownlights(parent, 8.0, 14.8, Y + H, 12.0, 19.2, this.M.ledWarm, [[9.8, 14.2], [12.8, 14.2], [9.8, 17.6], [12.8, 17.6]]);
     }
 
@@ -1663,7 +1368,7 @@ import {panel,tree,car} from './interior.js'
       }
       this.box(isl, 2.58, 0.14, 1.16, this.M.glassClear, 0, 0.98, 0, 0, 0, 0, false);
       // Puff terciopelo junto a isla + Gran espejo suelo-techo frontal
-      this.reserve('bk_pouf_boucle', this.cyl(this.place(parent, 5.1, Y, 22.2), 0.32, 0.30, 0.44, this.M.fabricCharc, 0, 0.22, 0));
+      this.reserve('dressing_modern_ottoman', this.cyl(this.place(parent, 5.1, Y, 22.2), 0.32, 0.30, 0.44, this.M.fabricCharc, 0, 0.22, 0));
       const mir = this.place(parent, 3.80, Y, 22.2);
       this.box(mir, 0.05, 2.82, 2.90, this.M.mirror, 0, 1.41, 0);
       this.box(mir, 0.08, 2.86, 0.10, BM, 0.02, 1.43, -1.48);
@@ -1699,28 +1404,30 @@ import {panel,tree,car} from './interior.js'
       tree(this,g);return g;
     }
 
-    buildFootballGoal(parent, x, y, z) {
-      const g = this.place(parent, x, y, z);
-      const W = this.M.porcelainW;
-      this.cyl(g, 0.045, 0.045, 1.85, W, 0, 0.925, -1.50);
-      this.cyl(g, 0.045, 0.045, 1.85, W, 0, 0.925, 1.50);
-      this.cyl(g, 0.045, 0.045, 3.04, W, 0, 1.85, 0, Math.PI / 2);
-      ;[-1.50, 1.50].forEach(sz => {
-        this.cyl(g, 0.032, 0.032, 1.15, W, 0.56, 0.04, sz, 0, 0, Math.PI / 2);
-        this.cyl(g, 0.032, 0.032, 2.05, W, 0.58, 0.94, sz, 0, 0, 0.52);
-      });
-      this.cyl(g, 0.032, 0.032, 3.04, W, 1.12, 0.04, 0, Math.PI / 2);
-      this.box(g, 0.02, 1.85, 3.00, this.X.goalNet, 1.05, 0.92, 0, 0, 0, 0.25, false);
-      this.box(g, 1.05, 1.85, 0.02, this.X.goalNet, 0.55, 0.92, -1.50, 0, 0, 0, false);
-      this.box(g, 1.05, 1.85, 0.02, this.X.goalNet, 0.55, 0.92, 1.50, 0, 0, 0, false);
-      const ball=this.sph(g,.139,W,-2.4,.118,.35)
-      const points=new THREE.DodecahedronGeometry(.14).attributes.position
-      for(let j=0;j<points.count;j+=9){
-        const normal=new THREE.Vector3()
-        for(let i=0;i<9;i++)normal.add(new THREE.Vector3().fromBufferAttribute(points,j+i))
-        normal.normalize()
-        const hex=this.mesh(ball,new THREE.CircleGeometry(.032,5),this.M.blackMetal,...normal.clone().multiplyScalar(.139).toArray())
-        hex.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal)
+    buildGoalNet(parent) {
+      // Medidas del marco original. Los tres puntales traseros tensan la arista superior.
+      const {x,z,base,w,h,d,yaw}=goal
+      const g=this.place(parent,x,base,z,yaw)
+      const point=(u,v,t)=>new THREE.Vector3((u-.1)*w/8.29,v*h/2.582,(t+1.255)*d/2.631)
+      const a=point(-3.66,.03,-1.50),b=point(3.66,2.435,0)
+      const span=b.clone().sub(a),center=a.clone().lerp(b,.5)
+      const net=this.X.goalNet
+      net.map.wrapS=net.map.wrapT=THREE.RepeatWrapping
+      net.depthWrite=false
+      const sheet=(w,h,x,y,z,rx=0,ry=0)=>{
+        const geo=new THREE.PlaneGeometry(w,h)
+        const uv=geo.attributes.uv
+        for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/1.76,uv.getY(i)*h/1.76)
+        this.mesh(g,geo,net,x,y,z,rx,ry,0,false)
+      }
+      sheet(span.x,span.y,center.x,center.y,a.z)
+      sheet(span.x,span.z,center.x,b.y,center.z,-Math.PI/2)
+      for(const side of [a.x,b.x])sheet(span.z,span.y,side,center.y,center.z,0,Math.PI/2)
+      for(const [post,corner] of [[-4,-3.66],[.29,0],[4.2,3.66]]){
+        const start=point(post,2.55,-2.53),end=point(corner,2.435,-1.5)
+        const axis=end.clone().sub(start),mid=start.lerp(end,.5)
+        const rope=this.cyl(g,.008,.008,axis.length(),this.M.porcelainW,mid.x,mid.y,mid.z,0,0,0,6,false)
+        rope.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize())
       }
       return g;
     }
@@ -1737,41 +1444,30 @@ import {panel,tree,car} from './interior.js'
       this.box(tSofa, 1.85, 0.42, 0.24, FL, -0.55, 0.60, -2.02);
       ;[-1.4, -0.4, 0.6, 1.4].forEach(pz => this.box(tSofa, 0.16, 0.32, 0.36, FC, 0.72, 0.58, pz, 0, 0.15, -0.20));
       const fp = this.place(parent, 16.55, Y, 15.8);
-      this.box(fp, 1.02, 0.48, 1.68, NM, 0, 0.24, 0);
-      this.box(fp, 0.48, 0.05, 1.05, this.M.blackMetal, 0, 0.49, 0);
       for(let i=0;i<22;i++){
         this.flame(fp,.078*Math.cos(14*i),.509,-.45+i*.042,.125+.117*Math.cos(7*i)**2,i)
         this.sph(fp,.058,this.X.rubberTire,.149*Math.sin(11*i),.52,-.45+i*.042,1.31,.44,1)
       }
-      this.box(fp, 0.58, 0.18, 1.15, this.M.glassClear, 0, 0.58, 0, 0, 0, 0, false);
-      // Farolillos cálidos + 3 Tumbonas ergonómicas + mesitas auxiliares + olivos
-      ;[[15.5, 13.0], [15.5, 18.2]].forEach(([lx, lz]) => {
-        const ln = this.place(parent, lx, Y, lz);
-        for(const y of [.023,.437])this.box(ln,.26,.046,.26,this.M.blackMetal,0,y,0)
-        for(const i of [-.117,.117])for(const j of [-.117,.117])this.box(ln,.015,.39,.015,this.M.blackMetal,i,.23,j)
-        this.box(ln,.231,.375,.231,this.M.glassClear,0,.23,0)
-        this.cyl(ln,.088,.09,.062,this.M.brass,0,.073,0)
-        this.mesh(ln,new THREE.TorusGeometry(.045,.006,6,24),this.M.brass,0,.482,0)
-        this.cyl(ln, 0.07, 0.07, 0.22, this.M.ledWarm, 0, 0.20, 0, 0, 0, 0, 12, false);
-      });
       ;[12.6, 14.5, 16.4].forEach(tz => this.buildSunLounger(parent, 23.4, Y, tz, 0));
       this.buildPlanterTree(parent, 25.4, Y, 12.4, 0.85);
       this.buildPlanterTree(parent, 25.4, Y, 18.7, 0.85);
     }
 
     buildBBQKitchenAndPorch(parent, Y) {
-      const BM = this.M.blackMetal, NM = this.M.neroMarquina, CH = this.M.chrome;
-      const g = this.place(parent, 9.6, Y, 11.05);
-      this.box(g, 3.60, 0.90, 0.90, NM, 0, 0.45, 0);
-      this.reserve('bespoke_bbq_grill',
-        this.box(g, 1.15, 0.22, 0.64, BM, -0.20, 1.01, 0),
-        this.box(g, 1.00, 0.06, 0.50, this.M.fireGlow, -0.20, 1.13, 0, 0, 0, 0, false),
-        this.box(g, 1.15, 0.38, 0.06, CH, -0.20, 1.28, -0.28, -0.35, 0, 0));
-      this.cyl(g, 0.015, 0.015, 0.32, BM, 1.15, 1.06, -0.15);
-      this.box(g, 0.72, 0.74, 0.04, this.M.glassSmoke, 1.15, 0.42, 0.46, 0, 0, 0, false);
-      const t = this.place(parent, 14.6, Y, 10.1);
-      this.box(t, 3.10, 0.07, 1.38, this.M.slateBlack, 0, 0.74, 0);
-      ;[[-1.35, -0.55], [1.35, -0.55], [-1.35, 0.55], [1.35, 0.55]].forEach(([lx, lz]) => this.box(t, 0.07, 0.72, 0.07, BM, lx, 0.36, lz));
+      const BM = this.M.blackMetal, NM = this.M.neroMarquina;
+      const g = this.place(parent, 9.6, Y, 10.1);
+      this.box(g,.815,.9,.9,NM,-1.3925,.45,0)
+      this.box(g,1.175,.58,.9,NM,1.2125,.29,0)
+      // Hueco de 636 x 474 mm para la cubeta de la barbacoa. El labio apoya sobre Nero Marquina.
+      const slab=(x0,x1,z0,z1)=>this.box(g,x1-x0,.32,z1-z0,NM,(x0+x1)/2,.74,(z0+z1)/2)
+      slab(.625,.932,-.45,.45)
+      slab(1.568,1.8,-.45,.45)
+      slab(.932,1.568,-.45,-.237)
+      slab(.932,1.568,.237,.45)
+      for(const [x,w] of [[-1.3925,.73],[.938,.52],[1.487,.52]]){
+        this.box(g,w,.74,.018,BM,x,.435,-.459)
+        this.box(g,w*.45,.017,.024,this.M.chrome,x,.739,-.48)
+      }
       ;[-0.95, 0, 0.95].forEach(cx => {
         this.buildDiningChair(parent, 14.6 + cx, Y, 9.15, 0);
         this.buildDiningChair(parent, 14.6 + cx, Y, 11.05, Math.PI);
@@ -1811,17 +1507,6 @@ import {panel,tree,car} from './interior.js'
           this.box(g,.052,h,.186,[M.fabricLight,M.fabricDark,M.woodDark,M.industrial][(j+i)%4],side*(.981-i*.059),l+.018+h/2,-.091)
           this.box(g,.034,.007,.006,M.brass,side*(.981-i*.059),l+.066,-.185)
         }
-        if(j===2||j===4){
-          this.box(g,.242,.051,.172,M.blackMetal,-side*.54,l+.043,-.092)
-          this.mesh(g,new THREE.TorusGeometry(.124,.024,12,48),j===2?M.brass:M.porcelainW,-side*.54,l+.214,-.089,.046,.33)
-        }else{
-          for(let k=0;k<2;k++){
-           this.cyl(g,.033,.077,.23-.05*k,k?M.blackMetal:M.porcelainW,-side*(.52+.198*k),l+.133-.025*k,-.079)
-           this.cyl(g,.042,.043,.018,M.brass,-side*(.52+.198*k),l+.245-.05*k,-.079)
-          }
-        }
-        this.box(g,.325,.043,.218,M.industrial,0,l+.039,-.089)
-        this.box(g,.293,.038,.216,M.fabricLight,-.026,l+.079,-.083,0,.135)
       }
       return g;
     }
@@ -1830,9 +1515,6 @@ import {panel,tree,car} from './interior.js'
       // Consola tocadiscos vinilos + LP girando + caja de discos de colores (Estudio Música!)
       const g = this.place(parent, x, y, z, rotY);
       this.box(g, 1.15, 0.72, 0.44, this.M.woodDark, 0, 0.36, 0);
-      this.box(g, 0.46, 0.07, 0.36, this.M.blackMetal, -0.22, 0.755, 0);
-      this.cyl(g, 0.15, 0.15, 0.015, this.X.rubberTire, -0.26, 0.80, 0, 0, 0, 0, 20);
-      this.cyl(g, 0.05, 0.05, 0.02, this.X.caliperRed, -0.26, 0.805, 0, 0, 0, 0, 14);
       // Caja de vinilos de colores al lado
       this.box(g, 0.36, 0.28, 0.34, this.M.blackMetal, 0.32, 0.86, 0);
       const lpCols = [this.X.caliperRed, this.M.kallaxTeal, this.M.porcelainW, this.M.brass, this.X.bottleBlue];
@@ -1871,24 +1553,12 @@ import {panel,tree,car} from './interior.js'
         [-0.30, 0.30].forEach(ax => this.box(c, 0.10, 0.28, 0.58, this.X.leatherBlack, ax, 0.48, 0));
       });
       // Taquera pared Norte con 4 tacos
-      const qr = this.place(parent, 5.2, Y + 1.25, 10.75);
+      const qr = this.place(parent, 4.95, Y + 1.25, 10.751);
       this.box(qr, 0.72, 1.45, 0.06, this.M.woodDark, 0, 0, 0);
-      ;[-0.22, -0.07, 0.08, 0.23].forEach(qx => this.cyl(qr, 0.010, 0.016, 1.35, this.X.clothBeige, qx, 0, 0.05));
-      // Coctelera + cubitera + nevera cristal bajo barra
-      const bt = this.place(parent, 5.38, Y + 1.12, 17.55);
-      this.cyl(bt, 0.042, 0.032, 0.22, this.M.chrome, 0, 0.11, 0);
-      this.cyl(bt, 0.09, 0.08, 0.18, this.M.chrome, 0, 0.09, 0.36);
-      this.buildMiniFridge(parent, 3.35, Y, 17.6, Math.PI / 2);
     }
 
     buildGymExtras(parent, Y, H) {
       // Kettlebells + Balones medicinales + cesta toallas + 3 vigas acústicas negras con tubos LED 4000K en techo!
-      const kg = this.place(parent, 19.6, Y, 14.4);
-      ;[-0.30, 0, 0.30].forEach((kx, i) => {
-        this.sph(kg, 0.09 + i * 0.018, this.X.rubberTire, kx, 0.10 + i * 0.018, 0);
-        const h = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 14, Math.PI), this.M.blackMetal);
-        h.position.set(kx, 0.18 + i * 0.03, 0); kg.add(h);
-      });
       // Cesta toallas blancas enrolladas junto a dispensador agua
       const tb = this.place(parent, 21.8, Y, 16.25);
       this.cyl(tb, 0.22, 0.18, 0.44, this.M.blackMetal, 0, 0.22, 0);
@@ -1907,9 +1577,6 @@ import {panel,tree,car} from './interior.js'
       this.reserve('bk_pouf_boucle', bn);
       this.box(bn, 1.65, 0.14, 0.46, this.M.fabricCharc, 0, 0.38, 0);
       ;[-0.72, 0.72].forEach(lx => this.box(bn, 0.04, 0.34, 0.40, this.M.blackMetal, lx, 0.17, 0));
-      const dec = this.place(parent, 10.2, Y + 0.72, 12.2);
-      this.cyl(dec, 0.06, 0.09, 0.28, this.M.porcelainW, 0, 0.14, 0);
-      this.box(dec, 0.28, 0.06, 0.20, this.M.fabricCharc, 2.05, 0.03, 0);
     }
 
     buildPoolsideExtras(parent) {

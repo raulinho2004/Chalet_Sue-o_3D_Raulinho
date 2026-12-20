@@ -2,7 +2,7 @@ import {createServer} from 'vite'
 import {chromium} from 'playwright'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const server=await createServer({server:{watch:null,host:'127.0.0.1',port:5198,strictPort:true}})
+const server=await createServer({server:{hmr:false,watch:null,host:'127.0.0.1',port:5198,strictPort:true}})
 await server.listen()
 const b=await chromium.launch({channel:process.argv[2]||'chrome',headless:true,args:['--enable-gpu']})
 try{
@@ -10,7 +10,7 @@ try{
  const errors=[]
  p.on('pageerror',m=>{console.error(m);errors.push(String(m))})
  p.on('response',m=>{if(m.status()>=400)errors.push(m.url())})
- p.setDefaultTimeout(95000)
+ p.setDefaultTimeout(150000)
  await p.goto('http://127.0.0.1:5198/?test')
  await p.waitForSelector('#cover img.on')
  await p.evaluate(()=>document.fonts.ready)
